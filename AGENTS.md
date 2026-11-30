@@ -20,7 +20,15 @@ React 组件库：Tailwind v4 设计值 + 以 shadcn 源码为起点改造的基
 - 深浅色默认跟随 `prefers-color-scheme`，`<html data-theme="light|dark">` 优先。
 - 样式只用设计值生成的工具类，Tailwind 任意值（`[...]`）由 lint 拦截。
 - 图标统一用 lucide，经 co-ui 规定的尺寸和线宽渲染。
+- 改动设计值（增删改名或数值）时，三处一起改：`src/theme.css`；`src/lib/cn.ts` 里给 tailwind-merge 的名单（漏了会把 `text-md` 当成颜色类合并掉）；`src/theme.stories.tsx` 里的期望值。
+- `theme.css` 用 `@theme static`：没有工具类用到的设计值也要输出成 CSS 变量，供应用自己的 CSS 引用。
+
+## 测试
+
+- 组件测试写成 story 的 play 函数，用 `npm test` 在 chromium 里运行；每个 story 都会跑 axe 检查，有违规就算失败。
+- 每个组件有一个 `AllStates` story 和一个设置了 `globals: { theme: "dark" }` 的深色版本，这样对比度检查在两套颜色下都会跑。
+- 断言只针对用户能看到、能操作的东西：按角色或名称定位元素，检查计算后的样式；不对类名做断言。读带过渡效果的样式前，先用 `.storybook/test-helpers.ts` 里的 `settled()` 等过渡结束。
 
 ## 发布
 
-以 git tag（`vX.Y.Z`）发布，应用通过 git 依赖引用固定 tag；不发布到任何包仓库。
+以 git tag（`vX.Y.Z`）发布，应用通过 git 依赖引用固定 tag；不发布到任何包仓库。用 `npm run release -- <x.y.z>` 发布：它在 main 之外另做一个带 `dist/` 的提交并打 tag。`main` 上始终不提交 `dist/`。推送 main 和 tag 前先征得用户同意。

@@ -1,0 +1,30 @@
+import { clsx, type ClassValue } from "clsx";
+import { extendTailwindMerge } from "tailwind-merge";
+
+// 让 tailwind-merge 认识 theme.css 里的设计值，否则 `text-md`（字号）会被当成颜色，
+// 和 `text-fg-muted` 合并时互相覆盖。改 theme.css 时同步这里。
+const twMerge = extendTailwindMerge({
+  override: {
+    theme: {
+      text: ["xs", "sm", "md", "base", "lg", "xl", "2xl"],
+      radius: ["xs", "sm", "md", "lg", "xl", "2xl", "full"],
+      shadow: ["overlay"],
+      leading: ["none", "snug", "normal"],
+      "font-weight": ["normal", "medium", "semibold", "bold"],
+      font: ["sans"],
+      breakpoint: ["md"],
+      color: [
+        "canvas", "surface", "selected", "hover", "line", "border", "border-strong",
+        "fg", "fg-muted", "fg-faint",
+        "accent", "accent-soft", "accent-strong", "accent-fg",
+        "badge", "badge-fg", "danger", "highlight", "warning-soft", "warning-line",
+        "backdrop", "shadow",
+      ],
+    },
+  },
+});
+
+/** 合并类名；冲突时后面的（通常是外部传入的 className）生效。 */
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}

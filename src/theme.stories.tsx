@@ -1,0 +1,103 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
+import { rgb } from "../.storybook/test-helpers";
+
+/** 期望的设计值：[浅色, 深色]。改 theme.css 时这里也要一起改，测试才会通过。 */
+const expected: Record<string, [string, string]> = {
+  canvas: ["#ffffff", "#1c1c1b"],
+  surface: ["#f8f7f5", "#232321"],
+  selected: ["#e9e8e6", "#353431"],
+  hover: ["#efeeec", "#2c2b29"],
+  line: ["#ededea", "#333230"],
+  border: ["#dcdad5", "#44433f"],
+  "border-strong": ["#c9c6c0", "#5a5853"],
+  fg: ["#272725", "#e6e4df"],
+  "fg-muted": ["#66645f", "#a3a09a"],
+  "fg-faint": ["#9b9892", "#75726c"],
+  accent: ["#93476b", "#d68bb0"],
+  "accent-soft": ["#f2e4eb", "#43283a"],
+  "accent-strong": ["#7f3c5c", "#e3a5c3"],
+  "accent-fg": ["#ffffff", "#1c1c1b"],
+  badge: ["#f4e7c8", "#4a3d1f"],
+  "badge-fg": ["#7a5a1e", "#e8cf94"],
+  danger: ["#b3392f", "#f08a7e"],
+  highlight: ["#c9952b", "#e0b04a"],
+  "warning-soft": ["#fbf5e4", "#2e2716"],
+  "warning-line": ["#ecd9a8", "#5c4a22"],
+  backdrop: ["rgba(39, 39, 37, 0.18)", "rgba(0, 0, 0, 0.45)"],
+  shadow: ["rgba(39, 39, 37, 0.18)", "rgba(0, 0, 0, 0.5)"],
+};
+
+const asComputed = (value: string) => (value.startsWith("#") ? rgb(value) : value);
+
+function Swatches() {
+  return (
+    <div className="grid grid-cols-4 gap-3">
+      {Object.keys(expected).map((token) => (
+        <figure key={token} className="flex items-center gap-2">
+          <span
+            data-token={token}
+            className="size-8 rounded-md border border-line"
+            style={{ background: `var(--color-${token})` }}
+          />
+          <figcaption className="text-sm text-fg-muted">{token}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+const meta = {
+  title: "Foundations/Theme",
+  component: Swatches,
+} satisfies Meta<typeof Swatches>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+function checkTokens(scheme: 0 | 1) {
+  return async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    for (const [token, values] of Object.entries(expected)) {
+      const swatch = canvasElement.querySelector(`[data-token="${token}"]`)!;
+      await expect(getComputedStyle(swatch).backgroundColor, token).toBe(asComputed(values[scheme]));
+    }
+  };
+}
+
+/** 不设 data-theme 时跟随系统：<html> 的 color-scheme 同时允许浅色和深色。 */
+export const FollowsSystem: Story = {
+  globals: { theme: "system" },
+  play: async () => {
+    await expect(document.documentElement.dataset.theme).toBeUndefined();
+    await expect(getComputedStyle(document.documentElement).colorScheme).toBe("light dark");
+  },
+};
+
+export const Light: Story = {
+  globals: { theme: "light" },
+  play: async (context) => {
+    await expect(getComputedStyle(document.documentElement).colorScheme).toBe("light");
+    await checkTokens(0)(context);
+  },
+};
+
+export const Dark: Story = {
+  globals: { theme: "dark" },
+  play: async (context) => {
+    await expect(getComputedStyle(document.documentElement).colorScheme).toBe("dark");
+    await checkTokens(1)(context);
+  },
+};
+
+/** 覆盖强调色只影响强调色系列，其余设计值不变。 */
+export const AccentOverride: Story = {
+  globals: { theme: "light", accent: "blue" },
+  play: async ({ canvasElement }) => {
+    const color = (token: string) =>
+      getComputedStyle(canvasElement.querySelector(`[data-token="${token}"]`)!).backgroundColor;
+    await expect(color("accent")).toBe(rgb("#2f5fa7"));
+    await expect(color("accent-fg")).toBe(rgb("#ffffff"));
+    await expect(color("canvas")).toBe(rgb("#ffffff"));
+    await expect(color("danger")).toBe(rgb("#b3392f"));
+  },
+};
