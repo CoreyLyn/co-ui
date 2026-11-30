@@ -56,3 +56,16 @@ export const Keyboard: Story = {
     await expect(args.onChange).toHaveBeenCalledTimes(1);
   },
 };
+
+/** 箭头是 lucide 的 ChevronDown，离右边框 8px，并且不挡住点击。 */
+export const Chevron: Story = {
+  play: async ({ canvas, canvasElement }) => {
+    const select = canvas.getByRole("combobox", { name: "Appearance" });
+    await expect(getComputedStyle(select).appearance).toBe("none");
+    const icon = canvasElement.querySelector<SVGElement>('[data-slot="select-icon"]')!;
+    await expect(icon).toHaveAttribute("aria-hidden", "true");
+    await expect(getComputedStyle(icon).pointerEvents).toBe("none");
+    const gap = select.getBoundingClientRect().right - icon.getBoundingClientRect().right;
+    await expect(gap).toBe(8);
+  },
+};
