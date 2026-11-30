@@ -45,3 +45,44 @@ export {
 export { SectionTitle, type SectionTitleProps } from "./components/section-title/section-title";
 export { Kbd, type KbdProps } from "./components/kbd/kbd";
 export { Badge, badgeVariants, type BadgeProps } from "./components/badge/badge";
+export {
+  Dialog,
+  DialogTrigger,
+  DialogClose,
+  DialogOverlay,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  type DialogProps,
+  type DialogTriggerProps,
+  type DialogCloseProps,
+  type DialogOverlayProps,
+  type DialogContentProps,
+  type DialogHeaderProps,
+  type DialogTitleProps,
+  type DialogDescriptionProps,
+  type DialogFooterProps,
+} from "./components/dialog/dialog";
+export {
+  Command,
+  CommandDialog,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandItem,
+  CommandItemTitle,
+  CommandItemDescription,
+  CommandShortcut,
+  type CommandProps,
+  type CommandDialogProps,
+  type CommandInputProps,
+  type CommandListProps,
+  type CommandEmptyProps,
+  type CommandItemProps,
+  type CommandItemTitleProps,
+  type CommandItemDescriptionProps,
+  type CommandShortcutProps,
+} from "./components/command/command";
+export { Toaster, toast, type ToasterProps } from "./components/toast/toast";
