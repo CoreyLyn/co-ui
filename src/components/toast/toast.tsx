@@ -23,9 +23,12 @@ export function Toaster({ label, toastOptions, className, offset = 20, duration 
         unstyled: true,
         ...toastOptions,
         classNames: {
-          toast: "flex w-full items-center gap-2 rounded-xl bg-fg px-3.5 py-2.5 text-base text-canvas",
-          title: "min-w-0 break-words",
-          description: "text-md",
+          toast: "flex w-fit max-w-full items-center gap-3 rounded-lg border border-border bg-surface px-3.5 py-2 text-md text-fg shadow-overlay",
+          content: "min-w-0 flex-1",
+          title: "min-w-0 break-words font-medium",
+          description: "text-sm text-fg-muted",
+          actionButton: "ml-auto inline-flex h-6 shrink-0 cursor-pointer items-center rounded-sm px-2 text-sm font-medium text-accent transition-colors hover:bg-accent-soft hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-accent",
+          cancelButton: "inline-flex h-6 shrink-0 cursor-pointer items-center rounded-sm px-2 text-sm text-fg-muted transition-colors hover:bg-hover hover:text-fg focus-visible:outline-2 focus-visible:outline-accent",
           ...toastOptions?.classNames,
         },
       }}

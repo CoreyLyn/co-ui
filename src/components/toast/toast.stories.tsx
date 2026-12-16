@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, screen, waitFor } from "storybook/test";
+import { expect, fn, screen, waitFor } from "storybook/test";
 import { rgb } from "../../../.storybook/test-helpers";
 import { Button } from "../button/button";
 import { Toaster, toast } from "./toast";
@@ -27,6 +27,7 @@ export const Default: Story = {};
 
 const showMany: Story["play"] = async () => {
   toast("Saved");
+  toast("Item archived", { action: { label: "Undo", onClick: () => {} } });
   toast("Could not run the command: the file is open in another window and cannot be changed right now.");
   await waitFor(() => expect(screen.getByText("Saved")).toBeVisible());
 };
@@ -47,9 +48,31 @@ export const ShowAndDismiss: Story = {
     await expect(region).toContainElement(message);
 
     const box = message.closest("[data-sonner-toast]");
-    await expect(getComputedStyle(box as Element).backgroundColor).toBe(rgb("#272725"));
-    await expect(getComputedStyle(box as Element).color).toBe(rgb("#ffffff"));
+    await expect(getComputedStyle(box as Element).backgroundColor).toBe(rgb("#f8f7f5"));
+    await expect(getComputedStyle(box as Element).color).toBe(rgb("#272725"));
 
     await waitFor(() => expect(screen.queryByText("Saved")).toBeNull(), { timeout: 3000 });
+  },
+};
+
+/** 带操作按钮的提示使用强调色按钮，点击后触发回调。 */
+export const WithAction: Story = {
+  args: { duration: Infinity },
+  globals: { theme: "dark" },
+  play: async ({ userEvent }) => {
+    const onUndo = fn();
+    toast("Item archived", { action: { label: "Undo", onClick: onUndo } });
+
+    const message = await screen.findByText("Item archived");
+    const box = message.closest("[data-sonner-toast]");
+    await expect(getComputedStyle(box as Element).backgroundColor).toBe(rgb("#232321"));
+    await expect(getComputedStyle(box as Element).color).toBe(rgb("#e6e4df"));
+
+    const undo = await screen.findByRole("button", { name: "Undo" });
+    await expect(getComputedStyle(undo).color).toBe(rgb("#d68bb0"));
+    await expect(getComputedStyle(undo).cursor).toBe("pointer");
+
+    await userEvent.click(undo);
+    await expect(onUndo).toHaveBeenCalledTimes(1);
   },
 };
