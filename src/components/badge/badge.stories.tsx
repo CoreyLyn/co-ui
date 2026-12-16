@@ -5,7 +5,7 @@ const meta = {
   title: "Components/Badge",
   component: Badge,
   args: { children: "3" },
-  argTypes: { variant: { control: "inline-radio", options: ["default", "accent"] } },
+  argTypes: { variant: { control: "inline-radio", options: ["default", "accent", "muted"] } },
 } satisfies Meta<typeof Badge>;
 
 export default meta;
@@ -18,6 +18,8 @@ function AllStatesGrid() {
       <Badge>128</Badge>
       <Badge variant="accent">New</Badge>
       <Badge variant="accent">7</Badge>
+      <Badge variant="muted">Archived</Badge>
+      <Badge variant="muted">12</Badge>
     </div>
   );
 }
