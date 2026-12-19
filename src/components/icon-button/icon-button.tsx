@@ -18,11 +18,11 @@ export function IconButton({
 }: IconButtonProps) {
   return (
     <Button
-      {...props}
-      children={props.loading ? null : props.children}
       variant={variant}
       size={size === "default" ? "md" : size}
       data-slot="icon-button"
+      {...props}
+      children={props.loading ? null : props.children}
       data-size={size}
       data-variant={variant}
       aria-label={label}

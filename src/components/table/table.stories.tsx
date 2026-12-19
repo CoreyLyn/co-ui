@@ -3,7 +3,14 @@ import { useState } from "react";
 import { expect } from "storybook/test";
 import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from "./table";
 import { Pagination, PaginationContent, PaginationButton, PaginationItem } from "../pagination/pagination";
-
+import {
+  TableSelectAllCell,
+  TableSelectionCell,
+  TableEmpty,
+  TableLoadingRows,
+  type TableSortDescriptor,
+} from "./table";
+import { within } from "storybook/test";
 export default { title: "Components/Table", component: Table } satisfies Meta<typeof Table>;
 type Story = StoryObj<typeof Table>;
 const names = [
@@ -55,7 +62,9 @@ function Example() {
             <TableHead scope="row" colSpan={2}>
               Subtotal
             </TableHead>
-            <TableCell className="text-right tabular-nums">{rows.reduce((sum, row) => sum + row.views, 0)}</TableCell>
+            <TableCell className="text-right tabular-nums">
+              {rows.reduce((sum, row) => sum + row.views, 0)}
+            </TableCell>
           </TableRow>
         </TableFooter>
       </Table>
@@ -96,3 +105,128 @@ export const AllStates: Story = {
   },
 };
 export const AllStatesDark: Story = { ...AllStates, globals: { theme: "dark" } };
+
+function DataExample() {
+  const [sort, setSort] = useState<TableSortDescriptor | null>(null);
+  const rows = [...names].sort((a, b) =>
+    sort ? a.localeCompare(b) * (sort.direction === "ascending" ? 1 : -1) : 0,
+  );
+  return (
+    <div className="grid gap-6">
+      <Table
+        aria-label="Pages"
+        stickyHeader
+        containerClassName="max-h-52"
+        selectionMode="multiple"
+        sortDescriptor={sort}
+        onSortChange={setSort}
+        allRowKeys={names.filter((n) => n !== "Design guidelines")}
+      >
+        <TableHeader>
+          <TableRow>
+            <TableSelectAllCell label="Select all" />
+            <TableHead sortable columnKey="name">
+              Page
+            </TableHead>
+            <TableHead>Owner</TableHead>
+            <TableHead>Access</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((name) => (
+            <TableRow key={name} rowKey={name} disabled={name === "Design guidelines"}>
+              <TableSelectionCell label={name} rowKey={name} />
+              <TableCell>{name}</TableCell>
+              <TableCell>{["Alex", "Jamie", "Morgan"][names.indexOf(name) % 3]}</TableCell>
+              <TableCell>{name === "Design guidelines" ? "Locked" : "Shared"}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <div className="grid grid-cols-3 gap-4">
+        {(["compact", "default", "comfortable"] as const).map((density) => (
+          <Table key={density} aria-label={density} density={density} selectionMode="single">
+            <TableHeader>
+              <TableRow>
+                <TableSelectAllCell label="Selection" />
+                <TableHead sortable columnKey="page">
+                  {density}
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {names.slice(0, 3).map((name) => (
+                <TableRow key={name} rowKey={name}>
+                  <TableSelectionCell label={name} rowKey={name} />
+                  <TableCell>{name}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        {[true, false].map((empty) => (
+          <Table key={String(empty)}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Page</TableHead>
+                <TableHead>Owner</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {empty ? (
+                <TableEmpty colSpan={2}>No pages</TableEmpty>
+              ) : (
+                <TableLoadingRows columns={2} rows={3} label="Loading pages" />
+              )}
+            </TableBody>
+          </Table>
+        ))}
+      </div>
+    </div>
+  );
+}
+export const DataTable: Story = {
+  render: () => <DataExample />,
+  play: async ({ canvas, userEvent }) => {
+    for (const name of ["Page", "compact"]) {
+      const button = canvas.getByRole("button", { name });
+      await expect(button).not.toHaveAttribute("aria-sort");
+      await expect(button.closest("th")).toHaveAttribute("aria-sort", "none");
+      for (const order of ["ascending", "descending", "ascending"]) {
+        await userEvent.click(button);
+        await expect(button.closest("th")).toHaveAttribute("aria-sort", order);
+      }
+    }
+    const all = canvas.getByRole("checkbox", { name: "Select all" });
+    const row = canvas.getByRole("checkbox", { name: "Archive" });
+    await userEvent.click(row);
+    await expect(row.closest("tr")).toHaveAttribute("aria-selected", "true");
+    await expect(all).toBePartiallyChecked();
+    await userEvent.click(all);
+    await expect(all).toBeChecked();
+    const locked = canvas.getByRole("checkbox", { name: "Design guidelines" });
+    await expect(locked).toBeDisabled();
+    await expect(locked).not.toBeChecked();
+    await userEvent.click(all);
+    await expect(row).not.toBeChecked();
+    await expect(all).not.toBeChecked();
+    await expect(
+      getComputedStyle(canvas.getByRole("table", { name: "Pages" }).querySelector("thead")!).position,
+    ).toBe("sticky");
+    for (const [i, name] of ["compact", "default", "comfortable"].entries()) {
+      const table = canvas.getByRole("table", { name });
+      await expect(table.parentElement).toHaveAttribute("data-density", name);
+      await expect(getComputedStyle(table.querySelector("td")!).paddingTop).toBe([3.5, 8, 13.5][i] + "px");
+      const [a, b] = within(table).getAllByRole("radio");
+      await userEvent.click(a!);
+      await userEvent.click(b!);
+      await expect(b).toBeChecked();
+      await expect(a).not.toBeChecked();
+    }
+    await expect(canvas.getByText("No pages")).toHaveAttribute("colspan", "2");
+    await expect(canvas.getByRole("status")).toHaveTextContent("Loading pages");
+  },
+};
+export const DataTableDark: Story = { ...DataTable, globals: { theme: "dark" } };

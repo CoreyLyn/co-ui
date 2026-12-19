@@ -85,6 +85,7 @@ function checkTokens(scheme: 0 | 1) {
       await expect((Math.max(fg,bg) + 0.05) / (Math.min(fg,bg) + 0.05)).toBeGreaterThanOrEqual(4.5);
     }
     const style = getComputedStyle(canvasElement);
+    await expect(style.getPropertyValue("--font-mono").trim()).toContain("ui-monospace");
     for (const [key, value] of Object.entries({
       "duration-fast": "100ms", "duration-normal": "150ms", "duration-slow": "220ms",
       "z-overlay": "40", "z-dialog": "50", "z-dropdown": "60", "z-toast": "70",

@@ -280,24 +280,7 @@ export {
   ContextMenuShortcut,
   type ContextMenuShortcutProps,
 } from "./components/context-menu/context-menu";
-export {
-  Table,
-  type TableProps,
-  TableHeader,
-  type TableHeaderProps,
-  TableBody,
-  type TableBodyProps,
-  TableFooter,
-  type TableFooterProps,
-  TableRow,
-  type TableRowProps,
-  TableHead,
-  type TableHeadProps,
-  TableCell,
-  type TableCellProps,
-  TableCaption,
-  type TableCaptionProps,
-} from "./components/table/table";
+
 export {
   Pagination,
   type PaginationProps,
@@ -322,3 +305,14 @@ export * from "./components/input-otp/input-otp";
 export * from "./components/calendar/calendar";
 export * from "./components/date-picker/date-picker";
 export * from "./components/time-field/time-field";
+export * from "./components/table/table";
+export * from "./components/toggle-button/toggle-button";
+export * from "./components/surface/surface";
+export * from "./components/code/code";
+export * from "./components/close-button/close-button";
+export * from "./components/scroll-shadow/scroll-shadow";
+export * from "./components/date-field/date-field";
+export * from "./components/form/form";
+export * from "./components/meter/meter";
+export * from "./components/progress-circle/progress-circle";
+export * from "./components/badge-anchor/badge-anchor";

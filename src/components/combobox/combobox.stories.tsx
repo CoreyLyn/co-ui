@@ -63,7 +63,7 @@ export const Keyboard: StoryObj = {
     await expect(input).toHaveValue("海口");
     await userEvent.click(canvas.getByRole("button", { name: "清除" }));
     await userEvent.type(input, "xyz");
-    await expect(canvas.getByText("没有匹配城市")).toBeVisible();
+    await waitFor(() => expect(canvas.getByText("没有匹配城市")).toBeVisible());
     await userEvent.keyboard("{Escape}");
     await expect(input).toHaveValue("");
     await userEvent.click(canvas.getByRole("combobox", { name: "只读" }));
