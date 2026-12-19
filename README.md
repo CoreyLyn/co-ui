@@ -3,7 +3,7 @@
 React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用共用同一套外观。
 
 - 设计值：颜色（浅色和深色两套）、字号、字重、圆角、间距、阴影，在 `theme.css` 里统一定义。
-- 组件：ButtonGroup、Link、Avatar / AvatarGroup、Chip / TagGroup、Spinner、Progress、Accordion、Button、IconButton、Field、Fieldset、Input、InputGroup、SearchField、NumberField、CheckboxGroup、RadioGroup、Slider、Textarea、Select、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card（含组合子组件）、Table、Pagination、ScrollArea、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及Skeleton、Separator，以及交互组件 Tabs、Tooltip、DropdownMenu、ContextMenu、Drawer、Popover、AlertDialog、Dialog、Command（命令面板）、Toast。
+- 组件：ButtonGroup、Link、Avatar / AvatarGroup、Chip / TagGroup、Spinner、Progress、Accordion、Button、IconButton、Field、Fieldset、Input、InputGroup、SearchField、NumberField、CheckboxGroup、RadioGroup、Slider、Textarea、Select、ListBox、Combobox、InputOTP、Calendar / RangeCalendar、DatePicker / DateRangePicker、TimeField、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card（含组合子组件）、Table、Pagination、ScrollArea、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及Skeleton、Separator，以及交互组件 Tabs、Tooltip、DropdownMenu、ContextMenu、Drawer、Popover、AlertDialog、Dialog、Command（命令面板）、Toast。
 - 组件里没有任何内置文字，按钮文字、读屏文字、占位文字都由使用者通过 props 传入。
 
 ## 接入
@@ -112,6 +112,11 @@ lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布�
 | 锚点旁的轻量面板 | `Popover` | 为 Content 提供可访问名称，交互控件放在面板内，Close asChild 包关闭按钮。强制确认用 AlertDialog |
 | 加载占位 | `Skeleton` | 用宽高类匹配预期内容，默认对读屏隐藏。加载状态由外层表达 |
 | 分隔内容 | `Separator` | 默认水平装饰线，语义分隔传 decorative={false}，竖线用 orientation="vertical" 并由父行提供高度 |
+| 常驻列表 | `ListBox` | 分组展示，用方向键导航，空格或回车选择。多选传 selectionMode="multiple" 和字符串数组 |
+| 搜索选项 | `Combobox` | Select 用于少量固定选项，Combobox 输入过滤并保存选中值，Command 用来搜索并执行操作 |
+| 验证码 | `InputOTP` | 单个数字字符串，默认 6 格，可传 length，保留开头的零 |
+| 日期与范围 | `Calendar` / `RangeCalendar` | 月历常驻页面，适合对照日期。表单中用 DatePicker / DateRangePicker 按需展开 |
+| 24 小时时间 | `TimeField` | 值为 HH:MM 或空字符串，分别传 hourLabel 和 minuteLabel，方向键调整当前段 |
 | 单行输入、有限选项 | `Field` 配 `Input` 或 `Select` | 默认宽 200px，允许收缩。Select 的 className 作用于控件，wrapperClassName 控制外层布局 |
 | 输入前后缀、单位或操作 | `InputGroup` | 用 `InputGroupAddon` 放图标或文字，中间放 `InputGroupInput`，操作用带 label 的 IconButton |
 | 可清空搜索 | `SearchField` | 传 clearLabel，用 onValueChange 接收输入和清空。按 Escape 清空并保留焦点 |
@@ -132,6 +137,10 @@ lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布�
 | 常规编辑、搜索、短暂反馈 | `Dialog`、`CommandDialog`、`toast` | 对话框长内容可内部滚动。快捷键用 Kbd，持续错误保留在字段或 Banner 中 |
 
 已有等价组件时，禁止手写原生控件来复制外观，也不要复制焦点环、硬编码颜色或使用 Tailwind 任意值。对于尚无等价语义的控件（如多行文本），保留原生语义并使用现有设计值。组件源码中的可见文案、占位文字和读屏名称都由调用方传入。业务文案与操作留在应用层。
+
+ListBox 与 Combobox 单选值为字符串或 `null`。使用 `value` / `onValueChange` 控制选中值，或以 `defaultValue` 初始化。Combobox 的 `items` 每项包含 `value`、`label` 和可选的 `disabled`。外部搜索时用 `onQueryChange` 更新结果，传 `filter={() => true}` 跳过本地过滤，用 `empty` 提供空态。
+
+日期均用 `YYYY-MM-DD`，范围为 `{ start, end }`，清空后为 `null`。用 `locale` 设置显示语言，`weekStartsOn={1}` 从星期一开始。传入 `previousMonthLabel` 和 `nextMonthLabel` 命名翻月按钮。日期选择器另需 `aria-label` 与 `placeholder`，传 `clearLabel` 开启清除按钮。
 
 ### 字段关联
 
