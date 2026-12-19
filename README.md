@@ -3,8 +3,18 @@
 React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用共用同一套外观。
 
 - 设计值：颜色（浅色和深色两套）、字号、字重、圆角、间距、阴影，在 `theme.css` 里统一定义。
-- 组件：ButtonGroup、Link、Avatar / AvatarGroup、Chip / TagGroup、Spinner、Progress、Accordion、Button、IconButton、Field、Fieldset、Input、InputGroup、SearchField、NumberField、CheckboxGroup、RadioGroup、Slider、Textarea、Select、ListBox、Combobox、InputOTP、Calendar / RangeCalendar、DatePicker / DateRangePicker、TimeField、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card（含组合子组件）、Table、Pagination、ScrollArea、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及Skeleton、Separator，以及交互组件 Tabs、Tooltip、DropdownMenu、ContextMenu、Drawer、Popover、AlertDialog、Dialog、Command（命令面板）、Toast。
 - 组件里没有任何内置文字，按钮文字、读屏文字、占位文字都由使用者通过 props 传入。
+- [编码助手索引（llms.txt）](./llms.txt) 提供完整设计值、组件组合与选型建议。
+
+| 分组 | 组件与入口 |
+| --- | --- |
+| 按钮 | Button、ButtonGroup、IconButton、Icon |
+| 表单与输入 | Field、Fieldset、Input、InputGroup、Textarea、SearchField、NumberField、InputOTP、Slider、Checkbox、CheckboxGroup、Radio、RadioGroup、Switch |
+| 选择与日期时间 | Select、ListBox、Combobox、Calendar、RangeCalendar、DatePicker、DateRangePicker、TimeField |
+| 导航 | Link、PageHeader、PageTitle、Breadcrumb、Tabs、Pagination |
+| 浮层 | Tooltip、Popover、DropdownMenu、ContextMenu、Dialog、AlertDialog、Drawer、Command、CommandDialog |
+| 布局与展示 | Card、SectionTitle、List、ListRow、Table、ScrollArea、Separator、Disclosure、Accordion、Avatar、AvatarGroup、Kbd |
+| 反馈与状态 | Banner、EmptyState、Badge、Chip、TagGroup、Skeleton、Spinner、Progress、Toaster、toast |
 
 ## 接入
 
@@ -66,7 +76,7 @@ npm install "github:CoreyLyn/co-ui#v0.2.0"
 
 | 类型 | 工具类示例 | 取值 |
 |---|---|---|
-| 颜色 | `bg-canvas` `text-fg-muted` `border-line` | `canvas` `surface` `selected` `hover` `line` `border` `border-strong` `fg` `fg-muted` `fg-faint` `accent` `accent-soft` `accent-strong` `accent-fg` `badge` `badge-fg` `danger` `highlight` `warning-soft` `warning-line` `backdrop` `shadow` |
+| 颜色 | `bg-canvas` `text-fg-muted` `border-line` | `canvas` `surface` `selected` `hover` `line` `border` `border-strong` `fg` `fg-muted` `fg-faint` `accent` `accent-soft` `accent-strong` `accent-fg` `badge` `badge-fg` `success` `success-soft` `success-line` `info` `info-soft` `info-line` `danger` `danger-soft` `danger-line` `highlight` `warning-soft` `warning-line` `backdrop` `shadow` |
 | 字号 | `text-md` | xs 11 · sm 12 · md 13 · base 14 · lg 15 · xl 17 · 2xl 24（px） |
 | 字重 | `font-semibold` | normal 400 · medium 500 · semibold 600 · bold 700 |
 | 圆角 | `rounded-md` | xs 2 · sm 4 · md 5 · lg 6 · xl 8 · 2xl 10 · full |
@@ -75,6 +85,16 @@ npm install "github:CoreyLyn/co-ui#v0.2.0"
 | 断点 | `max-md:` | 760px |
 
 所有设计值同时输出为 CSS 变量，比如 `var(--color-accent)`、`var(--text-md)`，应用自己的 CSS 也可以直接引用。
+
+### 语义色
+
+用 `info` 表示一般通知，`success` 表示操作成功，`danger` 表示错误。每组包含前景、软底和边线，例如 `text-success bg-success-soft border border-success-line`。状态还要配合文字说明。
+
+| 组件 | 属性 | 支持值 |
+| --- | --- | --- |
+| Card、Banner、EmptyState | tone | default、muted、info、success、warning、danger |
+| Badge、Chip | variant | default、accent、muted、info、success、danger |
+| Progress | tone | accent、info、success、danger |
 
 ## 图标
 
@@ -107,7 +127,7 @@ lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布�
 | 多列数据 | `Table` | 逐项浏览用 List，跨行比较相同字段用 Table。TableCaption 说明表格用途，列头设置 scope="col"，数值列用 text-right tabular-nums。窄屏可横向滚动 |
 | 分页 | `Pagination` | 传入 aria-label，按钮名称和页码描述由调用方提供。当前页设置 active，首尾禁用对应方向。PaginationEllipsis 可传 label 供读屏使用 |
 | 局部滚动 | `ScrollArea` | 设置固定高度，默认纵向滚动。用 viewportProps 为滚动区设置角色和名称，用 scrollbars 传入一个或多个 ScrollBar，横向条设置 orientation="horizontal" |
-| 结构化卡片 | `Card` | 简单内容直接传 children。分区时在 CardHeader 内放 CardTitle 和 CardDescription，正文用 CardContent，操作用 CardFooter。两种写法均支持原有四种 tone |
+| 结构化卡片 | `Card` | 简单内容直接传 children。分区时在 CardHeader 内放 CardTitle 和 CardDescription，正文用 CardContent，操作用 CardFooter。两种写法均支持六种 tone |
 | 更多操作 | `DropdownMenu` | 用 Group 和 Label 分组，CheckboxItem 表示开关，危险项用 variant="danger"。Shortcut 只展示按键，绑定由应用处理 |
 | 锚点旁的轻量面板 | `Popover` | 为 Content 提供可访问名称，交互控件放在面板内，Close asChild 包关闭按钮。强制确认用 AlertDialog |
 | 加载占位 | `Skeleton` | 用宽高类匹配预期内容，默认对读屏隐藏。加载状态由外层表达 |

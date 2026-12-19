@@ -23,6 +23,8 @@ function Grid() {
           )
         );
       })}
+      <Chip variant="success">Success</Chip>
+      <Chip variant="info">Info</Chip>
       <Chip disabled removeLabel="Remove locked" onRemove={() => setRemoved([])}>
         Locked
       </Chip>
@@ -33,7 +35,7 @@ function Grid() {
 
 const play: Story["play"] = async ({ canvas, userEvent }) => {
   await expect(canvas.getByRole("list", { name: "Filters" })).toBeVisible();
-  await expect(canvas.getAllByRole("listitem")).toHaveLength(6);
+  await expect(canvas.getAllByRole("listitem")).toHaveLength(8);
   await expect(canvas.getByRole("button", { name: "Remove locked" })).toBeDisabled();
   await userEvent.tab();
   await expectFocusRing(canvas.getByRole("button", { name: "Remove Design" }));
@@ -41,7 +43,7 @@ const play: Story["play"] = async ({ canvas, userEvent }) => {
   await waitFor(() => expect(canvas.getByRole("button", { name: "Remove Selected" })).toHaveFocus());
   await expect(canvas.queryByText("Design")).toBeNull();
   await userEvent.click(canvas.getByRole("button", { name: "Remove Draft" }));
-  await expect(canvas.getAllByRole("listitem")).toHaveLength(4);
+  await expect(canvas.getAllByRole("listitem")).toHaveLength(6);
 };
 
 export default { title: "Components/Chip", component: Chip };

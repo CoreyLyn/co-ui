@@ -9,6 +9,8 @@ export const AllStates: StoryObj = {
     <div className="grid gap-3">
       <EmptyState title="No entries" description="Create an entry to begin." actions={<Button>Create</Button>} />
       <Banner role="status" title="Offline" description="Changes are saved locally." />
+      <Banner tone="success" title="Success" />
+      <Banner tone="info" title="Info" />
       <Banner role="alert" tone="danger" title="Save failed" actions={<Button>Retry</Button>} />
     </div>
   ),

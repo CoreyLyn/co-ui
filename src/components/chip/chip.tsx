@@ -6,7 +6,7 @@ import { focusRing } from "../../lib/focus";
 import { Icon } from "../icon/icon";
 
 export type ChipProps = ComponentProps<"span"> & {
-  variant?: "default" | "accent" | "muted" | "danger";
+  variant?: "default" | "accent" | "muted" | "danger" | "success" | "info";
   disabled?: boolean;
 } & ({ onRemove: () => void; removeLabel: string } | { onRemove?: never; removeLabel?: never });
 
@@ -30,6 +30,8 @@ export function Chip({
           default: "border-border bg-canvas text-fg",
           accent: "border-transparent bg-accent-soft text-accent-strong",
           muted: "border-transparent bg-surface text-fg-muted",
+          success: "border-success-line bg-success-soft text-success",
+          info: "border-info-line bg-info-soft text-info",
           danger: "border-danger-line bg-danger-soft text-danger",
         }[variant],
         onRemove && "pe-0",
