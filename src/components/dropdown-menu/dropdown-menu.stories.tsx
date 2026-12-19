@@ -71,7 +71,7 @@ export const Modal: StoryObj = {
       <DropdownMenuTrigger asChild><Button>页面操作</Button></DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem>重命名</DropdownMenuItem>
-        <DropdownMenuItem variant="danger">删除</DropdownMenuItem>
+        <DropdownMenuItem tone="danger">删除</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   ),
@@ -81,6 +81,6 @@ export const Modal: StoryObj = {
     await settled(await screen.findByRole("menu"));
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(trigger).toHaveFocus());
-    await expect(screen.queryByRole("menu")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   },
 };

@@ -1,10 +1,12 @@
+import { type FieldSize } from "../input/input";
 import { useState } from "react";
 import { Search, X } from "lucide-react";
 import { InputGroup, InputGroupAddon, InputGroupInput, type InputGroupInputProps } from "../input-group/input-group";
 import { Icon } from "../icon/icon";
 import { IconButton } from "../icon-button/icon-button";
 
-export type SearchFieldProps = Omit<InputGroupInputProps, "type" | "value" | "defaultValue"> & {
+export type SearchFieldProps = Omit<InputGroupInputProps, "size" | "type" | "value" | "defaultValue"> & {
+  size?: FieldSize | number;
   clearLabel: string;
   value?: string;
   defaultValue?: string;
@@ -12,6 +14,7 @@ export type SearchFieldProps = Omit<InputGroupInputProps, "type" | "value" | "de
 };
 
 export function SearchField({
+  size,
   className,
   clearLabel,
   value,
@@ -31,12 +34,13 @@ export function SearchField({
     onValueChange?.(next);
   }
   return (
-    <InputGroup className={className}>
+    <InputGroup size={typeof size === "string" ? size : undefined} className={className}>
       <InputGroupAddon>
         <Icon icon={Search} />
       </InputGroupAddon>
       <InputGroupInput
         {...props}
+        size={typeof size === "number" ? size : undefined}
         data-slot="search-field"
         role="searchbox"
         disabled={disabled}

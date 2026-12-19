@@ -1,3 +1,4 @@
+import { type FieldSize } from "../input/input";
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { InputGroup, InputGroupInput, type InputGroupInputProps } from "../input-group/input-group";
@@ -6,8 +7,9 @@ import { IconButton } from "../icon-button/icon-button";
 
 export type NumberFieldProps = Omit<
   InputGroupInputProps,
-  "type" | "value" | "defaultValue" | "min" | "max" | "step"
+  "size" | "type" | "value" | "defaultValue" | "min" | "max" | "step"
 > & {
+  size?: FieldSize | number;
   incrementLabel: string;
   decrementLabel: string;
   value?: number;
@@ -19,6 +21,7 @@ export type NumberFieldProps = Omit<
 };
 
 export function NumberField({
+  size,
   className,
   incrementLabel,
   decrementLabel,
@@ -55,7 +58,7 @@ export function NumberField({
     commit(Number((parsed + direction * step).toPrecision(15)));
   }
   return (
-    <InputGroup className={className}>
+    <InputGroup size={typeof size === "string" ? size : undefined} className={className}>
       <IconButton
         label={decrementLabel}
         size="sm"
@@ -67,6 +70,7 @@ export function NumberField({
       </IconButton>
       <InputGroupInput
         {...props}
+        size={typeof size === "number" ? size : undefined}
         data-slot="number-field"
         className="text-center tabular-nums"
         type="number"

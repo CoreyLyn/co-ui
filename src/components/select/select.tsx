@@ -2,9 +2,10 @@ import { ChevronDown } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { Icon } from "../icon/icon";
-import { fieldClassName } from "../input/input";
+import { fieldClassName, fieldSizes, type FieldSize } from "../input/input";
 
-export type SelectProps = ComponentProps<"select"> & {
+export type SelectProps = Omit<ComponentProps<"select">, "size"> & {
+  size?: FieldSize | number;
   readOnly?: boolean;
   wrapperClassName?: string;
 };
@@ -14,11 +15,25 @@ export type SelectProps = ComponentProps<"select"> & {
  * 箭头不用系统自带的（位置和样式无法控制），改为叠一个 lucide 的 ChevronDown，离右边框 8px。
  * `className` 作用在 `<select>` 上。
  */
-export function Select({ className, wrapperClassName, readOnly, onPointerDown, onMouseDown, onClick, onKeyDown, ...props }: SelectProps) {
+export function Select({
+  size = "md",
+  className,
+  wrapperClassName,
+  readOnly,
+  onPointerDown,
+  onMouseDown,
+  onClick,
+  onKeyDown,
+  ...props
+}: SelectProps) {
   return (
-    <span data-slot="select-wrapper" className={cn("relative inline-flex min-w-0 max-w-full max-md:w-full", wrapperClassName)}>
+    <span
+      data-slot="select-wrapper"
+      className={cn("relative inline-flex min-w-0 max-w-full max-md:w-full", wrapperClassName)}
+    >
       <select
         data-slot="select"
+        size={typeof size === "number" ? size : undefined}
         aria-readonly={readOnly}
         onPointerDown={(event) => {
           if (readOnly) {
@@ -44,8 +59,9 @@ export function Select({ className, wrapperClassName, readOnly, onPointerDown, o
         }}
         className={cn(
           fieldClassName,
+          typeof size === "string" && fieldSizes[size],
           "peer w-50 appearance-none pr-7",
-          readOnly ? "cursor-default bg-surface text-fg-muted" : "cursor-pointer",
+          readOnly ? "cursor-default bg-surface text-fg-muted" : "cursor-pointer enabled:hover:bg-field-hover",
           className,
         )}
         {...props}

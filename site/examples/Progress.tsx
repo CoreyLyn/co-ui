@@ -3,6 +3,8 @@ export default function Example() {
   return (
     <div className="grid w-72 max-w-full gap-3 text-md">
       {([
+        ["等待确认", "warning", 36],
+        ["已暂停", "neutral", 57],
         ["上传中", "accent", 68],
         ["已完成", "success", 100],
         ["传输中断", "danger", 42],

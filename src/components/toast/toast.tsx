@@ -20,7 +20,7 @@ export function Toaster({ label, toastOptions, className, offset = 20, duration 
         customAriaLabel={label}
         offset={offset}
         duration={duration}
-        className={cn("font-sans", className)}
+        className={cn("z-toast font-sans", className)}
         toastOptions={{
           unstyled: true,
           ...toastOptions,

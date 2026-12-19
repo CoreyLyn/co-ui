@@ -51,14 +51,15 @@ export function DropdownMenuLabel({ className, ...props }: DropdownMenuLabelProp
   );
 }
 
-export type DropdownMenuItemProps = ComponentProps<typeof Primitive.Item> & { variant?: "default" | "danger" };
+export type DropdownMenuItemProps = ComponentProps<typeof Primitive.Item> & { tone?: "default" | "danger"; variant?: "default" | "danger" };
 
-export function DropdownMenuItem({ className, variant = "default", ...props }: DropdownMenuItemProps) {
+export function DropdownMenuItem({ className, variant, tone = variant ?? "default", ...props }: DropdownMenuItemProps) {
   return (
     <Primitive.Item
       data-slot="dropdown-menu-item"
-      data-variant={variant}
-      className={cn(menuItem, variant === "danger" && "text-danger data-highlighted:bg-danger-soft", className)}
+      data-tone={tone}
+      data-variant={tone}
+      className={cn(menuItem, tone === "danger" && "text-danger data-highlighted:bg-danger-soft", className)}
       {...props}
     />
   );

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fireEvent } from "storybook/test";
+import { expect, fireEvent, waitFor } from "storybook/test";
 import { ListBox, ListBoxGroup, ListBoxLabel, ListBoxOption } from "../list-box/list-box";
 import { Combobox } from "./combobox";
 export default { title: "Components/Combobox" } satisfies Meta;
@@ -85,7 +85,7 @@ export const Multiple: StoryObj = {
     await userEvent.type(input, "海");
     await expect(canvas.getAllByRole("option")).toHaveLength(1);
     await userEvent.keyboard("{Enter}{ArrowUp}{Enter}{Escape}");
-    await expect(canvas.getByText("海口")).toBeVisible();
+    await waitFor(() => expect(canvas.getByText("海口")).toBeVisible());
     await expect(canvas.getByText("深圳")).toBeVisible();
   },
 };

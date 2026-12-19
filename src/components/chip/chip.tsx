@@ -6,12 +6,14 @@ import { focusRing } from "../../lib/focus";
 import { Icon } from "../icon/icon";
 
 export type ChipProps = ComponentProps<"span"> & {
-  variant?: "default" | "accent" | "muted" | "danger" | "success" | "info";
+  size?: "sm" | "md" | "lg";
+  variant?: "warning" | "default" | "accent" | "muted" | "danger" | "success" | "info";
   disabled?: boolean;
 } & ({ onRemove: () => void; removeLabel: string } | { onRemove?: never; removeLabel?: never });
 
 export function Chip({
   children,
+  size = "md",
   variant = "default",
   disabled,
   onRemove,
@@ -25,8 +27,10 @@ export function Chip({
       data-slot="chip"
       aria-disabled={disabled}
       className={cn(
-        "inline-flex h-6 items-center gap-1 rounded-md border px-2 text-sm font-medium",
+        "inline-flex items-center gap-1 rounded-md border font-medium",
+        { sm: "h-5 px-1 text-xs", md: "h-6 px-2 text-sm", lg: "h-7 px-3 text-md" }[size],
         {
+          warning: "border-warning-line bg-warning-soft text-warning",
           default: "border-border bg-canvas text-fg",
           accent: "border-transparent bg-accent-soft text-accent-strong",
           muted: "border-transparent bg-surface text-fg-muted",
@@ -62,7 +66,7 @@ export function Chip({
             });
           }}
           className={cn(
-            "inline-flex size-6 items-center justify-center rounded-md enabled:cursor-pointer enabled:hover:bg-current/10 focus-visible:-outline-offset-2",
+            "inline-flex aspect-square h-full items-center justify-center rounded-md enabled:cursor-pointer enabled:hover:bg-current/10 focus-visible:-outline-offset-2",
             focusRing,
           )}
         >

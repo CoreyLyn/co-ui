@@ -1,3 +1,4 @@
+import { FormValues, dateValues } from "../../lib/form-values";
 import { useState, useRef, type ComponentProps } from "react";
 import { CalendarDays, X } from "lucide-react";
 import {
@@ -82,6 +83,7 @@ function Picker(props: (DatePickerProps & { range: false }) | (DateRangePickerPr
         data-slot={props.range ? "date-range-picker" : "date-picker"}
         className={cn("relative max-w-full", props.range ? "w-72" : "w-50", className)}
       >
+        <FormValues name={props.name} required={props.required && !readOnly} disabled={disabled} values={dateValues(value)} target="button" />
         <PopoverTrigger asChild>
           <button
             type="button"

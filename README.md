@@ -76,12 +76,12 @@ npm install "github:CoreyLyn/co-ui#v0.2.0"
 
 | 类型 | 工具类示例 | 取值 |
 |---|---|---|
-| 颜色 | `bg-canvas` `text-fg-muted` `border-line` | `canvas` `surface` `selected` `hover` `line` `border` `border-strong` `fg` `fg-muted` `fg-faint` `accent` `accent-soft` `accent-strong` `accent-fg` `badge` `badge-fg` `success` `success-soft` `success-line` `info` `info-soft` `info-line` `danger` `danger-soft` `danger-line` `highlight` `warning-soft` `warning-line` `backdrop` `shadow` |
+| 颜色 | `bg-canvas` `text-fg-muted` `border-line` | `canvas` `surface` `selected` `hover` `line` `border` `border-strong` `fg` `fg-muted` `fg-faint` `accent` `accent-soft` `accent-strong` `accent-fg` `badge` `badge-fg` `success` `success-soft` `success-line` `info` `info-soft` `info-line` `danger` `danger-soft` `danger-line` `highlight` `warning` `surface-secondary` `overlay` `field` `field-hover` `field-border` `warning-soft` `warning-line` `backdrop` `shadow` |
 | 字号 | `text-md` | xs 11 · sm 12 · md 13 · base 14 · lg 15 · xl 17 · 2xl 24（px） |
 | 字重 | `font-semibold` | normal 400 · medium 500 · semibold 600 · bold 700 |
 | 圆角 | `rounded-md` | xs 2 · sm 4 · md 5 · lg 6 · xl 8 · 2xl 10 · full |
 | 间距 | `p-2` `h-7.5` | 每格 4px |
-| 阴影 | `shadow-overlay` | 浮层阴影 |
+| 阴影 | `shadow-overlay` | shadow-surface、shadow-overlay、shadow-dialog |
 | 断点 | `max-md:` | 760px |
 
 所有设计值同时输出为 CSS 变量，比如 `var(--color-accent)`、`var(--text-md)`，应用自己的 CSS 也可以直接引用。
@@ -93,8 +93,8 @@ npm install "github:CoreyLyn/co-ui#v0.2.0"
 | 组件 | 属性 | 支持值 |
 | --- | --- | --- |
 | Card、Banner、EmptyState | tone | default、muted、info、success、warning、danger |
-| Badge、Chip | variant | default、accent、muted、info、success、danger |
-| Progress | tone | accent、info、success、danger |
+| Badge、Chip | variant | default、accent、muted、info、success、warning、danger |
+| Progress | tone | accent、info、success、warning、neutral、danger |
 
 ## 图标
 
@@ -116,7 +116,7 @@ lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布�
 
 | 场景 | 优先选用 | 注意事项 |
 | --- | --- | --- |
-| 文字操作、开关式筛选 | `Button` | `aria-pressed` 表示持续选中，`aria-busy` 显示进度光标和虚线边框。需阻止重复提交时同时传 `disabled` |
+| 文字操作、开关式筛选 | `Button` | `aria-pressed` 表示持续选中，`aria-busy` 显示进度光标和虚线边框。自动阻止重复提交用 `loading` |
 | 纯图标操作 | `IconButton` 包 `Icon` | 必传 `label`，同时用于读屏名称和 title。默认 ghost，另有 default、primary、danger。常规 28px，sm 24px |
 | 多行文本 | `Field` 配 `Textarea` | 用 rows 设置初始行数。只读仍可复制，校验错误交给 Field 关联 |
 | 删除等高风险确认 | `AlertDialog` | 避免手写行内确认或用普通 Dialog。提供标题和后果说明，Cancel 和 Action 用 asChild 包 Button，确认可用 danger。默认聚焦取消，Esc 关闭，点遮罩保留 |
@@ -179,7 +179,7 @@ Select 的 readOnly 由组件拦截指针和键盘更改，保持可聚焦和表
 完整的状态和用法见 Storybook（`npm run storybook`）。几个约定：
 
 - 所有组件都接受 `className`。它和组件自带的类合并，冲突时以传入的为准。
-- `Button` 的 `variant` 可选 `default`、`primary`、`danger`。默认 `type="button"`，表单提交按钮要显式写 `type="submit"`。
+- `Button` 的 `variant` 可选 `default`、`primary`、`danger`、`ghost`。默认 `type="button"`，表单提交按钮要显式写 `type="submit"`。
 - `Breadcrumb` 必须传 `aria-label`。`Switch` 需要用 `<label htmlFor>` 关联标签，或者传 `aria-label`。
 - `Select` 是原生 `<select>`，保留系统自带的下拉菜单和键盘操作。
 
@@ -245,3 +245,17 @@ npm test            # Storybook 组件测试：交互、键盘、焦点、无障
 npm run check       # 类型检查和 lint（包括禁止任意值、禁止组件里写死文字）
 npm run release -- 0.3.0   # 测试、构建，并打带 dist/ 的发布 tag
 ```
+
+## 尺寸与交互
+
+- Button、IconButton、Input、InputGroup、SearchField、NumberField、Select、Badge、Chip、Switch、Checkbox、Radio、Progress、Tabs 支持 `size="sm" | "md" | "lg"`，默认 md。IconButton 的 default 等同 md。原生输入和选择框仍接受数字 size。
+- Button 新增 ghost。loading 自动设置 aria-busy、禁用操作并在原位置显示 Spinner，单传 aria-busy 保持原行为。Tabs 默认 segmented，也可用 underline。
+- DropdownMenuItem 和 ContextMenuItem 均支持 tone="default" 或 "danger"，DropdownMenuItem 兼容 variant，tone 优先。
+- DialogContent、AlertDialogContent、DrawerContent 的 backdrop 默认 opaque，可选 blur 或 transparent。
+- Combobox、ListBox、Calendar、RangeCalendar、DatePicker、DateRangePicker 支持 name 和 required。选中值用隐藏字段提交，多选用 FormData.getAll(name) 读取。单日格式为 YYYY-MM-DD，范围为 start..end，如 2026-05-05..2026-05-08。空选择不提交字段。ListBox 可输入名称前缀，Combobox 方向键滚动到活动项。
+- Checkbox 和 Radio 的 readOnly 保留焦点。InputOTP 设置 required 后必须填满。TimeField 支持 required，Field 传入的 id 关联小时输入框。
+- 容器设置 data-density="compact" 或 "comfortable" 可调整间距，默认每格 4px。阴影用 --shadow-surface、--shadow-overlay、--shadow-dialog。--duration-fast、--duration-normal、--duration-slow 分别为 100、150、220ms，曲线为 --ease-out 和 --ease-in-out。层级使用 --z-dropdown、--z-overlay、--z-dialog、--z-toast。微交互尊重 prefers-reduced-motion。
+
+## 自动验证与文档部署
+
+主分支推送和拉取请求在 Node 24 与 Chromium 下运行检查、组件测试及组件库和文档构建。在仓库 Pages 设置中选择 GitHub Actions 后，main 推送或手动运行 Documentation 工作流会部署 site/dist。

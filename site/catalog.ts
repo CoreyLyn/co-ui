@@ -6,7 +6,9 @@ export const catalog = [
     description: "触发即时操作。用主按钮突出最重要的动作，危险操作使用独立的警示色。",
     group: "按钮与链接",
     props: [
-      ["variant", '"default" | "primary" | "danger"', "default", "操作的视觉层级"],
+      ["size", "sm | md | lg", "md", "控件尺寸"],
+      ["loading", "boolean", "false", "显示等待图标并禁用"],
+      ["variant", '"default" | "primary" | "danger" | "ghost"', "default", "操作的视觉层级"],
       ["type", '"button" | "submit" | "reset"', "button", "原生按钮行为"],
       ["disabled", "boolean", "false", "禁用交互"],
       ["asChild", "boolean", "false", "将样式传给唯一子元素"],
@@ -20,9 +22,10 @@ export const catalog = [
     description: "在紧凑工具栏中用图标执行操作，并提供读屏名称。",
     group: "按钮与链接",
     props: [
+      ["loading", "boolean", "false", "显示等待图标并禁用"],
       ["variant", "ghost | default | primary | danger", "ghost", "按钮外观"],
       ["label", "string", "必填", "按钮名称"],
-      ["size", '"default" | "sm"', "default", "按钮尺寸"],
+      ["size", '"default" | "sm" | "md" | "lg"', "md", "default 等同 md"],
       ["nativeTitle", "boolean", "true", "显示原生提示"],
     ],
   },
@@ -56,6 +59,7 @@ export const catalog = [
     description: "录入单行文本，支持原生表单属性。",
     group: "表单与输入",
     props: [
+      ["size", "sm | md | lg", "md", "控件尺寸"],
       ["placeholder", "string", "—", "输入提示"],
       ["readOnly", "boolean", "false", "只读模式"],
     ],
@@ -67,6 +71,7 @@ export const catalog = [
     description: "将前后缀、单位与输入区域组合在一起。",
     group: "表单与输入",
     props: [
+      ["size", "sm | md | lg", "md", "控件尺寸"],
       ["children", "ReactNode", "—", "组合输入和附加区域"],
       ["InputGroupInput.type", "string", "text", "输入类型"],
     ],
@@ -89,6 +94,7 @@ export const catalog = [
     description: "输入关键词并一键清空查询。",
     group: "表单与输入",
     props: [
+      ["size", "sm | md | lg", "md", "控件尺寸"],
       ["clearLabel", "string", "必填", "清空按钮名称"],
       ["onValueChange", "(value: string) => void", "—", "查询变化"],
     ],
@@ -100,6 +106,7 @@ export const catalog = [
     description: "按指定步长精确增减数值。",
     group: "表单与输入",
     props: [
+      ["size", "sm | md | lg", "md", "控件尺寸"],
       ["onValueChange", "(value: number) => void", "—", "值变化时调用"],
       ["min", "number", "不限", "下限"],
       ["max", "number", "不限", "上限"],
@@ -115,6 +122,7 @@ export const catalog = [
     description: "从少量固定选项中选择一项。",
     group: "表单与输入",
     props: [
+      ["size", "sm | md | lg", "md", "控件尺寸"],
       ["defaultValue", "string", "—", "初始选项"],
       ["readOnly", "boolean", "false", "锁定选择"],
     ],
@@ -126,6 +134,8 @@ export const catalog = [
     description: "独立切换一个选项的选中状态。",
     group: "表单与输入",
     props: [
+      ["size", "sm | md | lg", "md", "控件尺寸"],
+      ["readOnly", "boolean", "false", "保留焦点并锁定选择"],
       ["defaultChecked", "boolean", "false", "初始选中"],
       ["disabled", "boolean", "false", "禁用"],
     ],
@@ -137,6 +147,8 @@ export const catalog = [
     description: "为同组单选框设置相同的名称，实现互斥选择。",
     group: "表单与输入",
     props: [
+      ["size", "sm | md | lg", "md", "控件尺寸"],
+      ["readOnly", "boolean", "false", "保留焦点并锁定选择"],
       ["name", "string", "—", "互斥组名"],
       ["value", "string", "on", "提交值"],
     ],
@@ -170,6 +182,7 @@ export const catalog = [
     description: "即时开启或关闭一个设置。",
     group: "表单与输入",
     props: [
+      ["size", "sm | md | lg", "md", "控件尺寸"],
       ["checked", "boolean", "—", "受控开关"],
       ["onCheckedChange", "(checked: boolean) => void", "—", "状态变化"],
     ],
@@ -218,6 +231,8 @@ export const catalog = [
     description: "按位录入数字字符串，保留前导零。",
     group: "表单与输入",
     props: [
+      ["name", "string", "—", "表单字段名"],
+      ["required", "boolean", "false", "必须填满所有位"],
       ["onValueChange", "(value: string) => void", "—", "值变化时调用"],
       ["length", "number", "6", "位数"],
       ["defaultValue", "string", "空字符串", "初始验证码"],
@@ -230,6 +245,8 @@ export const catalog = [
     description: "常驻显示一组可用键盘选择的选项。",
     group: "选择与日期时间",
     props: [
+      ["name", "string", "—", "多选提交多个同名值"],
+      ["required", "boolean", "false", "原生必填校验"],
       ["onValueChange", "(value: string | null | string[]) => void", "—", "单选返回字符串或 null，多选返回数组"],
       ["selectionMode", '"single" | "multiple"', "single", "选择模式"],
       ["ListBoxOption.value", "string", "必填", "选项标识"],
@@ -242,6 +259,8 @@ export const catalog = [
     description: "输入关键词过滤选项，再选择并保存结果。",
     group: "选择与日期时间",
     props: [
+      ["name", "string", "—", "多选提交多个同名值"],
+      ["required", "boolean", "false", "原生必填校验"],
       ["selectionMode", "single | multiple", "single", "选择模式"],
       ["clearLabel", "string", "—", "传入后显示清除按钮"],
       ["onValueChange", "(value: string | null | string[]) => void", "—", "单选返回字符串或 null，多选返回数组"],
@@ -257,6 +276,8 @@ export const catalog = [
     description: "在常驻月视图中选择单日，日期使用 YYYY-MM-DD 格式。",
     group: "选择与日期时间",
     props: [
+      ["name", "string", "—", "表单字段名"],
+      ["required", "boolean", "false", "原生必填校验"],
       ["onValueChange", "(value: string | null) => void", "—", "值变化时调用"],
       ["value", "string | null", "—", "受控选择"],
       ["previousMonthLabel", "string", "必填", "上月按钮名称"],
@@ -272,6 +293,8 @@ export const catalog = [
     description: "依次点选起止日期，在月视图中突出整个区间。",
     group: "选择与日期时间",
     props: [
+      ["name", "string", "—", "提交 start..end"],
+      ["required", "boolean", "false", "原生必填校验"],
       ["onValueChange", "(value: DateRange | null) => void", "—", "值变化时调用"],
       ["value", "DateRange | null", "—", "受控选择"],
       ["previousMonthLabel", "string", "必填", "上月按钮名称"],
@@ -287,6 +310,8 @@ export const catalog = [
     description: "点击字段展开日历，选定日期后收起。",
     group: "选择与日期时间",
     props: [
+      ["name", "string", "—", "表单字段名"],
+      ["required", "boolean", "false", "原生必填校验"],
       ["clearLabel", "string", "—", "传入后显示清除按钮"],
       ["onValueChange", "(value: string | null) => void", "—", "值变化时调用"],
       ["placeholder", "string", "必填", "未选择日期时的提示"],
@@ -305,6 +330,8 @@ export const catalog = [
     description: "在弹出日历中依次指定开始和结束日期。",
     group: "选择与日期时间",
     props: [
+      ["name", "string", "—", "提交 start..end"],
+      ["required", "boolean", "false", "原生必填校验"],
       ["clearLabel", "string", "—", "传入后显示清除按钮"],
       ["onValueChange", "(value: DateRange | null) => void", "—", "值变化时调用"],
       ["placeholder", "string", "必填", "未选择日期时的提示"],
@@ -323,6 +350,9 @@ export const catalog = [
     description: "分段编辑小时与分钟，输出 HH:mm 字符串。",
     group: "选择与日期时间",
     props: [
+      ["name", "string", "—", "表单字段名"],
+      ["required", "boolean", "false", "原生必填校验"],
+      ["id", "string", "—", "关联小时输入框"],
       ["onValueChange", "(value: string) => void", "—", "值变化时调用"],
       ["hourLabel", "string", "必填", "小时名称"],
       ["minuteLabel", "string", "必填", "分钟名称"],
@@ -357,6 +387,8 @@ export const catalog = [
     description: "在同一空间切换关联内容。",
     group: "导航",
     props: [
+      ["size", "sm | md | lg", "md", "控件尺寸"],
+      ["variant", "segmented | underline", "segmented", "标签样式"],
       ["defaultValue", "string", "—", "初始页签"],
       ["TabsTrigger.value", "string", "必填", "对应面板标识"],
     ],
@@ -401,6 +433,7 @@ export const catalog = [
     description: "在当前任务上方展示需要集中处理的内容。",
     group: "浮层",
     props: [
+      ["DialogContent.backdrop", "opaque | blur | transparent", "opaque", "遮罩外观"],
       ["open", "boolean", "—", "受控显示"],
       ["DialogContent.closeLabel", "string", "—", "关闭按钮名称"],
     ],
@@ -412,6 +445,7 @@ export const catalog = [
     description: "在执行高风险操作前明确告知后果。",
     group: "浮层",
     props: [
+      ["AlertDialogContent.backdrop", "opaque | blur | transparent", "opaque", "遮罩外观"],
       ["defaultOpen", "boolean", "false", "默认打开"],
       ["onOpenChange", "(open: boolean) => void", "—", "显示变化"],
     ],
@@ -423,6 +457,7 @@ export const catalog = [
     description: "从页面边缘展开详情或辅助操作。",
     group: "浮层",
     props: [
+      ["DrawerContent.backdrop", "opaque | blur | transparent", "opaque", "遮罩外观"],
       ["DrawerContent.side", '"left" | "right" | "bottom"', "right", "展开方向"],
       ["DrawerContent.closeLabel", "string", "—", "关闭按钮名称"],
     ],
@@ -456,6 +491,7 @@ export const catalog = [
     description: "从触发按钮展开操作列表。",
     group: "浮层",
     props: [
+      ["DropdownMenuItem.tone", "default | danger", "default", "兼容 variant"],
       ["onOpenChange", "(open: boolean) => void", "—", "展开状态变化"],
       ["DropdownMenuItem.onSelect", "(event: Event) => void", "—", "选中操作"],
     ],
@@ -467,6 +503,7 @@ export const catalog = [
     description: "右键或长按目标打开关联操作。",
     group: "浮层",
     props: [
+      ["ContextMenuItem.tone", "default | danger", "default", "操作语义"],
       ["onOpenChange", "(open: boolean) => void", "—", "展开状态变化"],
       ["ContextMenuItem.disabled", "boolean", "false", "禁用操作"],
     ],
@@ -546,7 +583,8 @@ export const catalog = [
     description: "突出只读计数或状态。",
     group: "数据与展示",
     props: [
-      ["variant", "default | muted | accent | info | success | danger", "default", "语义外观"],
+      ["size", "sm | md | lg", "md", "控件尺寸"],
+      ["variant", "default | muted | accent | info | success | warning | danger", "default", "语义外观"],
       ["children", "ReactNode", "—", "徽标内容"],
     ],
   },
@@ -557,7 +595,8 @@ export const catalog = [
     description: "展示可移除的筛选条件。",
     group: "数据与展示",
     props: [
-      ["variant", "default | muted | accent | info | success | danger", "default", "语义外观"],
+      ["size", "sm | md | lg", "md", "控件尺寸"],
+      ["variant", "default | muted | accent | info | success | warning | danger", "default", "语义外观"],
       ["onRemove", "() => void", "—", "移除回调"],
       ["removeLabel", "string", "移除时必填", "移除按钮名称"],
     ],
@@ -658,9 +697,10 @@ export const catalog = [
     description: "展示完成比例，省略数值表示进度未知。",
     group: "反馈与状态",
     props: [
+      ["size", "sm | md | lg", "md", "控件尺寸"],
       ["value", "number", "—", "当前进度"],
       ["max", "number", "100", "上限"],
-      ["tone", "accent | info | success | danger", "accent", "进度颜色"],
+      ["tone", "neutral | accent | info | success | warning | danger", "accent", "进度颜色"],
     ],
   },
   {

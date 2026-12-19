@@ -13,7 +13,7 @@ export default function Example() {
       <Chip variant="muted">归档</Chip>
       <Chip variant="info">进行中</Chip>
       <Chip variant="success">已完成</Chip>
-      <Chip className="border-warning-line bg-warning-soft">即将到期</Chip>
+      <Chip variant="warning">即将到期</Chip>
       <Chip variant="danger">已逾期</Chip>
     </TagGroup>
   );

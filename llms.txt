@@ -39,6 +39,12 @@ danger #b3392f, #f08a7e
 danger-soft #fcece9, #392522
 danger-line #edbdb6, #744039
 highlight #c9952b, #e0b04a
+warning #795313, #efca82
+surface-secondary #f1f0ed, #292927
+overlay #ffffff, #1c1c1b
+field #ffffff, #1c1c1b
+field-hover #faf9f8, #222220
+field-border #dcdad5, #44433f
 warning-soft #fbf5e4, #2e2716
 warning-line #ecd9a8, #5c4a22
 backdrop rgba(39, 39, 37, 0.18), rgba(0, 0, 0, 0.45)
@@ -97,6 +103,20 @@ shadow rgba(39, 39, 37, 0.18), rgba(0, 0, 0, 0.5)
 
 ### 反馈与状态
 - Banner(title, description, actions) 默认 warning，EmptyState 默认 muted，Card 默认 default。tone 均可选 default / muted / info / success / warning / danger。通知按需加 role="status"，紧急错误用 role="alert"。
-- 只读计数用 Badge 或 badgeVariants，可移除筛选用 TagGroup(aria-label) > Chip(onRemove, removeLabel)。两者 variant 均为 default / muted / accent / info / success / danger。
-- Skeleton 用宽高类占位，Spinner(label) 表示忙碌，Progress(aria-label, value) 省略 value 表示未知进度，tone 可选 accent / info / success / danger。状态同时给出文字。
+- 只读计数用 Badge 或 badgeVariants，可移除筛选用 TagGroup(aria-label) > Chip(onRemove, removeLabel)。两者 variant 均为 default / muted / accent / info / success / warning / danger。
+- Skeleton 用宽高类占位，Spinner(label) 表示忙碌，Progress(aria-label, value) 省略 value 表示未知进度，tone 可选 neutral / accent / info / success / warning / danger。状态同时给出文字。
 - 挂载一次 <Toaster label={name} />，短暂提示调用 toast(message)，持续错误留在 Field 或 Banner。
+
+## 尺寸与交互
+
+- Button、IconButton、Input、InputGroup、SearchField、NumberField、Select、Badge、Chip、Switch、Checkbox、Radio、Progress、Tabs 支持 `size="sm" | "md" | "lg"`，默认 md。IconButton 的 default 等同 md。原生输入和选择框仍接受数字 size。
+- Button 新增 ghost。loading 自动设置 aria-busy、禁用操作并在原位置显示 Spinner，单传 aria-busy 保持原行为。Tabs 默认 segmented，也可用 underline。
+- DropdownMenuItem 和 ContextMenuItem 均支持 tone="default" 或 "danger"，DropdownMenuItem 兼容 variant，tone 优先。
+- DialogContent、AlertDialogContent、DrawerContent 的 backdrop 默认 opaque，可选 blur 或 transparent。
+- Combobox、ListBox、Calendar、RangeCalendar、DatePicker、DateRangePicker 支持 name 和 required。选中值用隐藏字段提交，多选用 FormData.getAll(name) 读取。单日格式为 YYYY-MM-DD，范围为 start..end，如 2026-05-05..2026-05-08。空选择不提交字段。ListBox 可输入名称前缀，Combobox 方向键滚动到活动项。
+- Checkbox 和 Radio 的 readOnly 保留焦点。InputOTP 设置 required 后必须填满。TimeField 支持 required，Field 传入的 id 关联小时输入框。
+- 容器设置 data-density="compact" 或 "comfortable" 可调整间距，默认每格 4px。阴影用 --shadow-surface、--shadow-overlay、--shadow-dialog。--duration-fast、--duration-normal、--duration-slow 分别为 100、150、220ms，曲线为 --ease-out 和 --ease-in-out。层级使用 --z-dropdown、--z-overlay、--z-dialog、--z-toast。微交互尊重 prefers-reduced-motion。
+
+## 自动验证与文档部署
+
+主分支推送和拉取请求在 Node 24 与 Chromium 下运行检查、组件测试及组件库和文档构建。在仓库 Pages 设置中选择 GitHub Actions 后，main 推送或手动运行 Documentation 工作流会部署 site/dist。

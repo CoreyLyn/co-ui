@@ -1,3 +1,4 @@
+import { backdrops, type BackdropProps } from "../../lib/panels";
 import { X } from "lucide-react";
 import { Dialog as DrawerPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
@@ -29,13 +30,13 @@ function DrawerOverlay({ className, ...props }: DrawerOverlayProps) {
   return (
     <DrawerPrimitive.Overlay
       data-slot="drawer-overlay"
-      className={cn("fixed inset-0 z-50 bg-backdrop", className)}
+      className={cn("fixed inset-0 z-overlay bg-backdrop", className)}
       {...props}
     />
   );
 }
 
-export type DrawerContentProps = ComponentProps<typeof DrawerPrimitive.Content> & {
+export type DrawerContentProps = ComponentProps<typeof DrawerPrimitive.Content> & BackdropProps & {
   side?: "left" | "right" | "bottom";
   /** 右上角关闭按钮的读屏文字。不传就不显示这个按钮。 */
   closeLabel?: string;
@@ -50,6 +51,7 @@ export function DrawerContent({
   className,
   children,
   side = "right",
+  backdrop = "opaque",
   closeLabel,
   onOpenAutoFocus,
   onCloseAutoFocus,
@@ -58,12 +60,12 @@ export function DrawerContent({
   const returnFocus = useReturnFocus(onOpenAutoFocus, onCloseAutoFocus);
   return (
     <DrawerPrimitive.Portal>
-      <DrawerOverlay />
+      <DrawerOverlay className={backdrops[backdrop]} />
       <DrawerPrimitive.Content
         data-slot="drawer-content"
         data-side={side}
         className={cn(
-          "fixed z-50 flex max-h-dvh flex-col overflow-y-auto border-line bg-canvas text-fg shadow-overlay outline-none",
+          "fixed z-dialog flex max-h-dvh flex-col overflow-y-auto border-line bg-overlay text-fg shadow-dialog outline-none",
           side === "bottom" ? "inset-x-0 bottom-0 rounded-t-2xl border-t" : "inset-y-0 w-full max-w-104",
           side === "right" && "right-0 border-l",
           side === "left" && "left-0 border-r",

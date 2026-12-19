@@ -70,5 +70,6 @@ export const Keyboard: Story = {
     await openMenu(trigger);
     await expect(screen.getByRole("menuitemcheckbox")).not.toBeChecked();
     await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   },
 };

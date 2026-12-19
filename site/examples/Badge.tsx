@@ -7,7 +7,7 @@ export default function Example() {
       <Badge variant="accent">新功能</Badge>
       <Badge variant="info">处理中</Badge>
       <Badge variant="success">已发布</Badge>
-      <Badge className="bg-warning-soft text-fg">待确认</Badge>
+      <Badge variant="warning">待确认</Badge>
       <Badge variant="danger">失败</Badge>
     </div>
   );

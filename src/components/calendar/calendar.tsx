@@ -1,3 +1,4 @@
+import { FormValues, dateValues } from "../../lib/form-values";
 import { useState, useRef, type ComponentProps } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Icon } from "../icon/icon";
@@ -17,6 +18,9 @@ export type CalendarOptions = {
   className?: string;
 };
 type Props<T> = CalendarOptions & {
+  /** 单日提交 YYYY-MM-DD，范围提交 start..end。 */
+  name?: string;
+  required?: boolean;
   value?: T | null;
   defaultValue?: T | null;
   onValueChange?: (value: T | null) => void;
@@ -137,6 +141,7 @@ function MonthGrid(props: (CalendarProps & { range: false }) | (RangeCalendarPro
       data-slot={props.range ? "range-calendar" : "calendar"}
       className={cn("w-fit rounded-xl border border-line bg-canvas p-2 text-fg", className)}
     >
+      <FormValues name={props.name} required={props.required} values={dateValues(selected)} target="table button[tabindex='0']" />
       <div className="mb-1 flex items-center justify-between">
         {arrow(-1, previousMonthLabel)}
         <span aria-live="polite" className="font-medium">

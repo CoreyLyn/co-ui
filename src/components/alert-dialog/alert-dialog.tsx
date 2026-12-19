@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { AlertDialog as Primitive } from "radix-ui";
-import { dialogPanel } from "../../lib/panels";
+import { dialogPanel, backdrops, type BackdropProps } from "../../lib/panels";
 export type AlertDialogProps = ComponentProps<typeof Primitive.Root>;
 
 export function AlertDialog(props: AlertDialogProps) {
@@ -14,12 +14,12 @@ export function AlertDialogTrigger(props: AlertDialogTriggerProps) {
   return <Primitive.Trigger data-slot="alert-dialog-trigger" {...props} />;
 }
 
-export type AlertDialogContentProps = ComponentProps<typeof Primitive.Content>;
+export type AlertDialogContentProps = ComponentProps<typeof Primitive.Content> & BackdropProps;
 
-export function AlertDialogContent({ className, ...props }: AlertDialogContentProps) {
+export function AlertDialogContent({ backdrop = "opaque", className, ...props }: AlertDialogContentProps) {
   return (
     <Primitive.Portal>
-      <Primitive.Overlay className="fixed inset-0 z-50 bg-backdrop" data-slot="alert-dialog-overlay" />
+      <Primitive.Overlay className={cn("fixed inset-0 z-overlay", backdrops[backdrop])} data-slot="alert-dialog-overlay" />
       <Primitive.Content data-slot="alert-dialog-content" className={cn(dialogPanel, className)} {...props} />
     </Primitive.Portal>
   );
