@@ -86,3 +86,14 @@ export {
   type CommandShortcutProps,
 } from "./components/command/command";
 export { Toaster, toast, type ToasterProps } from "./components/toast/toast";
+export { IconButton, type IconButtonProps } from "./components/icon-button/icon-button";
+export { Checkbox, Radio, type CheckboxProps, type RadioProps } from "./components/choice/choice";
+export {
+  Disclosure, DisclosureTrigger, DisclosureContent,
+  type DisclosureProps, type DisclosureTriggerProps, type DisclosureContentProps,
+} from "./components/disclosure/disclosure";
+export { EmptyState, Banner, type EmptyStateProps, type BannerProps } from "./components/feedback/feedback";
+export {
+  Field, FieldLabel, FieldDescription, FieldError,
+  type FieldProps, type FieldControlProps, type FieldLabelProps, type FieldDescriptionProps, type FieldErrorProps,
+} from "./components/field/field";

@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { Switch as SwitchPrimitive } from "radix-ui";
+import { focusRing } from "../../lib/focus";
 import { cn } from "../../lib/cn";
 
 export type SwitchProps = ComponentProps<typeof SwitchPrimitive.Root>;
@@ -14,7 +15,8 @@ export function Switch({ className, ...props }: SwitchProps) {
       className={cn(
         "inline-flex h-4 w-7 shrink-0 cursor-pointer items-center rounded-full bg-fg-faint p-0.5 transition-colors",
         "state-checked:bg-accent",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+        focusRing,
+        "focus-visible:outline-offset-2",
         "disabled:cursor-default disabled:opacity-50",
         className,
       )}

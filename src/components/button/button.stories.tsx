@@ -31,6 +31,8 @@ function AllStatesGrid() {
             <Icon icon={Plus} />
             {variant} with icon
           </Button>
+          <Button variant={variant} aria-pressed>Pressed {variant}</Button>
+          <Button variant={variant} aria-busy>Busy {variant}</Button>
           <Button variant={variant} disabled>
             {variant} disabled
           </Button>
@@ -114,3 +116,31 @@ export const PrimaryWithCustomAccent: Story = {
     await expect(getComputedStyle(canvas.getByRole("button")).backgroundColor).toBe(rgb("#3d7a4f"));
   },
 };
+
+export const StateFeedback: Story = {
+  ...AllStates,
+  globals: { theme: "light" },
+  play: async ({ canvas, userEvent }) => {
+    for (const variant of ["default", "primary", "danger"]) {
+      const button = (name: string) => canvas.getByRole("button", { name });
+      const busy = button(`Busy ${variant}`);
+      const normal = button(variant);
+      const pressed = button(`Pressed ${variant}`);
+      await expect(getComputedStyle(busy).cursor).toBe("progress");
+      await expect(getComputedStyle(busy).borderStyle).toBe("dashed");
+      await expect(getComputedStyle(busy, "::after").content).toBe("none");
+      await expect(getComputedStyle(busy).height).toBe(getComputedStyle(normal).height);
+      await expect(getComputedStyle(pressed).backgroundColor).not.toBe(getComputedStyle(normal).backgroundColor);
+      await expect(getComputedStyle(pressed).outlineStyle).toBe("none");
+      await expect(getComputedStyle(pressed).boxShadow).toBe("none");
+      await userEvent.tab();
+      await expect(normal).toHaveFocus();
+      await userEvent.tab();
+      await userEvent.tab();
+      await expectFocusRing(pressed);
+      await userEvent.tab();
+      await expect(busy).toHaveFocus();
+    }
+  },
+};
+export const StateFeedbackDark: Story = { ...StateFeedback, globals: { theme: "dark" } };

@@ -3,14 +3,14 @@
 React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用共用同一套外观。
 
 - 设计值：颜色（浅色和深色两套）、字号、字重、圆角、间距、阴影，在 `theme.css` 里统一定义。
-- 组件：Button、Input、Select、Switch、Card、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及交互组件 Dialog、Command（命令面板）、Toast。
+- 组件：Button、IconButton、Field、Input、Select、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及交互组件 Dialog、Command（命令面板）、Toast。
 - 组件里没有任何内置文字，按钮文字、读屏文字、占位文字都由使用者通过 props 传入。
 
 ## 接入
 
 ### 1. 安装
 
-用 git tag 固定版本：
+用 git tag 固定版本。下例仅示范安装命令，使用新增组件前先确认目标 tag 已导出所需 API。
 
 ```sh
 npm install "github:CoreyLyn/co-ui#v0.2.0"
@@ -90,6 +90,36 @@ import { Icon } from "co-ui";
 
 lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布、线宽 2、圆头圆角。
 
+## 组件选用指南
+
+无需给应用加 Provider。编码 Agent 应先核对安装版本的导出，再按场景选用组件。
+
+| 场景 | 优先选用 | 注意事项 |
+| --- | --- | --- |
+| 文字操作、开关式筛选 | `Button` | `aria-pressed` 表示持续选中，`aria-busy` 显示进度光标和虚线边框。需阻止重复提交时同时传 `disabled` |
+| 纯图标操作 | `IconButton` 包 `Icon` | 必传 `label`，同时用于读屏名称和 title。默认 ghost，另有 default、primary、danger。常规 28px，sm 24px |
+| 单行输入、有限选项 | `Field` 配 `Input` 或 `Select` | 默认宽 200px，允许收缩。Select 的 className 作用于控件，wrapperClassName 控制外层布局 |
+| 多选、互斥单选、即时开关 | `Checkbox`、同名 `Radio`、`Switch` | 用可见标签关联控件，选项组用 fieldset 和 legend。保留原生 name、value 和 disabled 语义 |
+| 展开补充信息 | `Disclosure` | 第一个子元素用 DisclosureTrigger，后接 DisclosureContent。展开由原生 open 和 onToggle 管理 |
+| 空列表、持续提醒 | `EmptyState`、`Banner` | 用 title、description、actions 组合。默认 muted、warning，错误传 tone="danger"。需要播报时由应用选 role="status" 或紧急的 role="alert" |
+| 普通容器、行、计数 | `Card`、`List` 和 `ListRow`、`Badge` | 中性标签用 Badge 的 muted 变体，错误说明用 ListRowDescription 的 danger 色调 |
+| 页面层次 | `PageHeader`、`Breadcrumb`、`PageTitle`、`SectionTitle` | 页面布局和业务操作由使用者组合，保持标题层级 |
+| 需确认的操作、搜索、短暂反馈 | `Dialog`、`CommandDialog`、`toast` | 对话框长内容可内部滚动。快捷键用 Kbd，持续错误保留在字段或 Banner 中 |
+
+已有等价组件时，禁止手写原生控件来复制外观，也不要复制焦点环、硬编码颜色或使用 Tailwind 任意值。对于尚无等价语义的控件（如多行文本），保留原生语义并使用现有设计值。组件源码中的可见文案、占位文字和读屏名称都由调用方传入。业务文案与操作留在应用层。
+
+### 字段关联
+
+```tsx
+<Field label={m.name} description={m.hint} error={error}>
+  {(control) => <Input {...control} name="name" readOnly={locked} />}
+</Field>
+```
+
+将 control 展开到唯一的可标记控件上。Field 自动关联标签、说明和错误，错误清除时同步移除无效状态。需要固定控件 ID 用 controlId，已有说明 ID 用 describedBy 追加。自定义布局可单独组合 FieldLabel、FieldDescription、FieldError 并自行关联。
+
+Select 的 readOnly 由组件拦截指针和键盘更改，保持可聚焦和表单提交。原生 select 没有 readonly 属性，需锁定业务值时同时使用受控 value。disabled 会让原生控件退出表单提交。
+
 ## 组件
 
 完整的状态和用法见 Storybook（`npm run storybook`）。几个约定：
@@ -142,7 +172,7 @@ lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布�
 </CommandDialog>
 ```
 
-- `label` 是输入框和结果列表的读屏名称，必须传。
+- 必传 `label`，默认也用于输入框和结果列表。可用 `inputLabel`、`listLabel` 独立命名。用 `contentRef` 获取浮层节点，在 `onOpenAutoFocus`、`onCloseAutoFocus` 中调用 `event.preventDefault()` 后自行安排焦点。
 - `CommandEmpty` 放在 `CommandList` 后面，不要放进列表里。没有条目时列表会整个隐藏。
 - 结果由外部搜索得到时，给 `Command` 或 `CommandDialog` 传 `shouldFilter={false}`。这时只渲染外部给出的条目，`value` 用条目 id 就行。
 

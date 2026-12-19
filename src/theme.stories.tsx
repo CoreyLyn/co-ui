@@ -21,6 +21,8 @@ const expected: Record<string, [string, string]> = {
   badge: ["#f4e7c8", "#4a3d1f"],
   "badge-fg": ["#7a5a1e", "#e8cf94"],
   danger: ["#b3392f", "#f08a7e"],
+  "danger-soft": ["#fcece9", "#392522"],
+  "danger-line": ["#edbdb6", "#744039"],
   highlight: ["#c9952b", "#e0b04a"],
   "warning-soft": ["#fbf5e4", "#2e2716"],
   "warning-line": ["#ecd9a8", "#5c4a22"],

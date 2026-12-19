@@ -153,3 +153,25 @@ export const WithoutTrigger: Story = {
     await expect(opener).toHaveFocus();
   },
 };
+
+export const ShortViewport: Story = {
+  render: () => (
+    <Dialog defaultOpen>
+      <DialogContent>
+        <DialogTitle>Review</DialogTitle>
+        <DialogDescription>Read all entries before continuing.</DialogDescription>
+        <div className="h-screen shrink-0">Long content</div>
+        <DialogClose asChild><Button>Finish</Button></DialogClose>
+      </DialogContent>
+    </Dialog>
+  ),
+  play: async () => {
+    const dialog = await screen.findByRole("dialog", { name: "Review" });
+    await expect(dialog.clientHeight).toBeLessThan(window.innerHeight);
+    await expect(dialog.scrollHeight).toBeGreaterThan(dialog.clientHeight);
+    await expect(getComputedStyle(dialog).overflowY).toBe("auto");
+    screen.getByRole("button", { name: "Finish" }).scrollIntoView();
+    await expect(dialog.scrollTop).toBeGreaterThan(0);
+  },
+};
+export const ShortViewportDark: Story = { ...ShortViewport, globals: { theme: "dark" } };

@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { Slash } from "lucide-react";
 import { Slot } from "radix-ui";
+import { focusRing } from "../../lib/focus";
 import { cn } from "../../lib/cn";
 import { Icon } from "../icon/icon";
 
@@ -49,7 +50,7 @@ export function BreadcrumbLink({ className, asChild = false, ...props }: Breadcr
       data-slot="breadcrumb-link"
       className={cn(
         "cursor-pointer rounded-sm text-fg-muted transition-colors hover:text-fg",
-        "focus-visible:outline-2 focus-visible:outline-accent",
+        focusRing,
         className,
       )}
       {...props}

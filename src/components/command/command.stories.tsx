@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { expect, fn, screen, waitFor } from "storybook/test";
 import { rgb } from "../../../.storybook/test-helpers";
 import { Button } from "../button/button";
@@ -204,3 +204,35 @@ export const InDialogOpen: Story = {
   },
 };
 export const InDialogOpenDark: Story = { ...InDialogOpen, globals: { theme: "dark" } };
+
+export const SeparateLabels: Story = {
+  render: function SearchDialog() {
+    const content = useRef<HTMLDivElement>(null);
+    const destination = useRef<HTMLButtonElement>(null);
+    return (
+      <>
+        <Button ref={destination}>Destination</Button>
+        <CommandDialog label="Find" inputLabel="Query" listLabel="Matches" defaultOpen
+          contentRef={content}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            content.current?.focus();
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            destination.current?.focus();
+          }}>
+          <CommandInput />
+          <CommandList><Results /></CommandList>
+        </CommandDialog>
+      </>
+    );
+  },
+  play: async ({ userEvent }) => {
+    await expect(await screen.findByRole("dialog", { name: "Find" })).toHaveFocus();
+    await expect(screen.getByRole("combobox", { name: "Query" })).toBeVisible();
+    await expect(screen.getByRole("listbox", { name: "Matches" })).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Destination" })).toHaveFocus());
+  },
+};

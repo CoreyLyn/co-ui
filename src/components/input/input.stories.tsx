@@ -20,6 +20,8 @@ function AllStatesGrid() {
       <Input aria-label="Empty" placeholder="Placeholder" />
       <Input aria-label="Filled" defaultValue="Filled value" />
       <Input aria-label="Disabled" defaultValue="Disabled" disabled />
+      <Input aria-label="Locked" defaultValue="Locked" readOnly />
+      <Input aria-label="Invalid" aria-invalid />
       <Input aria-label="Wide" className="w-80" defaultValue="Extra wide" />
     </div>
   );
@@ -53,5 +55,17 @@ export const TextFromProps: Story = {
   play: async ({ canvas }) => {
     const input = canvas.getByRole("textbox", { name: "Name" });
     await expect(input).toHaveAttribute("placeholder", "Type a name");
+  },
+};
+
+export const FieldStates: Story = {
+  ...AllStates,
+  play: async ({ canvas, userEvent }) => {
+    const locked = canvas.getByRole("textbox", { name: "Locked" });
+    await userEvent.type(locked, "abc");
+    await expect(locked).toHaveValue("Locked");
+    const invalid = canvas.getByRole("textbox", { name: "Invalid" });
+    await expect(getComputedStyle(invalid).borderColor).not.toBe(getComputedStyle(locked).borderColor);
+    await expect(getComputedStyle(invalid).backgroundColor).not.toBe(getComputedStyle(locked).backgroundColor);
   },
 };

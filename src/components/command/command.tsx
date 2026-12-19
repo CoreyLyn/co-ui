@@ -8,18 +8,20 @@ import { Kbd, type KbdProps } from "../kbd/kbd";
 export type CommandProps = ComponentProps<typeof CommandPrimitive> & {
   /** 输入框和结果列表的读屏名称。 */
   label: string;
+  inputLabel?: string;
+  listLabel?: string;
 };
 
 /**
  * 可搜索的命令列表。输入过滤、方向键移动、回车选中、输入法选字由 cmdk 处理。
  * 结果由外部搜索得到时，传 `shouldFilter={false}`，只渲染外部给出的条目。
  */
-export function Command({ className, label, ...props }: CommandProps) {
+export function Command({ className, label, inputLabel, listLabel, ...props }: CommandProps) {
   return (
-    <CommandLabel value={label}>
+    <CommandLabel value={listLabel ?? label}>
       <CommandPrimitive
-        label={label}
-      data-slot="command"
+        label={inputLabel ?? label}
+        data-slot="command"
         className={cn("flex flex-col overflow-hidden bg-canvas text-fg", className)}
         {...props}
       />
@@ -27,12 +29,14 @@ export function Command({ className, label, ...props }: CommandProps) {
   );
 }
 
-// 结果列表和输入框用同一个读屏名称。
+// 列表可指定独立的读屏名称。
 const CommandLabelContext = createContext("");
 const CommandLabel = CommandLabelContext.Provider;
 
 export type CommandDialogProps = ComponentProps<typeof DialogPrimitive.Root> &
+  Pick<ComponentProps<typeof DialogPrimitive.Content>, "onOpenAutoFocus" | "onCloseAutoFocus"> &
   CommandProps & {
+    contentRef?: Ref<HTMLDivElement>;
     /** 加在浮层外框上的类名；`className` 加在 Command 上。 */
     contentClassName?: string;
   };
@@ -44,16 +48,20 @@ export function CommandDialog({
   onOpenChange,
   modal,
   label,
+  contentRef,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   contentClassName,
   children,
   ...props
 }: CommandDialogProps) {
-  const returnFocus = useReturnFocus();
+  const returnFocus = useReturnFocus(onOpenAutoFocus, onCloseAutoFocus);
   return (
     <DialogPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} modal={modal}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay data-slot="command-overlay" className="fixed inset-0 z-50 bg-backdrop" />
         <DialogPrimitive.Content
+          ref={contentRef}
           data-slot="command-dialog"
           aria-describedby={undefined}
           {...returnFocus}

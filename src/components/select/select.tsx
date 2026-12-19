@@ -4,19 +4,50 @@ import { cn } from "../../lib/cn";
 import { Icon } from "../icon/icon";
 import { fieldClassName } from "../input/input";
 
-export type SelectProps = ComponentProps<"select">;
+export type SelectProps = ComponentProps<"select"> & {
+  readOnly?: boolean;
+  wrapperClassName?: string;
+};
 
 /**
  * 原生 `<select>`：保留系统的下拉菜单和键盘行为，外观和 Input 一致。
  * 箭头不用系统自带的（位置和样式无法控制），改为叠一个 lucide 的 ChevronDown，离右边框 8px。
  * `className` 作用在 `<select>` 上。
  */
-export function Select({ className, ...props }: SelectProps) {
+export function Select({ className, wrapperClassName, readOnly, onPointerDown, onMouseDown, onClick, onKeyDown, ...props }: SelectProps) {
   return (
-    <span data-slot="select-wrapper" className="relative inline-flex min-w-0 max-w-full max-md:w-full">
+    <span data-slot="select-wrapper" className={cn("relative inline-flex min-w-0 max-w-full max-md:w-full", wrapperClassName)}>
       <select
         data-slot="select"
-        className={cn(fieldClassName, "peer w-full cursor-pointer appearance-none pr-7", className)}
+        aria-readonly={readOnly}
+        onPointerDown={(event) => {
+          if (readOnly) {
+            event.preventDefault();
+            event.currentTarget.focus();
+          }
+          onPointerDown?.(event);
+        }}
+        onClick={(event) => {
+          if (readOnly) event.preventDefault();
+          onClick?.(event);
+        }}
+        onMouseDown={(event) => {
+          if (readOnly) {
+            event.preventDefault();
+            event.currentTarget.focus();
+          }
+          onMouseDown?.(event);
+        }}
+        onKeyDown={(event) => {
+          if (readOnly && event.key !== "Tab" && event.key !== "Escape") event.preventDefault();
+          onKeyDown?.(event);
+        }}
+        className={cn(
+          fieldClassName,
+          "peer w-50 appearance-none pr-7",
+          readOnly ? "cursor-default bg-surface text-fg-muted" : "cursor-pointer",
+          className,
+        )}
         {...props}
       />
       <Icon

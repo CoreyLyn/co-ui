@@ -17,7 +17,8 @@ export const Default: Story = {
   },
 };
 
-export const AllStatesDark: Story = { globals: { theme: "dark" } };
+export const AllStates: Story = { ...Default };
+export const AllStatesDark: Story = { ...AllStates, globals: { theme: "dark" } };
 
 /** asChild 换成其他级别的标题，样式不变。 */
 export const OtherLevel: Story = {
