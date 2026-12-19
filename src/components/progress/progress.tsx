@@ -3,7 +3,7 @@ import type { AccessibleName } from "../../lib/accessible-name";
 import { cn } from "../../lib/cn";
 
 export type ProgressProps = Omit<ComponentProps<"div">, "children"> &
-  AccessibleName & { value?: number; max?: number; tone?: "accent" | "danger" };
+  AccessibleName & { value?: number; max?: number; tone?: "accent" | "danger" | "success" | "info" };
 
 export function Progress({ value, max = 100, tone = "accent", className, ...props }: ProgressProps) {
   const limit = Number.isFinite(max) && max > 0 ? max : 100;
@@ -23,7 +23,7 @@ export function Progress({ value, max = 100, tone = "accent", className, ...prop
         data-slot="progress-indicator"
         className={cn(
           "h-full rounded-full",
-          tone === "accent" ? "bg-accent" : "bg-danger",
+          { accent: "bg-accent", danger: "bg-danger", success: "bg-success", info: "bg-info" }[tone],
           current === undefined && "mx-auto w-1/3",
         )}
         style={current === undefined ? undefined : { width: `${(current / limit) * 100}%` }}

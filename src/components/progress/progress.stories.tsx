@@ -14,6 +14,8 @@ function Grid() {
           <Progress aria-labelledby={name} max={20} value={[13, 8][i]} tone={i === 1 ? "danger" : "accent"} />
         </div>
       ))}
+      <Progress aria-label="Processing" tone="info" value={60} />
+      <Progress aria-label="Completed" tone="success" value={100} />
     </div>
   );
 }

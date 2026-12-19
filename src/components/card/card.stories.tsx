@@ -9,7 +9,7 @@ const meta = {
   title: "Components/Card",
   component: Card,
   args: { children: "Card content" },
-  argTypes: { tone: { control: "inline-radio", options: ["default", "muted", "warning", "danger"] } },
+  argTypes: { tone: { control: "inline-radio", options: ["default", "muted", "info", "success", "warning", "danger"] } },
 } satisfies Meta<typeof Card>;
 
 export default meta;
@@ -22,6 +22,8 @@ function AllStatesGrid() {
     <div className="flex flex-col gap-3">
       <Card>Default tone</Card>
       <Card tone="muted">Muted tone</Card>
+      <Card tone="success">Success tone</Card>
+      <Card tone="info">Info tone</Card>
       <Card tone="danger">Danger tone</Card>
       <Card tone="warning">Warning tone</Card>
     </div>

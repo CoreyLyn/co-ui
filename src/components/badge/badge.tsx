@@ -7,6 +7,9 @@ export const badgeVariants = cva("inline-block min-w-5 rounded-sm px-1.5 text-ce
     variant: {
       default: "bg-badge text-badge-fg",
       accent: "bg-accent-soft text-accent-strong",
+      success: "bg-success-soft text-success",
+      info: "bg-info-soft text-info",
+      danger: "bg-danger-soft text-danger",
       muted: "bg-hover text-fg-muted",
     },
   },

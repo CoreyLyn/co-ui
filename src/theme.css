@@ -33,6 +33,12 @@
   --color-accent-fg: light-dark(#ffffff, #1c1c1b);
   --color-badge: light-dark(#f4e7c8, #4a3d1f);
   --color-badge-fg: light-dark(#7a5a1e, #e8cf94);
+  --color-success: light-dark(#306b4c, #8acba3);
+  --color-success-soft: light-dark(#eaf5ed, #203329);
+  --color-success-line: light-dark(#b5d9bf, #3d644d);
+  --color-info: light-dark(#385f86, #95bfe9);
+  --color-info-soft: light-dark(#ebf2fa, #212f40);
+  --color-info-line: light-dark(#bdcfe5, #425e7c);
   --color-danger: light-dark(#b3392f, #f08a7e);
   --color-danger-soft: light-dark(#fcece9, #392522);
   --color-danger-line: light-dark(#edbdb6, #744039);

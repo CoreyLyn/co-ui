@@ -1,0 +1,102 @@
+# co-ui
+
+React 19 通用组件库。组件和类型从 "co-ui" 命名导入。每个组件 X 对应 XProps，具体约束见 dist/index.d.ts。按 Git tag 固定版本。
+
+## 接入与约束
+
+- Tailwind v4 入口依次写 @import "tailwindcss"; @import "co-ui/theme.css"; @source "../node_modules/co-ui/dist"; 最后一项按 CSS 文件位置调整。
+- 无需全局 Provider。light-dark() 默认跟随系统，可在 html 设置 data-theme="light" 或 "dark"。TooltipProvider 仅用于提示区域。
+- @theme static 清空默认设计值。只允许覆盖 accent 系列，必要时可改 font-sans。禁止任意值、未知或冲突类。用 cn(base, className) 让外部样式优先。
+- 所有文案由调用方传入，包括 children、占位符、空状态、aria-label、关闭和删除按钮名称。保留焦点环，动画尊重 prefers-reduced-motion。data-slot 用小写短横线。
+
+## Token 速查
+
+颜色按 --color- 后缀列出，依次为浅色和深色。例：bg-info-soft text-info border border-info-line。
+
+canvas #ffffff, #1c1c1b
+surface #f8f7f5, #232321
+selected #e9e8e6, #353431
+hover #efeeec, #2c2b29
+line #ededea, #333230
+border #dcdad5, #44433f
+border-strong #c9c6c0, #5a5853
+fg #272725, #e6e4df
+fg-muted #66645f, #a3a09a
+fg-faint #9b9892, #75726c
+accent #93476b, #d68bb0
+accent-soft #f2e4eb, #43283a
+accent-strong #7f3c5c, #e3a5c3
+accent-fg #ffffff, #1c1c1b
+badge #f4e7c8, #4a3d1f
+badge-fg #7a5a1e, #e8cf94
+success #306b4c, #8acba3
+success-soft #eaf5ed, #203329
+success-line #b5d9bf, #3d644d
+info #385f86, #95bfe9
+info-soft #ebf2fa, #212f40
+info-line #bdcfe5, #425e7c
+danger #b3392f, #f08a7e
+danger-soft #fcece9, #392522
+danger-line #edbdb6, #744039
+highlight #c9952b, #e0b04a
+warning-soft #fbf5e4, #2e2716
+warning-line #ecd9a8, #5c4a22
+backdrop rgba(39, 39, 37, 0.18), rgba(0, 0, 0, 0.45)
+shadow rgba(39, 39, 37, 0.18), rgba(0, 0, 0, 0.5)
+
+- --font-sans 系统字栈，--default-font-family 引用它。--text-{xs,sm,md,base,lg,xl,2xl} 对应 11/12/13/14/15/17/24px，配套 --line-height 均为 1.5。根字号 14px。
+- --font-weight-{normal,medium,semibold,bold} = 400/500/600/700。--leading-{none,snug,normal} = 1/1.4/1.5。
+- --spacing = 4px，p-2 为 8px。--radius-{xs,sm,md,lg,xl,2xl,full} = 2/4/5/6/8/10/9999px。
+- --breakpoint-md = 760px。--shadow-overlay = 0 16px 48px var(--color-shadow)。
+- --default-transition-duration = 150ms，--default-transition-timing-function = cubic-bezier(0.4, 0, 0.2, 1)。
+
+## 组件组合
+
+下列 > 表示嵌套，+ 表示并列。括号标出关键属性。
+
+### 按钮
+- ButtonGroup(aria-label) > Button(aria-pressed) + IconButton(label) > Icon(icon)。文字按钮用 buttonVariants 复用样式；纯图标按钮不要用普通 button 拼装。Icon 接收 lucide-react 图标，iconSpec 统一尺寸与线宽。
+
+### 表单与输入
+- Field(label, description, error) 用函数子节点关联控件：<Field label={name}>{control => <Input {...control} />}</Field>。多行换成 Textarea。手动布局用 FieldLabel、FieldDescription、FieldError，保留 FieldControlProps 里的 id 和 ARIA 关联。
+- Fieldset > FieldsetLegend + FieldsetDescription + FieldsetContent > Field。
+- InputGroup > InputGroupAddon + InputGroupInput + InputGroupAddon，前后缀放单位或操作。
+- SearchField(clearLabel, onValueChange) 支持清空；NumberField(decrementLabel, incrementLabel, step) 精确增减。
+- Slider(aria-label) 单值，双值提供 thumbLabels。InputOTP(aria-label, length) 用数字字符串保留前导零。
+- label > Checkbox 或 Radio，同名单选互斥。CheckboxGroup(value, onValueChange) > Checkbox(value) 收集数组；RadioGroup > RadioGroupItem(value) 键盘单选。Switch(checked, onCheckedChange) 表示即时切换。
+
+### 选择与日期时间
+- 不手写 <select>。少量固定项用 Select > SelectOptGroup(label) > SelectOption(value)，无需分组时直接放选项。
+- 常驻列表用 ListBox > ListBoxGroup > ListBoxLabel + ListBoxOption(value)，空内容用 ListBoxEmpty。多选设 selectionMode="multiple"。
+- 搜索并保存选项用 Combobox(items: ComboboxItem[], empty, aria-label)，搜索后执行操作用 Command。
+- 常驻单日用 Calendar，范围用 RangeCalendar。按需展开用 DatePicker 或 DateRangePicker，另传 placeholder、aria-label。共用 CalendarOptions，传 previousMonthLabel、nextMonthLabel。日期为 YYYY-MM-DD，DateRange 含 start、end。
+- TimeField(hourLabel, minuteLabel, onValueChange) 接收 HH:MM 或空字符串。
+
+### 导航
+- Link(href) 跨页。PageHeader > Breadcrumb + PageTitle。Breadcrumb > BreadcrumbItem > BreadcrumbLink，项间插入 BreadcrumbSeparator，末项用 BreadcrumbPage。
+- Tabs > TabsList(aria-label) + TabsContent(value)，TabsList > TabsTrigger(value)，按相同值配对。
+- Pagination(aria-label) > PaginationContent > PaginationItem > PaginationButton(active) 或 PaginationEllipsis(label)。
+
+### 浮层
+- 短表单用 Dialog > DialogTrigger + DialogContent(closeLabel)。内容用 DialogHeader > DialogTitle + DialogDescription，底部 DialogFooter > DialogClose。DialogOverlay 为遮罩。
+- 高风险确认用 AlertDialog > AlertDialogTrigger + AlertDialogContent，内放 AlertDialogHeader > AlertDialogTitle + AlertDialogDescription 和 AlertDialogFooter > AlertDialogCancel + AlertDialogAction，操作用 asChild 包 Button。
+- 侧边详情用 Drawer > DrawerTrigger + DrawerContent(side, closeLabel)，内容依次为 DrawerHeader > DrawerTitle + DrawerDescription、DrawerBody、DrawerFooter > DrawerClose。
+- TooltipProvider > Tooltip > TooltipTrigger(asChild) + TooltipContent。触发器用 IconButton(label, nativeTitle=false)，提示内不放交互。
+- Popover > PopoverTrigger + PopoverContent(aria-label) > PopoverClose，适合锚点旁操作。
+- DropdownMenu > DropdownMenuTrigger + DropdownMenuContent > DropdownMenuGroup > DropdownMenuLabel + DropdownMenuItem + DropdownMenuCheckboxItem。DropdownMenuSeparator 分隔，DropdownMenuShortcut 展示快捷键。
+- ContextMenu > ContextMenuTrigger + ContextMenuContent > ContextMenuGroup > ContextMenuLabel + ContextMenuItem + ContextMenuCheckboxItem。ContextMenuSeparator 分隔，ContextMenuShortcut 展示快捷键。同步提供可见菜单入口。
+- 页内 Command 或浮层 CommandDialog > CommandInput + CommandList > CommandEmpty + CommandItem(onSelect) > CommandItemTitle + CommandItemDescription + CommandShortcut。
+
+### 布局与展示
+- Card(tone) 直接传 children 或组合 CardHeader > CardTitle + CardDescription、CardContent、CardFooter。cardVariants 可复用外观。
+- SectionTitle 后放 List > ListRow > ListRowMain + ListRowActions，主区用 ListRowTitle + ListRowDescription。
+- 跨行对比用 Table > TableCaption + TableHeader + TableBody + TableFooter，分区内用 TableRow，列头 TableHead(scope="col")，数据 TableCell。
+- 不手写 <details>。单块展开用 Disclosure > DisclosureTrigger + DisclosureContent，多块用 Accordion > AccordionItem(value) > AccordionTrigger + AccordionContent。
+- ScrollArea 用高度类限定视口，scrollbars 传 ScrollBar。Separator 分隔区块，Kbd 包按键文字。
+- AvatarGroup > Avatar(src, alt, fallback)，加载失败展示 fallback。
+
+### 反馈与状态
+- Banner(title, description, actions) 默认 warning，EmptyState 默认 muted，Card 默认 default。tone 均可选 default / muted / info / success / warning / danger。通知按需加 role="status"，紧急错误用 role="alert"。
+- 只读计数用 Badge 或 badgeVariants，可移除筛选用 TagGroup(aria-label) > Chip(onRemove, removeLabel)。两者 variant 均为 default / muted / accent / info / success / danger。
+- Skeleton 用宽高类占位，Spinner(label) 表示忙碌，Progress(aria-label, value) 省略 value 表示未知进度，tone 可选 accent / info / success / danger。状态同时给出文字。
+- 挂载一次 <Toaster label={name} />，短暂提示调用 toast(message)，持续错误留在 Field 或 Banner。
