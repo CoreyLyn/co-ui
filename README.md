@@ -3,7 +3,7 @@
 React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用共用同一套外观。
 
 - 设计值：颜色（浅色和深色两套）、字号、字重、圆角、间距、阴影，在 `theme.css` 里统一定义。
-- 组件：ButtonGroup、Link、Avatar / AvatarGroup、Chip / TagGroup、Spinner、Progress、Accordion、Button、IconButton、Field、Input、Textarea、Select、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及Skeleton、Separator，以及交互组件 Tabs、Tooltip、DropdownMenu、Popover、AlertDialog、Dialog、Command（命令面板）、Toast。
+- 组件：ButtonGroup、Link、Avatar / AvatarGroup、Chip / TagGroup、Spinner、Progress、Accordion、Button、IconButton、Field、Fieldset、Input、InputGroup、SearchField、NumberField、CheckboxGroup、RadioGroup、Slider、Textarea、Select、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及Skeleton、Separator，以及交互组件 Tabs、Tooltip、DropdownMenu、Popover、AlertDialog、Dialog、Command（命令面板）、Toast。
 - 组件里没有任何内置文字，按钮文字、读屏文字、占位文字都由使用者通过 props 传入。
 
 ## 接入
@@ -107,6 +107,12 @@ lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布�
 | 加载占位 | `Skeleton` | 用宽高类匹配预期内容，默认对读屏隐藏。加载状态由外层表达 |
 | 分隔内容 | `Separator` | 默认水平装饰线，语义分隔传 decorative={false}，竖线用 orientation="vertical" 并由父行提供高度 |
 | 单行输入、有限选项 | `Field` 配 `Input` 或 `Select` | 默认宽 200px，允许收缩。Select 的 className 作用于控件，wrapperClassName 控制外层布局 |
+| 输入前后缀、单位或操作 | `InputGroup` | 用 `InputGroupAddon` 放图标或文字，中间放 `InputGroupInput`，操作用带 label 的 IconButton |
+| 可清空搜索 | `SearchField` | 传 clearLabel，用 onValueChange 接收输入和清空。按 Escape 清空并保留焦点 |
+| 精确数值 | `NumberField` | 传 decrementLabel 和 incrementLabel。上下键按 step 调节，Home / End 跳到已设边界。输入后失焦或回车时裁剪并提交，空值恢复上次提交值 |
+| 单值或区间调节 | `Slider` | 单值传 aria-label，范围传 thumbLabels={[下限名称, 上限名称]}。value、defaultValue 和 onValueChange 使用数字数组，垂直方向用 orientation="vertical" |
+| 管理一组选项 | `CheckboxGroup`、`RadioGroup` | 分别给 Checkbox、RadioGroupItem 传唯一字符串 value 并用 label 包裹。组用 aria-label 或 aria-labelledby 命名，多选值是字符串数组，单选值是字符串。默认纵向，横向用 orientation="horizontal" |
+| 混合表单分组 | `Fieldset` | 首个子元素用 FieldsetLegend 命名，再放 FieldsetDescription 和 FieldsetContent。disabled 由原生表单控件继承 |
 | 多选、互斥单选、即时开关 | `Checkbox`、同名 `Radio`、`Switch` | 用可见标签关联控件，选项组用 fieldset 和 legend。保留原生 name、value 和 disabled 语义 |
 | 相邻操作、页面跳转 | `ButtonGroup`、`Link` | 将 Button 和 IconButton 直接放入组中，垂直排列用 orientation="vertical"。导航用 Link，路由链接用 asChild |
 | 成员头像 | `Avatar`、`AvatarGroup` | 提供 alt 和 fallback，堆叠时可用最后一个 Avatar 的 fallback 显示剩余人数 |

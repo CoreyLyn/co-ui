@@ -197,3 +197,32 @@ export {
   AccordionContent,
   type AccordionContentProps,
 } from "./components/accordion/accordion";
+export {
+  InputGroup,
+  type InputGroupProps,
+  InputGroupAddon,
+  type InputGroupAddonProps,
+  InputGroupInput,
+  type InputGroupInputProps,
+} from "./components/input-group/input-group";
+export { SearchField, type SearchFieldProps } from "./components/search-field/search-field";
+export { NumberField, type NumberFieldProps } from "./components/number-field/number-field";
+export {
+  CheckboxGroup,
+  type CheckboxGroupProps,
+  RadioGroup,
+  type RadioGroupProps,
+  RadioGroupItem,
+  type RadioGroupItemProps,
+} from "./components/choice-group/choice-group";
+export {
+  Fieldset,
+  type FieldsetProps,
+  FieldsetLegend,
+  type FieldsetLegendProps,
+  FieldsetContent,
+  type FieldsetContentProps,
+  FieldsetDescription,
+  type FieldsetDescriptionProps,
+} from "./components/fieldset/fieldset";
+export { Slider, type SliderProps } from "./components/slider/slider";
