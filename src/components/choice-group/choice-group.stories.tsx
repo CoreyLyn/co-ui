@@ -62,3 +62,19 @@ export const Keyboard: Story = {
     await expect(within(canvas.getByRole("group", { name: "禁用多选" })).getAllByRole("checkbox")[0]).toBeDisabled();
   },
 };
+
+export const InlineLabel: Story = {
+  render: () => (
+    <RadioGroup aria-label="布局">
+      <label>
+        <RadioGroupItem value="row" /> <span>单行</span>
+      </label>
+    </RadioGroup>
+  ),
+  play: async ({ canvas }) => {
+    const dot = canvas.getByRole("radio", { name: "单行" }).getBoundingClientRect();
+    const text = canvas.getByText("单行").getBoundingClientRect();
+    await expect(dot.right).toBeLessThanOrEqual(text.left);
+    await expect(dot.bottom).toBeGreaterThan(text.top);
+  },
+};

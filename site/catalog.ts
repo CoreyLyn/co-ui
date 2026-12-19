@@ -20,6 +20,7 @@ export const catalog = [
     description: "在紧凑工具栏中用图标执行操作，并提供读屏名称。",
     group: "按钮与链接",
     props: [
+      ["variant", "ghost | default | primary | danger", "ghost", "按钮外观"],
       ["label", "string", "必填", "按钮名称"],
       ["size", '"default" | "sm"', "default", "按钮尺寸"],
       ["nativeTitle", "boolean", "true", "显示原生提示"],
@@ -43,6 +44,7 @@ export const catalog = [
     description: "跳转到页面或文档中的指定位置。",
     group: "按钮与链接",
     props: [
+      ["variant", "default | accent | muted", "default", "链接外观"],
       ["href", "string", "—", "目标地址"],
       ["underline", '"hover" | "always" | "none"', "hover", "下划线策略"],
     ],
@@ -98,6 +100,9 @@ export const catalog = [
     description: "按指定步长精确增减数值。",
     group: "表单与输入",
     props: [
+      ["onValueChange", "(value: number) => void", "—", "值变化时调用"],
+      ["min", "number", "不限", "下限"],
+      ["max", "number", "不限", "上限"],
       ["step", "number", "1", "增减步长"],
       ["incrementLabel", "string", "必填", "增加按钮名称"],
       ["decrementLabel", "string", "必填", "减少按钮名称"],
@@ -176,9 +181,10 @@ export const catalog = [
     description: "拖动滑块或用方向键调整数值。",
     group: "表单与输入",
     props: [
+      ["aria-label", "string", "单滑块必填", "单滑块名称，与 thumbLabels 互斥"],
       ["min", "number", "0", "最小值"],
       ["max", "number", "100", "最大值"],
-      ["thumbLabels", "[string, string]", "—", "双滑块名称"],
+      ["thumbLabels", "readonly [string, string]", "双滑块必填", "两个端点的名称"],
     ],
   },
   {
@@ -188,6 +194,7 @@ export const catalog = [
     description: "自动关联标签、控件、说明与错误信息。",
     group: "表单与输入",
     props: [
+      ["children", "(control: FieldControlProps) => ReactNode", "必填", "将关联属性传给控件"],
       ["label", "ReactNode", "必填", "字段名称"],
       ["description", "ReactNode", "—", "辅助说明"],
       ["error", "ReactNode", "—", "校验信息"],
@@ -211,6 +218,7 @@ export const catalog = [
     description: "按位录入数字字符串，保留前导零。",
     group: "表单与输入",
     props: [
+      ["onValueChange", "(value: string) => void", "—", "值变化时调用"],
       ["length", "number", "6", "位数"],
       ["defaultValue", "string", "空字符串", "初始验证码"],
     ],
@@ -222,6 +230,7 @@ export const catalog = [
     description: "常驻显示一组可用键盘选择的选项。",
     group: "选择与日期时间",
     props: [
+      ["onValueChange", "(value: string | null | string[]) => void", "—", "单选返回字符串或 null，多选返回数组"],
       ["selectionMode", '"single" | "multiple"', "single", "选择模式"],
       ["ListBoxOption.value", "string", "必填", "选项标识"],
     ],
@@ -233,6 +242,9 @@ export const catalog = [
     description: "输入关键词过滤选项，再选择并保存结果。",
     group: "选择与日期时间",
     props: [
+      ["selectionMode", "single | multiple", "single", "选择模式"],
+      ["clearLabel", "string", "—", "传入后显示清除按钮"],
+      ["onValueChange", "(value: string | null | string[]) => void", "—", "单选返回字符串或 null，多选返回数组"],
       ["items", "readonly ComboboxItem[]", "必填", "选项数据"],
       ["empty", "ReactNode", "必填", "无结果提示"],
       ["onQueryChange", "(query: string) => void", "—", "查询变化"],
@@ -245,6 +257,7 @@ export const catalog = [
     description: "在常驻月视图中选择单日，日期使用 YYYY-MM-DD 格式。",
     group: "选择与日期时间",
     props: [
+      ["onValueChange", "(value: string | null) => void", "—", "值变化时调用"],
       ["value", "string | null", "—", "受控选择"],
       ["previousMonthLabel", "string", "必填", "上月按钮名称"],
       ["nextMonthLabel", "string", "必填", "下月按钮名称"],
@@ -259,6 +272,7 @@ export const catalog = [
     description: "依次点选起止日期，在月视图中突出整个区间。",
     group: "选择与日期时间",
     props: [
+      ["onValueChange", "(value: DateRange | null) => void", "—", "值变化时调用"],
       ["value", "DateRange | null", "—", "受控选择"],
       ["previousMonthLabel", "string", "必填", "上月按钮名称"],
       ["nextMonthLabel", "string", "必填", "下月按钮名称"],
@@ -273,6 +287,8 @@ export const catalog = [
     description: "点击字段展开日历，选定日期后收起。",
     group: "选择与日期时间",
     props: [
+      ["clearLabel", "string", "—", "传入后显示清除按钮"],
+      ["onValueChange", "(value: string | null) => void", "—", "值变化时调用"],
       ["placeholder", "string", "必填", "未选择日期时的提示"],
       ["aria-label", "string", "必填", "字段名称"],
       ["value", "string | null", "—", "受控选择"],
@@ -289,6 +305,8 @@ export const catalog = [
     description: "在弹出日历中依次指定开始和结束日期。",
     group: "选择与日期时间",
     props: [
+      ["clearLabel", "string", "—", "传入后显示清除按钮"],
+      ["onValueChange", "(value: DateRange | null) => void", "—", "值变化时调用"],
       ["placeholder", "string", "必填", "未选择日期时的提示"],
       ["aria-label", "string", "必填", "字段名称"],
       ["value", "DateRange | null", "—", "受控选择"],
@@ -305,6 +323,7 @@ export const catalog = [
     description: "分段编辑小时与分钟，输出 HH:mm 字符串。",
     group: "选择与日期时间",
     props: [
+      ["onValueChange", "(value: string) => void", "—", "值变化时调用"],
       ["hourLabel", "string", "必填", "小时名称"],
       ["minuteLabel", "string", "必填", "分钟名称"],
     ],
@@ -514,6 +533,7 @@ export const catalog = [
     description: "展示成员图片，缺少图片时使用备用文字。",
     group: "数据与展示",
     props: [
+      ["size", "sm | md | lg", "md", "头像尺寸"],
       ["src", "string", "—", "图片地址"],
       ["alt", "string", "必填", "图片说明"],
       ["fallback", "ReactNode", "必填", "备用内容"],
@@ -537,6 +557,7 @@ export const catalog = [
     description: "展示可移除的筛选条件。",
     group: "数据与展示",
     props: [
+      ["variant", "default | muted | accent | info | success | danger", "default", "语义外观"],
       ["onRemove", "() => void", "—", "移除回调"],
       ["removeLabel", "string", "移除时必填", "移除按钮名称"],
     ],

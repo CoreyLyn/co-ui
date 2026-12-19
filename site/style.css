@@ -4,3 +4,8 @@
 @source "./examples";
 @source "../src/components/**/*.tsx";
 @source "../src/lib";
+
+/* 路由切换时标题接收焦点，保留后续可交互控件的键盘焦点环。 */
+main h1[tabindex="-1"]:focus {
+  @apply outline-none;
+}

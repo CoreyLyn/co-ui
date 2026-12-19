@@ -77,7 +77,7 @@ function Copy({ value, label = "复制代码" }: { value: string; label?: string
 function Code({ value }: { value: string }) {
   return (
     <div className="flex min-w-0 items-start justify-between gap-3 rounded-xl border border-line bg-surface p-2 pl-4">
-      <pre tabIndex={0} className="overflow-auto py-1 text-md">
+      <pre tabIndex={0} className="min-w-0 whitespace-pre-wrap wrap-anywhere py-1 text-md">
         <code>{value}</code>
       </pre>
       <Copy value={value} />
@@ -113,7 +113,15 @@ function Workspace() {
   const [query, filter] = useState("");
   const tasks = ["整理用户反馈", "确认页面结构", "校对交互文案", "检查深色模式"];
   const [done, mark] = useState(() => tasks.map((_, i) => i < 2));
+  const [reminder, setReminder] = useState("设计评审");
+  const [frequency, setFrequency] = useState("weekly");
+  const [notifications, setNotifications] = useState(true);
   const [amount, setVolume] = useState(75);
+  function applySettings() {
+    const repeat = frequency === "weekly" ? "每周" : "每天";
+    const status = notifications ? "开启" : "关闭";
+    toast(`已应用 ${reminder.trim() || "未命名提醒"} · ${repeat} · 桌面通知${status} · 音量 ${amount}%`);
+  }
   const percent = Math.round((done.filter(Boolean).length * 100) / tasks.length);
   return (
     <div className="flex flex-wrap gap-3 rounded-2xl border border-line bg-surface p-3">
@@ -189,11 +197,19 @@ function Workspace() {
           提醒设置
         </h3>
         <Field label="提醒名称">
-          {(control) => <Input className="w-full" {...control} defaultValue="设计评审" />}
+          {(control) => (
+            <Input className="w-full" {...control} value={reminder} onChange={(e) => setReminder(e.target.value)} />
+          )}
         </Field>
         <Field label="重复频率">
           {(control) => (
-            <Select className="w-full" wrapperClassName="w-full" {...control}>
+            <Select
+              className="w-full"
+              wrapperClassName="w-full"
+              {...control}
+              value={frequency}
+              onChange={(e) => setFrequency(e.target.value)}
+            >
               <SelectOption value="weekly">每周</SelectOption>
               <SelectOption value="daily">每天</SelectOption>
             </Select>
@@ -201,7 +217,7 @@ function Workspace() {
         </Field>
         <label className="flex justify-between">
           桌面通知
-          <Switch defaultChecked />
+          <Switch checked={notifications} onCheckedChange={setNotifications} />
         </label>
         <div>
           <div className="mb-2 flex justify-between">
@@ -214,7 +230,7 @@ function Workspace() {
             onValueChange={(v) => setVolume(v[0]!)}
           />
         </div>
-        <Button className="mt-auto" variant="primary" onClick={() => toast("已应用到当前演示")}>
+        <Button className="mt-auto" variant="primary" onClick={applySettings}>
           应用设置
         </Button>
       </Card>
@@ -266,7 +282,7 @@ export function Detail({ item }: { item: (typeof catalog)[number] }) {
   const statement =
     item.name === "Toast"
       ? 'import { Toaster, toast } from "co-ui";'
-      : code.slice(0, code.indexOf(";") + 1).replace(/\s+/g, " ");
+      : code.slice(0, code.indexOf(";") + 1);
   const index = catalog.indexOf(item);
   return (
     <>
@@ -285,6 +301,15 @@ export function Detail({ item }: { item: (typeof catalog)[number] }) {
       </div>
       <p className="mb-5 mt-2 text-fg-muted">{item.description}</p>
       <Code value={statement} />
+      {code.includes("toast(") && (
+        <div className="mt-4 grid gap-2">
+          <p className="text-md text-fg-muted">要显示提示，请从 co-ui 导入 Toaster，在应用根部挂载一次。</p>
+          <Code value={'<Toaster label="通知" />'} />
+        </div>
+      )}
+      {(item.name === "Chip" || item.name === "Badge") && (
+        <p className="mt-3 text-md text-fg-muted">示例中的警告色由 className 设置，使用现有的警告色工具类。</p>
+      )}
       <Card className="mt-5 overflow-hidden p-0">
         <h2 className="sr-only">{item.name} 交互示例</h2>
         <Tabs defaultValue="preview">
@@ -306,12 +331,12 @@ export function Detail({ item }: { item: (typeof catalog)[number] }) {
             value="preview"
             className="m-0 flex min-h-42 items-center justify-center overflow-auto p-2 md:p-6"
           >
-            <div className="max-w-full">
+            <div className={item.name === "Combobox" ? "max-w-full pb-32" : "max-w-full"}>
               <Preview />
             </div>
           </TabsContent>
           <TabsContent value="code" className="m-0">
-            <pre tabIndex={0} className="overflow-auto bg-surface p-5 text-md">
+            <pre tabIndex={0} className="whitespace-pre-wrap wrap-anywhere bg-surface p-5 text-md">
               <code>{code}</code>
             </pre>
           </TabsContent>
@@ -320,7 +345,19 @@ export function Detail({ item }: { item: (typeof catalog)[number] }) {
       <h2 className={heading}>
         Props <span className="ml-1 text-md font-normal text-fg-muted">API 速查</span>
       </h2>
-      <div className="overflow-hidden rounded-xl border border-line">
+      <dl className="grid gap-3 md:hidden">
+        {item.props.map(([name, type, value, desc]) => (
+          <div key={name} className="grid gap-1 rounded-lg border border-line p-3 text-md wrap-anywhere">
+            <dt className="font-medium text-accent-strong">{name}</dt>
+            <dd className="text-fg-muted">{type}</dd>
+            <dd>{desc}</dd>
+            {value && value !== "—" && (
+              <dd className="text-sm text-fg-muted">{value.includes("必填") ? value : "默认值 " + value}</dd>
+            )}
+          </div>
+        ))}
+      </dl>
+      <div className="hidden overflow-hidden rounded-xl border border-line md:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -334,10 +371,10 @@ export function Detail({ item }: { item: (typeof catalog)[number] }) {
           <TableBody>
             {item.props.map(([name, type, value, desc]) => (
               <TableRow key={name}>
-                <TableCell className="text-accent-strong">{name}</TableCell>
-                <TableCell className="text-sm">{type}</TableCell>
+                <TableCell className="whitespace-normal wrap-anywhere text-accent-strong">{name}</TableCell>
+                <TableCell className="whitespace-normal wrap-anywhere text-sm">{type}</TableCell>
                 <TableCell>{value}</TableCell>
-                <TableCell>{desc}</TableCell>
+                <TableCell className="whitespace-normal">{desc}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -474,7 +511,7 @@ export function Guide({ ai }: { ai: boolean }) {
     <>
       <PageTitle>安装与接入</PageTitle>
       <h2 className={heading}>1 · 安装依赖</h2>
-      <p className="mb-3">准备 React 19、React DOM 19、lucide-react 1 及以上版本，并启用 Tailwind CSS v4。</p>
+      <p className="mb-3">准备 Node.js 24 或更高版本、React 19、React DOM 19、lucide-react 1 及以上版本，并启用 Tailwind CSS v4。</p>
       <Code value={install} />
       <h2 className={heading}>2 · 引入主题</h2>
       <p className="mb-3">

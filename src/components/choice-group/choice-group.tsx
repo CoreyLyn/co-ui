@@ -65,7 +65,7 @@ export function RadioGroupItem({ className, ...props }: RadioGroupItemProps) {
     <Primitive.Item
       data-slot="radio-group-item"
       className={cn(
-        "flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-fg-muted bg-canvas state-checked:border-accent disabled:cursor-default disabled:opacity-50",
+        "inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-fg-muted bg-canvas state-checked:border-accent disabled:cursor-default disabled:opacity-50",
         "group-aria-invalid/radio:ring-1 group-aria-invalid/radio:ring-danger",
         focusRing,
         "focus-visible:outline-offset-2",
