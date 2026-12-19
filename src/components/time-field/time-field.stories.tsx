@@ -6,10 +6,10 @@ export default { title: "Components/TimeField" } satisfies Meta;
 export const AllStates: StoryObj = {
   render: () => (
     <div className="flex flex-wrap items-start gap-6 p-3">
-      <div className="space-y-4">
+      <div className="w-66 max-w-full space-y-4">
         {["默认", "已填写", "只读", "错误", "禁用"].map((name, i) => (
           <div key={name} className="flex items-center gap-4">
-            <span className="w-12">{name}</span>
+            <span className="w-12 shrink-0">{name}</span>
             <TimeField
               hourLabel={name + "小时"}
               minuteLabel={name + "分钟"}

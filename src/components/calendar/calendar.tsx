@@ -81,7 +81,7 @@ function MonthGrid(props: (CalendarProps & { range: false }) | (RangeCalendarPro
   const title = format({ year: "numeric", month: "long" }).format(date(current));
   const weekday = format({ weekday: "short" });
   const full = format({ dateStyle: "full" });
-  const dayNumber = format({ day: "numeric" });
+  const dayNumber = new Intl.NumberFormat(locale);
   function select(day: string) {
     move(day);
     if (props.range) {
@@ -192,7 +192,7 @@ function MonthGrid(props: (CalendarProps & { range: false }) | (RangeCalendarPro
                         edge && "focus-visible:outline-accent-fg",
                       )}
                     >
-                      {dayNumber.format(date(day))}
+                      {dayNumber.format(date(day).getUTCDate())}
                       {day === today && <span className="absolute bottom-1 size-1 rounded-full bg-current" />}
                     </button>
                   </td>
