@@ -32,7 +32,8 @@ if (pkg.version !== version) {
   pkg.version = version;
   writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
   run("npm install --package-lock-only --ignore-scripts");
-  git("add", pkgPath, "package-lock.json");
+  run("npm run docs:meta");
+  git("add", pkgPath, "package-lock.json", "llms.txt", "llms-full.txt", "site/data/generated-api.ts");
   git("commit", "-m", `chore(release): ${tag}`);
 }
 

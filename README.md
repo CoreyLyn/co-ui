@@ -4,7 +4,7 @@ React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用�
 
 - 设计值：颜色（浅色和深色两套）、字号、字重、圆角、间距、阴影，在 `theme.css` 里统一定义。
 - 组件里没有任何内置文字，按钮文字、读屏文字、占位文字都由使用者通过 props 传入。
-- [编码助手索引（llms.txt）](./llms.txt) 提供完整设计值、组件组合与选型建议。
+- [编码助手索引（llms.txt）](./llms.txt) 列出组件与子组件。[完整参考（llms-full.txt）](./llms-full.txt) 包含设计值、示例、属性和键盘操作。
 
 | 分组 | 组件与入口 |
 | --- | --- |
@@ -248,7 +248,7 @@ Select 的 readOnly 由组件拦截指针和键盘更改，保持可聚焦和表
 ## 开发
 
 ```sh
-npm run docs:dev    # 启动交互文档站
+npm run docs:meta   # 导出 API、示例或主题变更后同步文档与两份 AI 参考\nnpm run docs:meta:check # 校验生成文件与源码一致\nnpm run docs:dev    # 启动交互文档站
 npm run docs:build  # 生成可部署到任意子路径的 site/dist
 npm run docs:preview # 预览已构建的文档站
 npm run storybook   # 组件开发和预览，工具栏里可以切换深浅色和强调色

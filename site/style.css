@@ -1,11 +1,41 @@
 @import "tailwindcss" source(none);
 @import "../src/theme.css";
-@source "./*.tsx";
-@source "./examples";
+@source "./**/*.tsx";
 @source "../src/components/**/*.tsx";
 @source "../src/lib";
 
 /* 路由切换时标题接收焦点，保留后续可交互控件的键盘焦点环。 */
 main h1[tabindex="-1"]:focus {
   @apply outline-none;
+}
+:root {
+  --hl-keyword: light-dark(#8b3a62, #e09bc0);
+  --hl-string: light-dark(#2b6344, #8acba3);
+  --hl-tag: light-dark(#2d5885, #92c0ed);
+  --hl-attr: light-dark(#7a5614, #e5c37a);
+  --hl-number: light-dark(#9a442c, #f09b88);
+  --hl-comment: var(--color-fg-muted);
+}
+main h2 {
+  @apply mt-7 mb-3 text-xl font-semibold;
+}
+main h3 {
+  @apply font-semibold;
+}
+main .table-fixed [data-slot="table-cell"] {
+  @apply whitespace-normal wrap-anywhere;
+}
+main pre {
+  tab-size: 2;
+}
+main [data-slot="tabs-content"][data-state="inactive"] {
+  display: none;
+}
+
+/* 工具栏和横向滚动视口会在 Tabs 与列表之间多包一层。 */
+[data-slot="tabs"][data-variant="underline"] > div:not([data-slot="tabs-content"]) > [data-slot="tabs-list"] {
+  @apply rounded-none border-b border-line bg-transparent p-0;
+  & [data-slot="tabs-trigger"] {
+    @apply rounded-none border-b-2 border-transparent aria-selected:border-accent aria-selected:bg-transparent;
+  }
 }

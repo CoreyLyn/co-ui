@@ -41,6 +41,22 @@ export const catalog = [
     ],
   },
   {
+    name: "CloseButton",
+    slug: "close-button",
+    title: "关闭按钮",
+    description: "关闭浮层、提示或标签页。",
+    group: "按钮与链接",
+    props: [],
+  },
+  {
+    name: "ToggleButton",
+    slug: "toggle-button",
+    title: "切换按钮",
+    description: "切换工具状态或组合为单选、多选工具栏。",
+    group: "按钮与链接",
+    props: [],
+  },
+  {
     name: "Link",
     slug: "link",
     title: "链接",
@@ -63,6 +79,14 @@ export const catalog = [
       ["placeholder", "string", "—", "输入提示"],
       ["readOnly", "boolean", "false", "只读模式"],
     ],
+  },
+  {
+    name: "Form",
+    slug: "form",
+    title: "表单",
+    description: "通过原生校验提交数据并显示字段错误。",
+    group: "表单与输入",
+    props: [],
   },
   {
     name: "InputGroup",
@@ -247,7 +271,12 @@ export const catalog = [
     props: [
       ["name", "string", "—", "多选提交多个同名值"],
       ["required", "boolean", "false", "原生必填校验"],
-      ["onValueChange", "(value: string | null | string[]) => void", "—", "单选返回字符串或 null，多选返回数组"],
+      [
+        "onValueChange",
+        "(value: string | null | string[]) => void",
+        "—",
+        "单选返回字符串或 null，多选返回数组",
+      ],
       ["selectionMode", '"single" | "multiple"', "single", "选择模式"],
       ["ListBoxOption.value", "string", "必填", "选项标识"],
     ],
@@ -263,7 +292,12 @@ export const catalog = [
       ["required", "boolean", "false", "原生必填校验"],
       ["selectionMode", "single | multiple", "single", "选择模式"],
       ["clearLabel", "string", "—", "传入后显示清除按钮"],
-      ["onValueChange", "(value: string | null | string[]) => void", "—", "单选返回字符串或 null，多选返回数组"],
+      [
+        "onValueChange",
+        "(value: string | null | string[]) => void",
+        "—",
+        "单选返回字符串或 null，多选返回数组",
+      ],
       ["items", "readonly ComboboxItem[]", "必填", "选项数据"],
       ["empty", "ReactNode", "必填", "无结果提示"],
       ["onQueryChange", "(query: string) => void", "—", "查询变化"],
@@ -285,6 +319,14 @@ export const catalog = [
       ["locale", "string", "en", "日期语言"],
       ["weekStartsOn", "0 | 1", "0", "周日或周一开始"],
     ],
+  },
+  {
+    name: "DateField",
+    slug: "date-field",
+    title: "日期输入",
+    description: "分段录入年、月、日并限制日期范围。",
+    group: "选择与日期时间",
+    props: [],
   },
   {
     name: "RangeCalendar",
@@ -542,6 +584,14 @@ export const catalog = [
     ],
   },
   {
+    name: "Surface",
+    slug: "surface",
+    title: "表面",
+    description: "用背景层级区分内容与嵌套操作区。",
+    group: "数据与展示",
+    props: [],
+  },
+  {
     name: "List",
     slug: "list",
     title: "列表",
@@ -589,6 +639,14 @@ export const catalog = [
     ],
   },
   {
+    name: "BadgeAnchor",
+    slug: "badge-anchor",
+    title: "角标",
+    description: "为通知入口附加未读数或状态点。",
+    group: "数据与展示",
+    props: [],
+  },
+  {
     name: "Chip",
     slug: "chip",
     title: "标签",
@@ -611,6 +669,22 @@ export const catalog = [
       ["children", "ReactNode", "—", "按键文字"],
       ["className", "string", "—", "附加样式"],
     ],
+  },
+  {
+    name: "Snippet",
+    slug: "snippet",
+    title: "命令片段",
+    description: "展示可一键复制的命令或配置。",
+    group: "数据与展示",
+    props: [],
+  },
+  {
+    name: "Code",
+    slug: "code",
+    title: "行内代码",
+    description: "在说明中标记属性名和命令。",
+    group: "数据与展示",
+    props: [],
   },
   {
     name: "Icon",
@@ -655,6 +729,14 @@ export const catalog = [
       ["viewportProps", "ComponentProps", "—", "视口属性"],
       ["scrollbars", "ReactNode", "ScrollBar", "滚动条"],
     ],
+  },
+  {
+    name: "ScrollShadow",
+    slug: "scroll-shadow",
+    title: "滚动阴影",
+    description: "用边缘渐隐提示列表还有更多内容。",
+    group: "数据与展示",
+    props: [],
   },
   {
     name: "Banner",
@@ -704,6 +786,22 @@ export const catalog = [
     ],
   },
   {
+    name: "ProgressCircle",
+    slug: "progress-circle",
+    title: "环形进度",
+    description: "在紧凑区域显示任务完成比例。",
+    group: "反馈与状态",
+    props: [],
+  },
+  {
+    name: "Meter",
+    slug: "meter",
+    title: "用量计",
+    description: "展示存储配额与用量警戒区间。",
+    group: "反馈与状态",
+    props: [],
+  },
+  {
     name: "Skeleton",
     slug: "skeleton",
     title: "骨架屏",
@@ -717,4 +815,108 @@ export function byGroup<T extends { group: string }>(items: T[]) {
   const groups: Record<string, T[]> = {};
   for (const item of items) (groups[item.group] ??= []).push(item);
   return groups;
+}
+
+export type Entry = (typeof catalog)[number];
+export function keyboard(name: string): string[][] {
+  const mappings: Record<string, string[][]> = {
+    Tabs: [
+      ["← →", "切换水平标签页"],
+      ["Home End", "转到首项或末项"],
+      ["Tab", "进入当前面板"],
+    ],
+    ToggleButton: [
+      ["Enter Space", "切换按下状态"],
+      ["← → ↑ ↓", "沿按钮组排列方向移动焦点"],
+      ["Home End", "聚焦首项或末项"],
+    ],
+    Combobox: [
+      ["↑ ↓", "展开候选并移动高亮"],
+      ["Enter", "确认当前候选"],
+      ["Esc", "收起候选列表"],
+    ],
+    ListBox: [
+      ["↑ ↓", "移动焦点"],
+      ["Enter Space", "选择当前项"],
+      ["字符", "按名称前缀定位"],
+    ],
+    Command: [
+      ["↑ ↓", "移动高亮"],
+      ["Enter", "执行当前命令"],
+      ["Esc", "关闭命令对话框"],
+    ],
+    DateField: [
+      ["← →", "切换日期段"],
+      ["↑ ↓", "递增或递减当前段"],
+    ],
+    ScrollArea: [
+      ["Tab", "聚焦滚动区域"],
+      ["↑ ↓", "滚动内容"],
+    ],
+    ScrollShadow: [
+      ["Tab", "聚焦滚动区域"],
+      ["↑ ↓ ← →", "沿可滚动方向浏览"],
+    ],
+    Chip: [["Enter Space", "激活移除按钮（如有）"]],
+  };
+  if (mappings[name]) return mappings[name];
+  if (name === "Calendar" || name === "RangeCalendar")
+    return [
+      ["← → ↑ ↓", "移动一天或一周"],
+      ["Home End", "移动到本周首日或末日"],
+      ["PageUp PageDown", "切换月份"],
+      ["Enter Space", "选取日期"],
+    ];
+  if (/^(Dialog|Drawer|AlertDialog|Popover|DropdownMenu|Command|DatePicker|DateRangePicker)$/.test(name))
+    return [
+      ["Tab", "在可操作项之间移动"],
+      ["Esc", "关闭浮层并恢复焦点"],
+      ["Enter", "激活当前操作"],
+    ];
+  if (name === "Table")
+    return [
+      ["Tab", "移动到排序按钮或行选择框"],
+      ["Enter", "切换当前列的排序方向"],
+      ["Space", "切换勾选状态"],
+    ];
+  if (
+    /^(Tabs|Combobox|ListBox|RadioGroup|Calendar|RangeCalendar|Slider|Select|DateField|TimeField|NumberField|Radio)$/.test(
+      name,
+    )
+  )
+    return [
+      ["Tab", "进入或离开控件"],
+      ["方向键", "按方向移动焦点或调整当前值"],
+    ];
+  if (
+    /^(Button|IconButton|ToggleButton|CloseButton|ButtonGroup|Accordion|Disclosure|Pagination|Snippet|Form)$/.test(
+      name,
+    )
+  )
+    return [
+      ["Tab", "移动到下一操作"],
+      ["Enter Space", "激活聚焦的按钮"],
+    ];
+  if (/^(Switch|Checkbox|CheckboxGroup)$/.test(name))
+    return [
+      ["Tab", "定位控件"],
+      ["Space", "切换选中状态"],
+    ];
+  if (/Input|SearchField|Textarea|Field/.test(name))
+    return [
+      ["Tab", "依次聚焦可编辑字段"],
+      ["← →", "移动光标"],
+    ];
+  if (/Link|Breadcrumb/.test(name)) return [["Enter", "打开聚焦的链接"]];
+  if (name === "Tooltip")
+    return [
+      ["Tab", "聚焦触发器显示提示"],
+      ["Esc", "关闭提示"],
+    ];
+  if (name === "ContextMenu")
+    return [
+      ["Shift F10", "打开上下文菜单"],
+      ["Esc", "关闭菜单"],
+    ];
+  return [];
 }
