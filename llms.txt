@@ -1,134 +1,92 @@
-# co-ui
+# co-ui v0.4.0
+npm install "github:CoreyLyn/co-ui#v0.4.0"
+React 19 + lucide-react + Tailwind v4，无需全局 Provider。
+@import "tailwindcss";
+@import "co-ui/theme.css";
+@source "../node_modules/co-ui/dist";
+按入口调整路径。仅覆盖强调色与必要字体。使用设计值工具类，ESLint 禁止任意值。
+html[data-theme] 支持 light / dark，省略时跟随系统。data-density 为 compact / comfortable，默认 4px。
+传入可访问名称与文案，不用颜色单独表达状态。复合控件按示例嵌套，受控值应配合变更回调。
+详见 co-ui/llms-full.txt 和 dist/index.d.ts。
 
-React 19 通用组件库。组件和类型从 "co-ui" 命名导入。每个组件 X 对应 XProps，具体约束见 dist/index.d.ts。按 Git tag 固定版本。
+## 按钮与链接
+- Button · 按钮
+- IconButton · 图标按钮
+- ButtonGroup · 按钮组
+- CloseButton · 关闭按钮
+- ToggleButton, ToggleButtonGroup · 切换按钮
+- Link · 链接
 
-## 接入与约束
+## 表单与输入
+- Input · 输入框
+- Form · 表单
+- InputGroup, InputGroupAddon, InputGroupInput · 输入框组
+- Textarea · 多行文本
+- SearchField · 搜索框
+- NumberField · 数字输入
+- Select, SelectOption, SelectOptGroup · 下拉选择
+- Checkbox · 复选框
+- Radio · 单选框
+- CheckboxGroup · 复选框组
+- RadioGroup, RadioGroupItem · 单选组
+- Switch · 开关
+- Slider · 滑块
+- Field, FieldLabel, FieldDescription, FieldError · 表单字段
+- Fieldset, FieldsetLegend, FieldsetContent, FieldsetDescription · 字段组
+- InputOTP · 验证码输入
 
-- Tailwind v4 入口依次写 @import "tailwindcss"; @import "co-ui/theme.css"; @source "../node_modules/co-ui/dist"; 最后一项按 CSS 文件位置调整。
-- 无需全局 Provider。light-dark() 默认跟随系统，可在 html 设置 data-theme="light" 或 "dark"。TooltipProvider 仅用于提示区域。
-- @theme static 清空默认设计值。只允许覆盖 accent 系列，必要时可改 font-sans。禁止任意值、未知或冲突类。用 cn(base, className) 让外部样式优先。
-- 所有文案由调用方传入，包括 children、占位符、空状态、aria-label、关闭和删除按钮名称。保留焦点环，动画尊重 prefers-reduced-motion。data-slot 用小写短横线。
+## 选择与日期时间
+- ListBox, ListBoxOption, ListBoxGroup, ListBoxLabel, ListBoxEmpty · 选项列表
+- Combobox · 组合框
+- Calendar · 日历
+- DateField · 日期输入
+- RangeCalendar · 范围日历
+- DatePicker · 日期选择器
+- DateRangePicker · 范围日期选择器
+- TimeField · 时间输入
 
-## Token 速查
+## 导航
+- PageHeader, PageTitle · 页头
+- Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator · 面包屑
+- Tabs, TabsList, TabsTrigger, TabsContent · 选项卡
+- Accordion, AccordionItem, AccordionTrigger, AccordionContent · 手风琴
+- Disclosure, DisclosureTrigger, DisclosureContent · 折叠面板
+- Pagination, PaginationContent, PaginationItem, PaginationButton, PaginationEllipsis · 分页
 
-颜色按 --color- 后缀列出，依次为浅色和深色。例：bg-info-soft text-info border border-info-line。
+## 浮层
+- Dialog, DialogTrigger, DialogClose, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter · 对话框
+- AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction · 确认对话框
+- Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerBody · 抽屉
+- Popover, PopoverTrigger, PopoverClose, PopoverContent · 弹出面板
+- TooltipProvider, Tooltip, TooltipTrigger, TooltipContent · 工具提示
+- DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuShortcut · 下拉菜单
+- ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuSeparator, ContextMenuShortcut · 右键菜单
+- Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandItem, CommandItemTitle, CommandItemDescription, CommandShortcut · 命令面板
+- Toaster, toast · 消息提示
 
-canvas #ffffff, #1c1c1b
-surface #f8f7f5, #232321
-selected #e9e8e6, #353431
-hover #efeeec, #2c2b29
-line #ededea, #333230
-border #dcdad5, #44433f
-border-strong #c9c6c0, #5a5853
-fg #272725, #e6e4df
-fg-muted #66645f, #a3a09a
-fg-faint #9b9892, #75726c
-accent #93476b, #d68bb0
-accent-soft #f2e4eb, #43283a
-accent-strong #7f3c5c, #e3a5c3
-accent-fg #ffffff, #1c1c1b
-badge #f4e7c8, #4a3d1f
-badge-fg #7a5a1e, #e8cf94
-success #306b4c, #8acba3
-success-soft #eaf5ed, #203329
-success-line #b5d9bf, #3d644d
-info #385f86, #95bfe9
-info-soft #ebf2fa, #212f40
-info-line #bdcfe5, #425e7c
-danger #b3392f, #f08a7e
-danger-soft #fcece9, #392522
-danger-line #edbdb6, #744039
-highlight #c9952b, #e0b04a
-warning #795313, #efca82
-surface-secondary #f1f0ed, #292927
-overlay #ffffff, #1c1c1b
-field #ffffff, #1c1c1b
-field-hover #faf9f8, #222220
-field-border #dcdad5, #44433f
-warning-soft #fbf5e4, #2e2716
-warning-line #ecd9a8, #5c4a22
-backdrop rgba(39, 39, 37, 0.18), rgba(0, 0, 0, 0.45)
-shadow rgba(39, 39, 37, 0.18), rgba(0, 0, 0, 0.5)
+## 数据与展示
+- Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter · 卡片
+- Surface · 表面
+- List, ListRow, ListRowMain, ListRowTitle, ListRowDescription, ListRowActions · 列表
+- Table, TableRow, TableHead, TableSelectAllCell, TableSelectionCell, TableEmpty, TableLoadingRows, TableHeader, TableBody, TableFooter, TableCell, TableCaption · 表格
+- Avatar, AvatarGroup · 头像
+- Badge · 徽标
+- BadgeAnchor · 角标
+- Chip, TagGroup · 标签
+- Kbd · 快捷键
+- Snippet · 命令片段
+- Code · 行内代码
+- Icon · 图标
+- SectionTitle · 分区标题
+- Separator · 分隔线
+- ScrollArea, ScrollBar · 滚动区域
+- ScrollShadow · 滚动阴影
 
-- --font-mono 为 Code 与 Snippet 提供等宽字体。
-- --font-sans 系统字栈，--default-font-family 引用它。--text-{xs,sm,md,base,lg,xl,2xl} 对应 11/12/13/14/15/17/24px，配套 --line-height 均为 1.5。根字号 14px。
-- --font-weight-{normal,medium,semibold,bold} = 400/500/600/700。--leading-{none,snug,normal} = 1/1.4/1.5。
-- --spacing = 4px，p-2 为 8px。--radius-{xs,sm,md,lg,xl,2xl,full} = 2/4/5/6/8/10/9999px。
-- --breakpoint-md = 760px。--shadow-overlay = 0 16px 48px var(--color-shadow)。
-- --default-transition-duration = 150ms，--default-transition-timing-function = cubic-bezier(0.4, 0, 0.2, 1)。
-
-## 组件组合
-
-下列 > 表示嵌套，+ 表示并列。括号标出关键属性。
-
-### 按钮
-- ButtonGroup(aria-label) > Button(aria-pressed) + IconButton(label) > Icon(icon)。文字按钮用 buttonVariants 复用样式；纯图标按钮不要用普通 button 拼装。Icon 接收 lucide-react 图标，iconSpec 统一尺寸与线宽。
-
-### 表单与输入
-- Field(label, description, error) 用函数子节点关联控件：<Field label={name}>{control => <Input {...control} />}</Field>。多行换成 Textarea。手动布局用 FieldLabel、FieldDescription、FieldError，保留 FieldControlProps 里的 id 和 ARIA 关联。
-- Fieldset > FieldsetLegend + FieldsetDescription + FieldsetContent > Field。
-- InputGroup > InputGroupAddon + InputGroupInput + InputGroupAddon，前后缀放单位或操作。
-- SearchField(clearLabel, onValueChange) 支持清空；NumberField(decrementLabel, incrementLabel, step) 精确增减。
-- Slider(aria-label) 单值，双值提供 thumbLabels。InputOTP(aria-label, length) 用数字字符串保留前导零。
-- label > Checkbox 或 Radio，同名单选互斥。CheckboxGroup(value, onValueChange) > Checkbox(value) 收集数组；RadioGroup > RadioGroupItem(value) 键盘单选。Switch(checked, onCheckedChange) 表示即时切换。
-
-### 选择与日期时间
-- 不手写 <select>。少量固定项用 Select > SelectOptGroup(label) > SelectOption(value)，无需分组时直接放选项。
-- 常驻列表用 ListBox > ListBoxGroup > ListBoxLabel + ListBoxOption(value)，空内容用 ListBoxEmpty。多选设 selectionMode="multiple"。
-- 搜索并保存选项用 Combobox(items: ComboboxItem[], empty, aria-label)，搜索后执行操作用 Command。
-- 常驻单日用 Calendar，范围用 RangeCalendar。按需展开用 DatePicker 或 DateRangePicker，另传 placeholder、aria-label。共用 CalendarOptions，传 previousMonthLabel、nextMonthLabel。日期为 YYYY-MM-DD，DateRange 含 start、end。
-- TimeField(hourLabel, minuteLabel, onValueChange) 接收 HH:MM 或空字符串。
-
-### 导航
-- Link(href) 跨页。PageHeader > Breadcrumb + PageTitle。Breadcrumb > BreadcrumbItem > BreadcrumbLink，项间插入 BreadcrumbSeparator，末项用 BreadcrumbPage。
-- Tabs > TabsList(aria-label) + TabsContent(value)，TabsList > TabsTrigger(value)，按相同值配对。
-- Pagination(aria-label) > PaginationContent > PaginationItem > PaginationButton(active) 或 PaginationEllipsis(label)。
-
-### 浮层
-- 短表单用 Dialog > DialogTrigger + DialogContent(closeLabel)。内容用 DialogHeader > DialogTitle + DialogDescription，底部 DialogFooter > DialogClose。DialogOverlay 为遮罩。
-- 高风险确认用 AlertDialog > AlertDialogTrigger + AlertDialogContent，内放 AlertDialogHeader > AlertDialogTitle + AlertDialogDescription 和 AlertDialogFooter > AlertDialogCancel + AlertDialogAction，操作用 asChild 包 Button。
-- 侧边详情用 Drawer > DrawerTrigger + DrawerContent(side, closeLabel)，内容依次为 DrawerHeader > DrawerTitle + DrawerDescription、DrawerBody、DrawerFooter > DrawerClose。
-- TooltipProvider > Tooltip > TooltipTrigger(asChild) + TooltipContent。触发器用 IconButton(label, nativeTitle=false)，提示内不放交互。
-- Popover > PopoverTrigger + PopoverContent(aria-label) > PopoverClose，适合锚点旁操作。
-- DropdownMenu > DropdownMenuTrigger + DropdownMenuContent > DropdownMenuGroup > DropdownMenuLabel + DropdownMenuItem + DropdownMenuCheckboxItem。DropdownMenuSeparator 分隔，DropdownMenuShortcut 展示快捷键。
-- ContextMenu > ContextMenuTrigger + ContextMenuContent > ContextMenuGroup > ContextMenuLabel + ContextMenuItem + ContextMenuCheckboxItem。ContextMenuSeparator 分隔，ContextMenuShortcut 展示快捷键。同步提供可见菜单入口。
-- 页内 Command 或浮层 CommandDialog > CommandInput + CommandList > CommandEmpty + CommandItem(onSelect) > CommandItemTitle + CommandItemDescription + CommandShortcut。
-
-### 布局与展示
-- Card(tone) 直接传 children 或组合 CardHeader > CardTitle + CardDescription、CardContent、CardFooter。cardVariants 可复用外观。
-- SectionTitle 后放 List > ListRow > ListRowMain + ListRowActions，主区用 ListRowTitle + ListRowDescription。
-- 跨行对比用 Table > TableCaption + TableHeader + TableBody + TableFooter，分区内用 TableRow，列头 TableHead(scope="col")，数据 TableCell。
-- 不手写 <details>。单块展开用 Disclosure > DisclosureTrigger + DisclosureContent，多块用 Accordion > AccordionItem(value) > AccordionTrigger + AccordionContent。
-- ScrollArea 用高度类限定视口，scrollbars 传 ScrollBar。Separator 分隔区块，Kbd 包按键文字。
-- AvatarGroup > Avatar(src, alt, fallback)，加载失败展示 fallback。
-
-### 反馈与状态
-- Banner(title, description, actions) 默认 warning，EmptyState 默认 muted，Card 默认 default。tone 均可选 default / muted / info / success / warning / danger。通知按需加 role="status"，紧急错误用 role="alert"。
-- 只读计数用 Badge 或 badgeVariants，可移除筛选用 TagGroup(aria-label) > Chip(onRemove, removeLabel)。两者 variant 均为 default / muted / accent / info / success / warning / danger。
-- Skeleton 用宽高类占位，Spinner(label) 表示忙碌，Progress(aria-label, value) 省略 value 表示未知进度，tone 可选 neutral / accent / info / success / warning / danger。状态同时给出文字。
-- 挂载一次 <Toaster label={name} />，短暂提示调用 toast(message)，持续错误留在 Field 或 Banner。
-
-## 表格和工作台控件
-
-- TableHead 设置 sortable 和 columnKey。Table 通过 onSortChange 返回列与方向，调用方负责排好行数据。sortDescriptor 受控，defaultSortDescriptor 设置初值。stickyHeader 搭配 containerClassName 限高，density 支持 compact、default、comfortable。
-- Table 设置 selectionMode 为 single 或 multiple。表头放 TableSelectAllCell，行内放 TableSelectionCell，均传 label。TableRow 与选择单元格使用相同的 rowKey。allRowKeys 只包含可选行。用 selectedKeys 和 onSelectionChange 受控，或传 defaultSelectedKeys。TableBody 内可放 TableEmpty（传 colSpan 和内容）或 TableLoadingRows（传 columns、label，可选 rows）。
-- ToggleButton 独立使用 pressed 或 defaultPressed。ToggleButtonGroup 传可访问名称，子按钮传 value。单选可用 allowEmpty={false} 保留当前项，多选设置 selectionMode="multiple"。CloseButton 传 label，可放入 DialogClose asChild。
-- Surface 的 level 支持 canvas、default、secondary、overlay、transparent。bordered 和 elevated 控制描边与阴影，内边距由外部提供。长列表用 ScrollShadow 限高，横向溢出用 orientation="horizontal"，双向用 "both"。
-- Code 展示行内代码。Snippet 传 code、copyLabel、copiedLabel，复制只取 code，忽略 symbol 和自定义显示内容。可用 onCopyError 处理剪贴板拒绝。
-- DateField 传 yearLabel、monthLabel、dayLabel。locale 控制段顺序，value、defaultValue、min、max 使用 YYYY-MM-DD。name 对应隐藏提交域，未完成时值为空。
-- Form 默认保留原生校验。validationBehavior="aria" 在提交时显示原生错误并聚焦首个无效字段。Field 与控件传相同 name，显式 error 优先于 validationErrors[name] 和原生错误。用 onClearError 清理外部错误，自定义控件可调用 useFormFieldError(name)。
-- Meter 表示用量，默认在 70% 和 90% 变色，可指定 low、high、optimum。ProgressCircle 表示任务进度，省略 value 为不确定态。二者均需可访问名称。BadgeAnchor 包裹 Avatar 或 IconButton，传 content 或 dot，状态有意义时提供 badgeLabel。
-
-## 尺寸与交互
-
-- Button、IconButton、Input、InputGroup、SearchField、NumberField、Select、Badge、Chip、Switch、Checkbox、Radio、Progress、Tabs 支持 `size="sm" | "md" | "lg"`，默认 md。IconButton 的 default 等同 md。原生输入和选择框仍接受数字 size。
-- Button 新增 ghost。传入布尔值 loading 可保持切换前后等宽。加载时自动设置 aria-busy、禁用操作并在文字前显示 Spinner，单传 aria-busy 保留虚线边框。Tabs 默认 segmented，也可用 underline。
-- DropdownMenuItem 和 ContextMenuItem 均支持 tone="default" 或 "danger"，DropdownMenuItem 兼容 variant，tone 优先。
-- DialogContent、AlertDialogContent、DrawerContent 的 backdrop 默认 opaque，可选 blur 或 transparent。
-- Combobox、ListBox、Calendar、RangeCalendar、DatePicker、DateRangePicker 支持 name 和 required。选中值用隐藏字段提交，多选用 FormData.getAll(name) 读取。单日格式为 YYYY-MM-DD，范围为 start..end，如 2026-05-05..2026-05-08。空选择不提交字段。ListBox 可输入名称前缀，Combobox 方向键滚动到活动项。
-- Checkbox 和 Radio 的 readOnly 保留焦点。InputOTP 设置 required 后必须填满。TimeField 支持 required，Field 传入的 id 关联小时输入框。
-- 容器设置 data-density="compact" 或 "comfortable" 可调整间距，默认每格 4px。阴影用 --shadow-surface、--shadow-overlay、--shadow-dialog。--duration-fast、--duration-normal、--duration-slow 分别为 100、150、220ms，曲线为 --ease-out 和 --ease-in-out。层级使用 --z-dropdown、--z-overlay、--z-dialog、--z-toast。微交互尊重 prefers-reduced-motion。
-
-## 自动验证与文档部署
-
-主分支推送和拉取请求在 Node 24 与 Chromium 下运行检查、组件测试及组件库和文档构建。在仓库 Pages 设置中选择 GitHub Actions 后，main 推送或手动运行 Documentation 工作流会部署 site/dist。
+## 反馈与状态
+- Banner · 横幅
+- EmptyState · 空状态
+- Spinner · 加载指示器
+- Progress · 进度条
+- ProgressCircle · 环形进度
+- Meter · 用量计
+- Skeleton · 骨架屏

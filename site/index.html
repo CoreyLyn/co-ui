@@ -4,6 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
+    <script>
+      try {
+        for (const key of ["theme", "density"]) {
+          const value = localStorage.getItem("co-ui." + key);
+          if (value && !["system", "default"].includes(value)) document.documentElement.dataset[key] = value;
+        }
+      } catch {}
+    </script>
     <title>co-ui</title>
   </head>
   <body>

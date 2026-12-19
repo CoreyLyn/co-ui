@@ -9,7 +9,8 @@
   ],
   "files": [
     "dist",
-    "llms.txt"
+    "llms.txt",
+    "llms-full.txt"
   ],
   "exports": {
     ".": {
@@ -17,21 +18,25 @@
       "import": "./dist/index.js"
     },
     "./theme.css": "./dist/theme.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./llms.txt": "./llms.txt",
+    "./llms-full.txt": "./llms-full.txt"
   },
   "engines": {
     "node": ">=24"
   },
   "scripts": {
     "build": "tsdown",
-    "check": "tsc --noEmit && eslint .",
+    "check": "npm run docs:meta:check && tsc --noEmit && eslint .",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test": "vitest run",
     "release": "node scripts/release.mjs",
     "docs:dev": "vite --config vite.site.config.ts",
-    "docs:build": "vite build --config vite.site.config.ts",
-    "docs:preview": "vite preview --config vite.site.config.ts"
+    "docs:build": "npm run docs:meta:check && vite build --config vite.site.config.ts",
+    "docs:preview": "vite preview --config vite.site.config.ts",
+    "docs:meta": "node scripts/generate-docs-metadata.mjs",
+    "docs:meta:check": "node scripts/generate-docs-metadata.mjs --check"
   },
   "peerDependencies": {
     "lucide-react": ">=1.0.0",

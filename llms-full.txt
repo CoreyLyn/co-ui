@@ -1,0 +1,4281 @@
+# co-ui v0.4.0
+npm install "github:CoreyLyn/co-ui#v0.4.0"
+React 19 + lucide-react + Tailwind v4，无需全局 Provider。
+@import "tailwindcss";
+@import "co-ui/theme.css";
+@source "../node_modules/co-ui/dist";
+按入口调整路径。仅覆盖强调色与必要字体。使用设计值工具类，ESLint 禁止任意值。
+html[data-theme] 支持 light / dark，省略时跟随系统。data-density 为 compact / comfortable，默认 4px。
+传入可访问名称与文案，不用颜色单独表达状态。复合控件按示例嵌套，受控值应配合变更回调。
+
+## 设计令牌
+--color-warning: light-dark(#795313, #efca82)
+--color-surface-secondary: light-dark(#f1f0ed, #292927)
+--color-overlay: light-dark(#ffffff, #1c1c1b)
+--color-field: light-dark(#ffffff, #1c1c1b)
+--color-field-hover: light-dark(#faf9f8, #222220)
+--color-field-border: light-dark(#dcdad5, #44433f)
+--color-canvas: light-dark(#ffffff, #1c1c1b)
+--color-surface: light-dark(#f8f7f5, #232321)
+--color-selected: light-dark(#e9e8e6, #353431)
+--color-hover: light-dark(#efeeec, #2c2b29)
+--color-line: light-dark(#ededea, #333230)
+--color-border: light-dark(#dcdad5, #44433f)
+--color-border-strong: light-dark(#c9c6c0, #5a5853)
+--color-fg: light-dark(#272725, #e6e4df)
+--color-fg-muted: light-dark(#66645f, #a3a09a)
+--color-fg-faint: light-dark(#9b9892, #75726c)
+--color-accent: light-dark(#93476b, #d68bb0)
+--color-accent-soft: light-dark(#f2e4eb, #43283a)
+--color-accent-strong: light-dark(#7f3c5c, #e3a5c3)
+--color-accent-fg: light-dark(#ffffff, #1c1c1b)
+--color-badge: light-dark(#f4e7c8, #4a3d1f)
+--color-badge-fg: light-dark(#7a5a1e, #e8cf94)
+--color-success: light-dark(#306b4c, #8acba3)
+--color-success-soft: light-dark(#eaf5ed, #203329)
+--color-success-line: light-dark(#b5d9bf, #3d644d)
+--color-info: light-dark(#385f86, #95bfe9)
+--color-info-soft: light-dark(#ebf2fa, #212f40)
+--color-info-line: light-dark(#bdcfe5, #425e7c)
+--color-danger: light-dark(#b3392f, #f08a7e)
+--color-danger-soft: light-dark(#fcece9, #392522)
+--color-danger-line: light-dark(#edbdb6, #744039)
+--color-highlight: light-dark(#c9952b, #e0b04a)
+--color-warning-soft: light-dark(#fbf5e4, #2e2716)
+--color-warning-line: light-dark(#ecd9a8, #5c4a22)
+--color-backdrop: light-dark(rgba(39, 39, 37, 0.18), rgba(0, 0, 0, 0.45))
+--color-shadow: light-dark(rgba(39, 39, 37, 0.18), rgba(0, 0, 0, 0.5))
+--font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace
+--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif
+--default-font-family: var(--font-sans)
+--text-xs: 11px
+--text-xs--line-height: 1.5
+--text-sm: 12px
+--text-sm--line-height: 1.5
+--text-md: 13px
+--text-md--line-height: 1.5
+--text-base: 14px
+--text-base--line-height: 1.5
+--text-lg: 15px
+--text-lg--line-height: 1.5
+--text-xl: 17px
+--text-xl--line-height: 1.5
+--text-2xl: 24px
+--text-2xl--line-height: 1.5
+--font-weight-normal: 400
+--font-weight-medium: 500
+--font-weight-semibold: 600
+--font-weight-bold: 700
+--leading-none: 1
+--leading-snug: 1.4
+--leading-normal: 1.5
+--spacing: 4px
+--density-compact: 3.5px
+--density-comfortable: 4.5px
+--radius-xs: 2px
+--radius-sm: 4px
+--radius-md: 5px
+--radius-lg: 6px
+--radius-xl: 8px
+--radius-2xl: 10px
+--radius-full: 9999px
+--shadow-surface: 0 1px 4px var(--color-shadow)
+--shadow-dialog: 0 24px 72px var(--color-shadow)
+--blur-xs: 4px
+--duration-fast: 100ms
+--duration-normal: 150ms
+--duration-slow: 220ms
+--ease-out: cubic-bezier(0, 0, 0.2, 1)
+--ease-in-out: cubic-bezier(0.4, 0, 0.2, 1)
+--z-overlay: 40
+--z-dialog: 50
+--z-dropdown: 60
+--z-toast: 70
+--shadow-overlay: 0 16px 48px var(--color-shadow)
+--breakpoint-md: 760px
+--default-transition-duration: var(--duration-normal)
+--default-transition-timing-function: var(--ease-in-out)
+
+## 按钮与链接
+
+### Button · 按钮
+触发即时操作。用主按钮突出最重要的动作，危险操作使用独立的警示色。
+import { Button } from "co-ui";
+Anatomy
+<Button />
+示例
+import { Button } from "co-ui";
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button>取消</Button>
+      <Button variant="primary">保存修改</Button>
+      <Button variant="danger">删除</Button>
+      <Button variant="ghost">稍后</Button>
+    </div>
+  );
+}
+
+使用建议 · 导航使用 asChild 配合链接，避免嵌套按钮。
+
+#### Button · data-slot: button
+- size?: "sm" | "md" | "lg" | null = md 控件尺寸
+- loading?: boolean = false 显式传入布尔值时，预留加载图标的宽度。
+- variant?: "ghost" | "default" | "primary" | "danger" | null = default 操作的视觉层级
+- disabled?: boolean = false 禁用交互
+- name?: string 表单字段名
+- type?: "button" | "submit" | "reset" = button 原生按钮行为
+- value?: string | number | readonly string[] 受控值
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLButtonElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLButtonElement> 点击时执行
+- asChild?: boolean = false 把样式交给唯一的子元素（例如链接）渲染，而不是渲染 `<button>`。
+Tab → 移动到下一操作
+Enter Space → 激活聚焦的按钮
+
+### IconButton · 图标按钮
+在紧凑工具栏中用图标执行操作，并提供读屏名称。
+import { IconButton } from "co-ui";
+Anatomy
+<IconButton />
+示例
+import { IconButton, Icon, toast } from "co-ui";
+import { useState } from "react";
+import { Archive, Plus, Star, Trash2, Pin } from "lucide-react";
+export default function Example() {
+  const [active, set] = useState(true);
+  return (
+    <div className="flex items-center gap-3">
+      <IconButton variant="ghost" label="归档" onClick={() => toast("已归档")}>
+        <Icon icon={Archive} />
+      </IconButton>
+      <IconButton variant="default" label="收藏" aria-pressed={active} onClick={() => set(!active)}>
+        <Icon icon={Star} />
+      </IconButton>
+      <IconButton variant="primary" label="新建" onClick={() => toast("已新建")}>
+        <Icon icon={Plus} />
+      </IconButton>
+      <IconButton variant="danger" label="删除" onClick={() => toast("已删除")}>
+        <Icon icon={Trash2} />
+      </IconButton>
+      <IconButton size="sm" label="置顶" onClick={() => toast("已置顶")}>
+        <Icon icon={Pin} />
+      </IconButton>
+    </div>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### IconButton · data-slot: icon-button
+- label: string 按钮名称
+- loading?: boolean = false 显式传入布尔值时，预留加载图标的宽度。
+- nativeTitle?: boolean = true 显示原生提示
+- size?: "sm" | "md" | "lg" | "default" = "md" default 等同 md
+- variant?: "ghost" | "default" | "primary" | "danger" = "ghost" 按钮外观
+- className?: string 追加样式
+- name?: string 表单字段名
+- type?: "button" | "submit" | "reset" 类型
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLButtonElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLButtonElement> 点击回调
+- disabled?: boolean 禁用控件
+- value?: string | number | readonly string[] 受控值
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+Tab → 移动到下一操作
+Enter Space → 激活聚焦的按钮
+
+### ButtonGroup · 按钮组
+将相关操作拼成一个连续的控件。
+import { ButtonGroup } from "co-ui";
+Anatomy
+<ButtonGroup />
+示例
+import { ButtonGroup, Button } from "co-ui";
+import { useState } from "react";
+export default function Example() {
+  const [view, set] = useState("列表");
+  return (
+    <ButtonGroup aria-label="视图">
+      {["列表", "网格", "看板"].map((v) => (
+        <Button key={v} aria-pressed={v === view} onClick={() => set(v)}>
+          {v}
+        </Button>
+      ))}
+    </ButtonGroup>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### ButtonGroup · data-slot: button-group
+- orientation?: "horizontal" | "vertical" = "horizontal" 排列方向
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 操作组名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLDivElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLDivElement> 点击回调
+Tab → 移动到下一操作
+Enter Space → 激活聚焦的按钮
+
+### CloseButton · 关闭按钮
+关闭浮层、提示或标签页。
+import { CloseButton } from "co-ui";
+Anatomy
+<CloseButton />
+示例
+import { CloseButton } from "co-ui";
+export default function Example() {
+  return <CloseButton label="关闭通知" />;
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### CloseButton · data-slot: close-button
+- label: string 关闭按钮可访问名称（必填，零硬编码文案）
+- loading?: boolean 显式传入布尔值时，预留加载图标的宽度。
+- nativeTitle?: boolean
+- size?: "sm" | "md" | "lg" = "md" 尺寸
+- variant?: "ghost" | "default" = "ghost" 外观变体
+- className?: string 追加样式
+- name?: string 表单字段名
+- type?: "button" | "submit" | "reset" 类型
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-labelledby?: string 提供名称的元素 ID
+- onChange?: ChangeEventHandler<HTMLButtonElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLButtonElement> 点击回调
+- disabled?: boolean 禁用控件
+- value?: string | number | readonly string[] 受控值
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+Tab → 移动到下一操作
+Enter Space → 激活聚焦的按钮
+
+### ToggleButton · 切换按钮
+切换工具状态或组合为单选、多选工具栏。
+import { ToggleButton, ToggleButtonGroup } from "co-ui";
+Anatomy
+<ToggleButtonGroup>
+  <ToggleButton />
+</ToggleButtonGroup>
+示例
+import { ToggleButton, ToggleButtonGroup } from "co-ui";
+export default function Example() {
+  return (
+    <ToggleButtonGroup aria-label="视图" defaultValue="list">
+      <ToggleButton value="list">列表</ToggleButton>
+      <ToggleButton value="grid">网格</ToggleButton>
+    </ToggleButtonGroup>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### ToggleButton · data-slot: toggle-button
+- pressed?: boolean 受控按下状态（独立使用时生效）
+- defaultPressed?: boolean = false 非受控初始按下状态
+- onPressedChange?: ((pressed: boolean) => void) 状态变更回调（独立使用时触发）
+- size?: "sm" | "md" | "lg" = group?.size ?? "md" 尺寸
+- variant?: "ghost" | "default" = group?.variant ?? "default" 外观变体
+- className?: string 追加样式
+- name?: string 表单字段名
+- type?: "button" | "submit" | "reset" 类型
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLButtonElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLButtonElement> 点击回调
+- disabled?: boolean 禁用控件
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- value?: string 在 ToggleButtonGroup 中使用的唯一值
+
+#### ToggleButtonGroup · data-slot: toggle-button-group, toggle-button
+- selectionMode?: "single" | "multiple" 选择模式
+- onValueChange?: ((value: string | null) => void) | ((value: string[]) => void) 值变化回调
+- size?: "sm" | "md" | "lg" = "md" 尺寸
+- variant?: "ghost" | "default" = "default" 外观变体
+- orientation?: "horizontal" | "vertical" = "horizontal" 排列方向
+- allowEmpty?: boolean = true 单选模式下是否允许取消全部选中，默认 true
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLDivElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLDivElement> 点击回调
+- autoFocus?: boolean 挂载时聚焦
+- value?: string | null | string[] 受控值
+- defaultValue?: string | null | string[] 初始值
+- disabled?: boolean 禁用控件
+Enter Space → 切换按下状态
+← → ↑ ↓ → 沿按钮组排列方向移动焦点
+Home End → 聚焦首项或末项
+
+### Link · 链接
+跳转到页面或文档中的指定位置。
+import { Link } from "co-ui";
+Anatomy
+<Link />
+示例
+import { Link } from "co-ui";
+export default function Example() {
+  return (
+    <Link href="#/tokens" variant="accent">
+      查看设计 Token
+    </Link>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Link · data-slot: link
+- variant?: "default" | "muted" | "accent" = "default" 链接外观
+- underline?: "none" | "always" | "hover" = "hover" 下划线策略
+- href?: string 目标地址
+- type?: string 类型
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLAnchorElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLAnchorElement> 点击回调
+- asChild?: boolean = false 将行为交给唯一子元素
+- disabled?: boolean = false 禁用控件
+Enter → 打开聚焦的链接
+
+## 表单与输入
+
+### Input · 输入框
+录入单行文本，支持原生表单属性。
+import { Input } from "co-ui";
+Anatomy
+<Input />
+示例
+import { Input } from "co-ui";
+export default function Example() {
+  return (
+    <div className="grid gap-3 text-md md:grid-cols-2">
+      <label className="grid gap-1">
+        项目名称
+        <Input placeholder="输入项目名称" />
+      </label>
+      <label className="grid gap-1">
+        只读
+        <Input readOnly value="春季计划" />
+      </label>
+      <label className="grid gap-1">
+        错误 · 内容过短
+        <Input aria-invalid defaultValue="春" />
+      </label>
+      <label className="grid gap-1">
+        禁用
+        <Input disabled defaultValue="归档内容" />
+      </label>
+    </div>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Input · data-slot: input
+- size?: number | FieldSize = "md" 控件尺寸
+- className?: string 追加样式
+- max?: string | number
+- min?: string | number
+- name?: string 表单字段名
+- type?: HTMLInputTypeAttribute 类型
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLInputElement, HTMLInputElement> 内容变化回调
+- onClick?: MouseEventHandler<HTMLInputElement> 点击回调
+- checked?: boolean 选中状态
+- disabled?: boolean 禁用控件
+- multiple?: boolean
+- placeholder?: string 输入提示
+- readOnly?: boolean = false 只读模式
+- required?: boolean 必填
+- step?: string | number
+- value?: string | number | readonly string[] 受控值
+- defaultChecked?: boolean 初始选中状态
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+Tab → 依次聚焦可编辑字段
+← → → 移动光标
+
+### Form · 表单
+通过原生校验提交数据并显示字段错误。
+import { Form } from "co-ui";
+Anatomy
+<Form />
+示例
+import { Button, Form, Input } from "co-ui";
+export default function Example() {
+  return (
+    <Form onSubmit={(e) => e.preventDefault()} className="flex gap-2">
+      <Input aria-label="名称" name="name" required placeholder="名称" />
+      <Button type="submit">提交</Button>
+    </Form>
+  );
+}
+
+使用建议 · 字段名与验证错误键保持一致，避免遗漏 name。
+
+#### Form · data-slot: form
+- validationErrors?: FormValidationErrors 外部/服务端按字段 name 映射的校验错误
+- validationBehavior?: FormValidationBehavior = "native" 校验展示模式：
+- "native"（默认）：保留浏览器原生校验气泡，同时透传 validationErrors 至 Field
+- "aria"：自动加 noValidate，捕获原生 Constraint Validation 的 validationMessage 并渲染至对应 FieldError
+- onClearError?: ((name: string) => void) 当用户修改已有 validationErrors 的字段时触发，方便外部清除该字段服务端错误
+- name?: string 表单字段名
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLFormElement, Element> 内容变化回调
+- onSubmit?: SubmitEventHandler<HTMLFormElement> 提交回调
+- onClick?: MouseEventHandler<HTMLFormElement> 点击回调
+Tab → 移动到下一操作
+Enter Space → 激活聚焦的按钮
+
+### InputGroup · 输入框组
+将前后缀、单位与输入区域组合在一起。
+import { InputGroup, InputGroupAddon, InputGroupInput } from "co-ui";
+Anatomy
+<InputGroup>
+  <InputGroupAddon />
+  <InputGroupInput />
+</InputGroup>
+示例
+import { InputGroup, InputGroupAddon, InputGroupInput } from "co-ui";
+export default function Example() {
+  return (
+    <InputGroup>
+      <InputGroupAddon>¥</InputGroupAddon>
+      <InputGroupInput aria-label="预算" defaultValue="320" />
+      <InputGroupAddon>元</InputGroupAddon>
+    </InputGroup>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### InputGroup · data-slot: input-group
+- size?: FieldSize = "md" 控件尺寸
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 组合输入和附加区域
+- onChange?: ChangeEventHandler<HTMLDivElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLDivElement> 点击回调
+
+#### InputGroupAddon · data-slot: input-group-addon
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLSpanElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLSpanElement> 点击回调
+
+#### InputGroupInput · data-slot: input-group-input
+- disabled?: boolean 禁用控件
+- max?: string | number
+- min?: string | number
+- multiple?: boolean
+- name?: string 表单字段名
+- placeholder?: string
+- readOnly?: boolean 只读
+- required?: boolean 必填
+- step?: string | number
+- type?: HTMLInputTypeAttribute 输入类型
+- value?: string | number | readonly string[] 受控值
+- onChange?: ChangeEventHandler<HTMLInputElement, HTMLInputElement> 内容变化回调
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onClick?: MouseEventHandler<HTMLInputElement> 点击回调
+Tab → 依次聚焦可编辑字段
+← → → 移动光标
+
+### Textarea · 多行文本
+编辑可换行的说明或备注。
+import { Textarea } from "co-ui";
+Anatomy
+<Textarea />
+示例
+import { Textarea } from "co-ui";
+export default function Example() {
+  return (
+    <div className="grid gap-3 text-md md:grid-cols-2">
+      <label className="grid gap-1">
+        备注
+        <Textarea rows={2} placeholder="添加备注" />
+      </label>
+      <label className="grid gap-1">
+        只读
+        <Textarea rows={2} readOnly value="春季计划" />
+      </label>
+      <label className="grid gap-1">
+        错误 · 内容过短
+        <Textarea rows={2} aria-invalid defaultValue="春" />
+      </label>
+      <label className="grid gap-1">
+        禁用
+        <Textarea rows={2} disabled defaultValue="归档内容" />
+      </label>
+    </div>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Textarea · data-slot: textarea
+- disabled?: boolean 禁用控件
+- name?: string 表单字段名
+- placeholder?: string
+- readOnly?: boolean 只读
+- required?: boolean 必填
+- value?: string | number | readonly string[] 受控值
+- onChange?: ChangeEventHandler<HTMLTextAreaElement, HTMLTextAreaElement> 内容变化回调
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onClick?: MouseEventHandler<HTMLTextAreaElement> 点击回调
+Tab → 依次聚焦可编辑字段
+← → → 移动光标
+
+### SearchField · 搜索框
+输入关键词并一键清空查询。
+import { SearchField } from "co-ui";
+Anatomy
+<SearchField />
+示例
+import { SearchField } from "co-ui";
+export default function Example() {
+  return <SearchField aria-label="搜索" clearLabel="清空" placeholder="搜索文档" defaultValue="设计" />;
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### SearchField · data-slot: search-field
+- clearLabel: string 清空按钮名称
+- size?: number | FieldSize = md 控件尺寸
+- onValueChange?: ((value: string) => void) 查询变化
+- className?: string 追加样式
+- max?: string | number
+- min?: string | number
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLInputElement, HTMLInputElement> 内容变化回调
+- onClick?: MouseEventHandler<HTMLInputElement> 点击回调
+- disabled?: boolean 禁用控件
+- multiple?: boolean
+- placeholder?: string
+- readOnly?: boolean 只读
+- required?: boolean 必填
+- step?: string | number
+- autoFocus?: boolean 挂载时聚焦
+- value?: string 受控值
+- defaultValue?: string = "" 初始值
+Tab → 依次聚焦可编辑字段
+← → → 移动光标
+
+### NumberField · 数字输入
+按指定步长精确增减数值。
+import { NumberField } from "co-ui";
+Anatomy
+<NumberField />
+示例
+import { NumberField } from "co-ui";
+export default function Example() {
+  return (
+    <NumberField aria-label="数量" incrementLabel="增加" decrementLabel="减少" min={0} defaultValue={3} />
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### NumberField · data-slot: number-field
+- incrementLabel: string 增加按钮名称
+- decrementLabel: string 减少按钮名称
+- size?: number | FieldSize = md 控件尺寸
+- onValueChange?: ((value: number) => void) 值变化时调用
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLInputElement, HTMLInputElement> 内容变化回调
+- onClick?: MouseEventHandler<HTMLInputElement> 点击回调
+- disabled?: boolean 禁用控件
+- multiple?: boolean
+- placeholder?: string
+- readOnly?: boolean 只读
+- required?: boolean 必填
+- autoFocus?: boolean 挂载时聚焦
+- value?: number 受控值
+- defaultValue?: number = 0 初始值
+- min?: number = 不限 下限
+- max?: number = 不限 上限
+- step?: number = 1 增减步长
+Tab → 进入或离开控件
+方向键 → 按方向移动焦点或调整当前值
+
+### Select · 下拉选择
+从少量固定选项中选择一项。
+import { Select, SelectOption, SelectOptGroup } from "co-ui";
+Anatomy
+<Select>
+  <SelectOption />
+</Select>
+示例
+import { Select, SelectOption } from "co-ui";
+export default function Example() {
+  return (
+    <Select aria-label="频率">
+      <SelectOption value="day">每天</SelectOption>
+      <SelectOption value="week">每周</SelectOption>
+    </Select>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Select · data-slot: select-wrapper, select, select-icon
+- size?: number | FieldSize = "md" 控件尺寸
+- wrapperClassName?: string
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLSelectElement, HTMLSelectElement> 内容变化回调
+- onClick?: MouseEventHandler<HTMLSelectElement> 点击回调
+- disabled?: boolean 禁用控件
+- multiple?: boolean
+- required?: boolean 必填
+- value?: string | number | readonly string[] 受控值
+- defaultValue?: string | number | readonly string[] 初始选项
+- autoFocus?: boolean 挂载时聚焦
+- readOnly?: boolean = false 锁定选择
+
+#### SelectOption · data-slot: select-option
+- disabled?: boolean 禁用控件
+- value?: string | number | readonly string[] 受控值
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLOptionElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLOptionElement> 点击回调
+
+#### SelectOptGroup · data-slot: select-optgroup
+- disabled?: boolean 禁用控件
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLOptGroupElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLOptGroupElement> 点击回调
+Tab → 进入或离开控件
+方向键 → 按方向移动焦点或调整当前值
+
+### Checkbox · 复选框
+独立切换一个选项的选中状态。
+import { Checkbox } from "co-ui";
+Anatomy
+<Checkbox />
+示例
+import { Checkbox } from "co-ui";
+export default function Example() {
+  return (
+    <label>
+      <Checkbox defaultChecked /> 接收更新
+    </label>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Checkbox · data-slot: checkbox
+- size?: "sm" | "md" | "lg" = md 控件尺寸
+- className?: string 追加样式
+- max?: string | number
+- min?: string | number
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLInputElement, HTMLInputElement> 内容变化回调
+- onClick?: MouseEventHandler<HTMLInputElement> 点击回调
+- checked?: boolean 选中状态
+- disabled?: boolean = false 禁用
+- multiple?: boolean
+- placeholder?: string
+- readOnly?: boolean = false 保留焦点并锁定选择
+- required?: boolean 必填
+- step?: string | number
+- value?: string | number | readonly string[] 受控值
+- defaultChecked?: boolean = false 初始选中
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+Tab → 定位控件
+Space → 切换选中状态
+
+### Radio · 单选框
+为同组单选框设置相同的名称，实现互斥选择。
+import { Radio } from "co-ui";
+Anatomy
+<Radio />
+示例
+import { Radio } from "co-ui";
+export default function Example() {
+  return (
+    <div className="flex gap-4">
+      <label>
+        <Radio name="density" defaultChecked value="compact" /> 紧凑
+      </label>
+      <label>
+        <Radio name="density" value="relaxed" /> 宽松
+      </label>
+    </div>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Radio · data-slot: radio
+- size?: "sm" | "md" | "lg" = md 控件尺寸
+- className?: string 追加样式
+- max?: string | number
+- min?: string | number
+- name?: string 互斥组名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLInputElement, HTMLInputElement> 内容变化回调
+- onClick?: MouseEventHandler<HTMLInputElement> 点击回调
+- checked?: boolean 选中状态
+- disabled?: boolean 禁用控件
+- multiple?: boolean
+- placeholder?: string
+- readOnly?: boolean = false 保留焦点并锁定选择
+- required?: boolean 必填
+- step?: string | number
+- value?: string | number | readonly string[] = on 提交值
+- defaultChecked?: boolean 初始选中状态
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+Tab → 进入或离开控件
+方向键 → 按方向移动焦点或调整当前值
+
+### CheckboxGroup · 复选框组
+用字符串数组管理多个选项。
+import { CheckboxGroup } from "co-ui";
+Anatomy
+<CheckboxGroup />
+示例
+import { CheckboxGroup, Checkbox } from "co-ui";
+export default function Example() {
+  return (
+    <CheckboxGroup aria-label="渠道" defaultValue={["email"]}>
+      <label>
+        <Checkbox value="email" /> 邮件
+      </label>
+      <label>
+        <Checkbox value="sms" /> 短信
+      </label>
+    </CheckboxGroup>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### CheckboxGroup · data-slot: checkbox-group
+- orientation?: Orientation = "vertical" 排列方向
+- onValueChange?: ((value: string[]) => void) 选项变化
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLDivElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLDivElement> 点击回调
+- autoFocus?: boolean 挂载时聚焦
+- value?: string[] 受控值
+- defaultValue?: string[] = [] 初始选项
+- disabled?: boolean 禁用控件
+Tab → 定位控件
+Space → 切换选中状态
+
+### RadioGroup · 单选组
+用方向键切换一组互斥选项。
+import { RadioGroup, RadioGroupItem } from "co-ui";
+Anatomy
+<RadioGroup>
+  <RadioGroupItem />
+</RadioGroup>
+示例
+import { RadioGroup, RadioGroupItem } from "co-ui";
+export default function Example() {
+  return (
+    <RadioGroup aria-label="主题" defaultValue="auto">
+      <label className="inline-flex items-center gap-2">
+        <RadioGroupItem value="auto" /> 跟随系统
+      </label>
+      <label className="inline-flex items-center gap-2">
+        <RadioGroupItem value="light" /> 浅色
+      </label>
+    </RadioGroup>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### RadioGroup · data-slot: radio-group
+- form?: string
+- dir?: ("rtl" | "ltr")
+- orientation?: ("horizontal" | "vertical") = "vertical" 排列方向
+- loop?: boolean
+- onValueChange?: ((value: string) => void) 选项变化
+- name?: string 表单字段名
+- required?: boolean 必填
+- disabled?: boolean 禁用控件
+- defaultValue?: string 初始选项
+- value?: string | null 受控值
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLDivElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLDivElement> 点击回调
+- autoFocus?: boolean 挂载时聚焦
+- asChild?: boolean 将行为交给唯一子元素
+
+#### RadioGroupItem · data-slot: radio-group-item, radio-group-indicator
+- value: string 受控值
+- className?: string 追加样式
+- type?: "button" | "submit" | "reset" 类型
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLButtonElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLButtonElement> 点击回调
+- checked?: boolean 选中状态
+- disabled?: boolean 禁用控件
+- required?: boolean 必填
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- asChild?: boolean 将行为交给唯一子元素
+Tab → 进入或离开控件
+方向键 → 按方向移动焦点或调整当前值
+
+### Switch · 开关
+即时开启或关闭一个设置。
+import { Switch } from "co-ui";
+Anatomy
+<Switch />
+示例
+import { Switch } from "co-ui";
+export default function Example() {
+  return (
+    <label className="flex items-center gap-2">
+      <Switch defaultChecked /> 自动同步
+    </label>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Switch · data-slot: switch, switch-thumb
+- onCheckedChange?: ((checked: boolean) => void) 状态变化
+- size?: "sm" | "md" | "lg" = "md" 控件尺寸
+- checked?: boolean 受控开关
+- defaultChecked?: boolean 初始选中状态
+- required?: boolean 必填
+- className?: string 追加样式
+- name?: string 表单字段名
+- type?: "button" | "submit" | "reset" 类型
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLButtonElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLButtonElement> 点击回调
+- disabled?: boolean 禁用控件
+- value?: string | number | readonly string[] 受控值
+- defaultValue?: string | number | readonly string[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- asChild?: boolean 将行为交给唯一子元素
+Tab → 定位控件
+Space → 切换选中状态
+
+### Slider · 滑块
+拖动滑块或用方向键调整数值。
+import { Slider } from "co-ui";
+Anatomy
+<Slider />
+示例
+import { Slider } from "co-ui";
+export default function Example() {
+  return (
+    <div className="grid w-64 max-w-full gap-2 text-md">
+      音量
+      <Slider aria-label="音量" defaultValue={[60]} className="w-full" />
+      价格范围
+      <Slider thumbLabels={["最低价", "最高价"]} defaultValue={[20, 80]} className="w-full" />
+    </div>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Slider · data-slot: slider, slider-track, slider-range, slider-thumb
+- orientation?: ("horizontal" | "vertical") = "horizontal" 排列方向
+- form?: string
+- dir?: ("rtl" | "ltr")
+- onValueChange?: ((value: number[]) => void) 值变化回调
+- inverted?: boolean
+- minStepsBetweenThumbs?: number
+- preserveThumbOrder?: boolean When `true`, thumbs keep their relative order and won't cross over one
+another while dragging. Each thumb is constrained to the values of its
+neighbors instead of swapping positions when dragged past them.
+- onValueCommit?: ((value: number[]) => void)
+- thumbLabels?: readonly [string, string] = 双滑块必填 两个端点的名称
+- className?: string 追加样式
+- max?: number = 100 最大值
+- min?: number = 0 最小值
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string = 单滑块必填 单滑块名称，与 thumbLabels 互斥
+- aria-labelledby?: string 提供名称的元素 ID
+- onChange?: ChangeEventHandler<HTMLSpanElement, Element> 内容变化回调
+- onClick?: MouseEventHandler<HTMLSpanElement> 点击回调
+- disabled?: boolean 禁用控件
+- step?: number
+- value?: number[] 受控值
+- defaultValue?: number[] 初始值
+- autoFocus?: boolean 挂载时聚焦
+- asChild?: boolean 将行为交给唯一子元素
+Tab → 进入或离开控件
+方向键 → 按方向移动焦点或调整当前值
+
+### Field · 表单字段
+自动关联标签、控件、说明与错误信息。
+import { Field, FieldLabel, FieldDescription, FieldError } from "co-ui";
+Anatomy
+<Field />
+示例
+import { Field, Input } from "co-ui";
+export default function Example() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <Field label="昵称" description="最多 12 个字">
+        {(control) => <Input {...control} maxLength={12} placeholder="输入昵称" />}
+      </Field>
+      <Field label="账号（只读）">
+        {(control) => <Input {...control} readOnly value="lin" />}
+      </Field>
+      <Field label="邮箱" error="请输入完整邮箱地址">
+        {(control) => <Input {...control} type="email" defaultValue="lin@" />}
+      </Field>
+      <Field label="团队（禁用）">
+        {(control) => <Input {...control} disabled defaultValue="设计组" />}
+      </Field>
+    </div>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Field · data-slot: field
+- label: ReactNode 字段名称
+- children: (control: FieldControlProps) => ReactNode 将关联属性传给控件
+- controlId?: string
+- description?: ReactNode 辅助说明
+- error?: ReactNode 校验信息
+- describedBy?: string
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- name?: string 表单字段名
+
+#### FieldLabel · data-slot: field-label
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### FieldDescription · data-slot: field-description
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### FieldError · data-slot: field-error
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Tab → 依次聚焦可编辑字段
+← → → 移动光标
+
+### Fieldset · 字段组
+用图例为一组相关字段命名。
+import { Fieldset, FieldsetLegend, FieldsetContent, FieldsetDescription } from "co-ui";
+Anatomy
+<Fieldset>
+  <FieldsetLegend />
+  <FieldsetContent />
+</Fieldset>
+示例
+import { Fieldset, FieldsetLegend, FieldsetContent, Field, Input } from "co-ui";
+export default function Example() {
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      <Fieldset>
+        <FieldsetLegend>联系信息</FieldsetLegend>
+        <FieldsetContent>
+          <Field label="姓名">{(control) => <Input {...control} placeholder="输入姓名" />}</Field>
+          <Field label="账号（只读）">{(control) => <Input {...control} readOnly value="lin" />}</Field>
+          <Field label="邮箱" error="请补全地址">
+            {(control) => <Input {...control} type="email" defaultValue="lin@" />}
+          </Field>
+        </FieldsetContent>
+      </Fieldset>
+      <Fieldset disabled>
+        <FieldsetLegend>备用联系信息（禁用）</FieldsetLegend>
+        <FieldsetContent>
+          <Field label="联系人">{(control) => <Input {...control} defaultValue="陈" />}</Field>
+          <Field label="备用邮箱">{(control) => <Input {...control} defaultValue="chen@example.com" />}</Field>
+        </FieldsetContent>
+      </Fieldset>
+    </div>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Fieldset · data-slot: fieldset
+- disabled?: boolean = false 禁用整组
+- name?: string 表单字段名
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 图例与字段
+
+#### FieldsetLegend · data-slot: fieldset-legend
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### FieldsetContent · data-slot: fieldset-content
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### FieldsetDescription · data-slot: fieldset-description
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Tab → 依次聚焦可编辑字段
+← → → 移动光标
+
+### InputOTP · 验证码输入
+按位录入数字字符串，保留前导零。
+import { InputOTP } from "co-ui";
+Anatomy
+<InputOTP />
+示例
+import { InputOTP } from "co-ui";
+export default function Example() {
+  return <InputOTP aria-label="验证码" defaultValue="03" />;
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### InputOTP · data-slot: input-otp, input-otp-slot
+- length?: number = 6 位数
+- onValueChange?: ((value: string) => void) 值变化时调用
+- aria-label?: string 可访问名称
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- disabled?: boolean 禁用控件
+- readOnly?: boolean 只读
+- required?: boolean = false 必须填满所有位
+- value?: string 受控值
+- defaultValue?: string = "" 初始验证码
+- aria-labelledby?: string 提供名称的元素 ID
+Tab → 依次聚焦可编辑字段
+← → → 移动光标
+
+## 选择与日期时间
+
+### ListBox · 选项列表
+常驻显示一组可用键盘选择的选项。
+import { ListBox, ListBoxOption, ListBoxGroup, ListBoxLabel, ListBoxEmpty } from "co-ui";
+Anatomy
+<ListBox>
+  <ListBoxOption />
+</ListBox>
+示例
+import { ListBox, ListBoxOption } from "co-ui";
+export default function Example() {
+  return (
+    <div className="flex flex-wrap justify-center gap-4">
+      <div className="grid gap-2">
+        状态 · 单选
+        <ListBox aria-label="状态" defaultValue="todo">
+          <ListBoxOption value="todo">待处理</ListBoxOption>
+          <ListBoxOption value="doing">进行中</ListBoxOption>
+          <ListBoxOption value="done">已完成</ListBoxOption>
+        </ListBox>
+      </div>
+      <div className="grid gap-2">
+        渠道 · 多选
+        <ListBox aria-label="渠道" selectionMode="multiple" defaultValue={["mail", "push"]}>
+          <ListBoxOption value="mail">邮件</ListBoxOption>
+          <ListBoxOption value="sms">短信</ListBoxOption>
+          <ListBoxOption value="push">推送</ListBoxOption>
+        </ListBox>
+      </div>
+    </div>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### ListBox · data-slot: list-box
+- selectionMode?: "single" | "multiple" = single 选择模式
+- onValueChange?: ((value: string | null) => void) | ((value: string[]) => void) 单选返回字符串或 null，多选返回数组
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- name?: string 多选提交多个同名值
+- required?: boolean = false 原生必填校验
+- value?: string | null | string[] 受控值
+- defaultValue?: string | null | string[] 初始值
+
+#### ListBoxOption · data-slot: list-box-option
+- value: string 选项标识
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+
+#### ListBoxGroup · data-slot: list-box-group
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ListBoxLabel · data-slot: list-box-label
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ListBoxEmpty · data-slot: list-box-empty
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+↑ ↓ → 移动焦点
+Enter Space → 选择当前项
+字符 → 按名称前缀定位
+
+### Combobox · 组合框
+输入关键词过滤选项，再选择并保存结果。
+import { Combobox } from "co-ui";
+Anatomy
+<Combobox />
+示例
+import { Combobox } from "co-ui";
+export default function Example() {
+  return (
+    <Combobox
+      aria-label="城市"
+      clearLabel="清除城市"
+      placeholder="搜索城市"
+      empty="没有匹配城市"
+      items={["上海", "北京", "广州"].map((label) => ({ value: label, label }))}
+    />
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Combobox · data-slot: combobox, combobox-list
+- items: readonly ComboboxItem[] 选项数据
+- empty: ReactNode 无结果提示
+- selectionMode?: "single" | "multiple" = single 选择模式
+- onValueChange?: ((value: string | null) => void) | ((value: string[]) => void) 单选返回字符串或 null，多选返回数组
+- clearLabel?: string 传入后显示清除按钮
+- filter?: ((item: ComboboxItem, query: string) => boolean) = (item, q) => item.label.toLocaleLowerCase().includes(q.toLocaleLowerCase())
+- onQueryChange?: ((query: string) => void) 查询变化
+- name?: string 多选提交多个同名值
+- required?: boolean = false 原生必填校验
+- value?: string | null | string[] 受控值
+- defaultValue?: string | null | string[] 初始值
+- aria-label?: string 可访问名称
+- className?: string 追加样式
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-labelledby?: string Identifies the element (or elements) that labels the current element.
+- disabled?: boolean 禁用控件
+- readOnly?: boolean 只读
+↑ ↓ → 展开候选并移动高亮
+Enter → 确认当前候选
+Esc → 收起候选列表
+
+### Calendar · 日历
+在常驻月视图中选择单日，日期使用 YYYY-MM-DD 格式。
+import { Calendar } from "co-ui";
+Anatomy
+<Calendar />
+示例
+import { Calendar } from "co-ui";
+export default function Example() {
+  return (
+    <Calendar
+      locale="zh-CN"
+      weekStartsOn={1}
+      previousMonthLabel="上个月"
+      nextMonthLabel="下个月"
+      defaultValue="2026-12-16"
+    />
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Calendar · data-slot: calendar
+- previousMonthLabel: string 上月按钮名称
+- nextMonthLabel: string 下月按钮名称
+- locale?: string = en 日期语言
+- weekStartsOn?: 0 | 1 = 0 周日或周一开始
+- today?: string
+- minValue?: string
+- maxValue?: string
+- isDateDisabled?: ((date: string) => boolean)
+- onValueChange?: ((value: string | null) => void) 值变化时调用
+- className?: string 追加样式
+- name?: string 单日提交 YYYY-MM-DD，范围提交 start..end。
+- required?: boolean = false 原生必填校验
+- value?: string | null 受控选择
+- defaultValue?: string | null 初始值
+← → ↑ ↓ → 移动一天或一周
+Home End → 移动到本周首日或末日
+PageUp PageDown → 切换月份
+Enter Space → 选取日期
+
+### DateField · 日期输入
+分段录入年、月、日并限制日期范围。
+import { DateField } from "co-ui";
+Anatomy
+<DateField />
+示例
+import { DateField } from "co-ui";
+export default function Example() {
+  return <DateField locale="zh-CN" yearLabel="年" monthLabel="月" dayLabel="日" defaultValue="2026-06-18" />;
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### DateField · data-slot: date-field-segment, date-field, date-field-separator
+- yearLabel: string 年份段读屏名称（必填）
+- monthLabel: string 月份段读屏名称（必填）
+- dayLabel: string 日期段读屏名称（必填）
+- onValueChange?: ((value: string) => void) 完整日期变更或清空时回调
+- locale?: string = "en" 决定年/月/日顺序与分隔符的区域设置，默认 "en"
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- disabled?: boolean 禁用控件
+- readOnly?: boolean 只读
+- required?: boolean 必填
+- value?: string ISO 8601 日期字符串 "YYYY-MM-DD" 或 ""
+- defaultValue?: string = "" 非受控初始值
+- min?: string 最小日期 "YYYY-MM-DD"
+- max?: string 最大日期 "YYYY-MM-DD"
+← → → 切换日期段
+↑ ↓ → 递增或递减当前段
+
+### RangeCalendar · 范围日历
+依次点选起止日期，在月视图中突出整个区间。
+import { RangeCalendar } from "co-ui";
+Anatomy
+<RangeCalendar />
+示例
+import { RangeCalendar } from "co-ui";
+export default function Example() {
+  return (
+    <RangeCalendar
+      locale="zh-CN"
+      previousMonthLabel="上个月"
+      nextMonthLabel="下个月"
+      defaultValue={{ start: "2026-12-10", end: "2026-12-16" }}
+    />
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### RangeCalendar · data-slot: range-calendar
+- previousMonthLabel: string 上月按钮名称
+- nextMonthLabel: string 下月按钮名称
+- locale?: string = en 日期语言
+- weekStartsOn?: 0 | 1 = 0 周日或周一开始
+- today?: string
+- minValue?: string
+- maxValue?: string
+- isDateDisabled?: ((date: string) => boolean)
+- onValueChange?: ((value: DateRange | null) => void) 值变化时调用
+- className?: string 追加样式
+- name?: string 单日提交 YYYY-MM-DD，范围提交 start..end。
+- required?: boolean = false 原生必填校验
+- value?: DateRange | null 受控选择
+- defaultValue?: DateRange | null 初始值
+← → ↑ ↓ → 移动一天或一周
+Home End → 移动到本周首日或末日
+PageUp PageDown → 切换月份
+Enter Space → 选取日期
+
+### DatePicker · 日期选择器
+点击字段展开日历，选定日期后收起。
+import { DatePicker } from "co-ui";
+Anatomy
+<DatePicker />
+示例
+import { DatePicker } from "co-ui";
+export default function Example() {
+  return (
+    <DatePicker
+      locale="zh-CN"
+      previousMonthLabel="上个月"
+      nextMonthLabel="下个月"
+      aria-label="日期"
+      clearLabel="清除日期"
+      placeholder="选择日期"
+    />
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### DatePicker · data-slot: date-picker
+- previousMonthLabel: string 上月按钮名称
+- nextMonthLabel: string 下月按钮名称
+- placeholder: string 未选择日期时的提示
+- aria-label: string 字段名称
+- clearLabel?: string 传入后显示清除按钮
+- locale?: string = en 日期语言
+- weekStartsOn?: 0 | 1 = 0 周日或周一开始
+- today?: string
+- minValue?: string
+- maxValue?: string
+- isDateDisabled?: ((date: string) => boolean)
+- onValueChange?: ((value: string | null) => void) 值变化时调用
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- disabled?: boolean 禁用控件
+- readOnly?: boolean 只读
+- className?: string 追加样式
+- name?: string 单日提交 YYYY-MM-DD，范围提交 start..end。
+- required?: boolean = false 原生必填校验
+- value?: string | null 受控选择
+- defaultValue?: string | null 初始值
+Tab → 在可操作项之间移动
+Esc → 关闭浮层并恢复焦点
+Enter → 激活当前操作
+
+### DateRangePicker · 范围日期选择器
+在弹出日历中依次指定开始和结束日期。
+import { DateRangePicker } from "co-ui";
+Anatomy
+<DateRangePicker />
+示例
+import { DateRangePicker } from "co-ui";
+export default function Example() {
+  return (
+    <DateRangePicker
+      locale="zh-CN"
+      previousMonthLabel="上个月"
+      nextMonthLabel="下个月"
+      aria-label="日期范围"
+      clearLabel="清除日期范围"
+      placeholder="选择起止日期"
+    />
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### DateRangePicker · data-slot: date-range-picker
+- previousMonthLabel: string 上月按钮名称
+- nextMonthLabel: string 下月按钮名称
+- placeholder: string 未选择日期时的提示
+- aria-label: string 字段名称
+- clearLabel?: string 传入后显示清除按钮
+- locale?: string = en 日期语言
+- weekStartsOn?: 0 | 1 = 0 周日或周一开始
+- today?: string
+- minValue?: string
+- maxValue?: string
+- isDateDisabled?: ((date: string) => boolean)
+- onValueChange?: ((value: DateRange | null) => void) 值变化时调用
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- disabled?: boolean 禁用控件
+- readOnly?: boolean 只读
+- className?: string 追加样式
+- name?: string 单日提交 YYYY-MM-DD，范围提交 start..end。
+- required?: boolean = false 原生必填校验
+- value?: DateRange | null 受控选择
+- defaultValue?: DateRange | null 初始值
+Tab → 在可操作项之间移动
+Esc → 关闭浮层并恢复焦点
+Enter → 激活当前操作
+
+### TimeField · 时间输入
+分段编辑小时与分钟，输出 HH:mm 字符串。
+import { TimeField } from "co-ui";
+Anatomy
+<TimeField />
+示例
+import { TimeField } from "co-ui";
+export default function Example() {
+  return <TimeField hourLabel="小时" minuteLabel="分钟" defaultValue="09:30" />;
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### TimeField · data-slot: time-field
+- hourLabel: string 小时名称
+- minuteLabel: string 分钟名称
+- onValueChange?: ((value: string) => void) 值变化时调用
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- disabled?: boolean 禁用控件
+- readOnly?: boolean 只读
+- required?: boolean = false 原生必填校验
+- value?: string 受控值
+- defaultValue?: string = "" 初始值
+Tab → 进入或离开控件
+方向键 → 按方向移动焦点或调整当前值
+
+## 导航
+
+### PageHeader · 页头
+组合页面标题与上级导航。
+import { PageHeader, PageTitle } from "co-ui";
+Anatomy
+<PageHeader>
+  <PageTitle />
+</PageHeader>
+示例
+import { PageHeader, Link, PageTitle } from "co-ui";
+export default function Example() {
+  return (
+    <PageHeader>
+      <Link href="#/">概览</Link>
+      <PageTitle asChild>
+        <h2>工作空间</h2>
+      </PageTitle>
+    </PageHeader>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### PageHeader · data-slot: page-header
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 标题与导航
+
+#### PageTitle · data-slot: page-title
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean = false 自定义标题层级
+
+### Breadcrumb · 面包屑
+展示当前位置并提供上级入口。
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "co-ui";
+Anatomy
+<Breadcrumb>
+  <BreadcrumbItem>
+    <BreadcrumbLink />
+  </BreadcrumbItem>
+  <BreadcrumbSeparator />
+  <BreadcrumbItem>
+    <BreadcrumbPage />
+  </BreadcrumbItem>
+</Breadcrumb>
+示例
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "co-ui";
+export default function Example() {
+  return (
+    <Breadcrumb aria-label="示例路径">
+      <BreadcrumbItem>
+        <BreadcrumbLink href="#/">概览</BreadcrumbLink>
+      </BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem>
+        <BreadcrumbPage>详情</BreadcrumbPage>
+      </BreadcrumbItem>
+    </Breadcrumb>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Breadcrumb · data-slot: breadcrumb
+- aria-label: string 导航名称
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### BreadcrumbItem · data-slot: breadcrumb-item
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### BreadcrumbLink · data-slot: breadcrumb-link
+- href?: string 上级地址
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean = false 用唯一的子元素（例如路由库的链接或 `<button>`）代替 `<a>`。
+
+#### BreadcrumbPage · data-slot: breadcrumb-page
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### BreadcrumbSeparator · data-slot: breadcrumb-separator
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Enter → 打开聚焦的链接
+
+### Tabs · 选项卡
+在同一空间切换关联内容。
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "co-ui";
+Anatomy
+<Tabs>
+  <TabsList>
+    <TabsTrigger />
+  </TabsList>
+  <TabsContent />
+</Tabs>
+示例
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "co-ui";
+export default function Example() {
+  return (
+    <Tabs defaultValue="a">
+      <TabsList aria-label="活动">
+        <TabsTrigger value="a">动态</TabsTrigger>
+        <TabsTrigger value="b">评论</TabsTrigger>
+      </TabsList>
+      <TabsContent value="a">已更新标题</TabsContent>
+      <TabsContent value="b">暂无评论</TabsContent>
+    </Tabs>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Tabs · data-slot: tabs
+- onValueChange?: ((value: string) => void) A function called when a new tab is selected
+- orientation?: ("horizontal" | "vertical") The orientation the tabs are layed out.
+Mainly so arrow navigation is done accordingly (left & right vs. up & down)
+- dir?: ("rtl" | "ltr") The direction of navigation between toolbar items.
+- activationMode?: ("manual" | "automatic") Whether a tab is activated automatically or manually.
+- size?: "sm" | "md" | "lg" = "md" 控件尺寸
+- variant?: "segmented" | "underline" = "segmented" 标签样式
+- value?: string The value for the selected tab, if controlled
+- defaultValue?: string The value of the tab to select by default, if uncontrolled
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### TabsList · data-slot: tabs-list
+- loop?: boolean
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### TabsTrigger · data-slot: tabs-trigger
+- value: string 对应面板标识
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### TabsContent · data-slot: tabs-content
+- value: string 受控值
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+← → → 切换水平标签页
+Home End → 转到首项或末项
+Tab → 进入当前面板
+
+### Accordion · 手风琴
+组织多个可折叠的内容区块。
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "co-ui";
+Anatomy
+<Accordion>
+  <AccordionItem>
+    <AccordionTrigger />
+    <AccordionContent />
+  </AccordionItem>
+</Accordion>
+示例
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent, Link } from "co-ui";
+export default function Example() {
+  return (
+    <Accordion type="single" collapsible>
+      {["安装", "使用"].map((v) => (
+        <AccordionItem value={v} key={v}>
+          <AccordionTrigger>{v}</AccordionTrigger>
+          <AccordionContent>
+            <Link href="#/getting-started">{v}指南</Link>
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Accordion · data-slot: accordion
+- type: "single" | "multiple" 展开模式
+- onValueChange?: ((value: string) => void) | ((value: string[]) => void) The callback that fires when the state of the accordion changes.
+- collapsible?: boolean = false Whether an accordion item can be collapsed after it has been opened.
+- orientation?: ("horizontal" | "vertical") The layout in which the Accordion operates.
+- dir?: ("rtl" | "ltr") The language read direction.
+- value?: string | string[] The controlled stateful value of the accordion items whose contents are expanded.
+- defaultValue?: string | string[] The value of the items whose contents are expanded when the accordion is initially rendered. Use
+`defaultValue` if you do not need to control the state of an accordion.
+- disabled?: boolean Whether or not an accordion is disabled from user interaction.
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### AccordionItem · data-slot: accordion-item
+- value: string A string value for the accordion item. All items within an accordion should use a unique value.
+- disabled?: boolean Whether or not an accordion item is disabled from user interaction.
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### AccordionTrigger · data-slot: accordion-trigger, accordion-icon
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### AccordionContent · data-slot: accordion-content
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+Tab → 移动到下一操作
+Enter Space → 激活聚焦的按钮
+
+### Disclosure · 折叠面板
+按需展开一段补充说明。
+import { Disclosure, DisclosureTrigger, DisclosureContent } from "co-ui";
+Anatomy
+<Disclosure>
+  <DisclosureTrigger />
+  <DisclosureContent />
+</Disclosure>
+示例
+import { Disclosure, DisclosureTrigger, DisclosureContent } from "co-ui";
+export default function Example() {
+  return (
+    <Disclosure>
+      <DisclosureTrigger>查看详情</DisclosureTrigger>
+      <DisclosureContent>支持键盘和鼠标操作。</DisclosureContent>
+    </Disclosure>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Disclosure · data-slot: disclosure
+- name?: string 表单字段名
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### DisclosureTrigger · data-slot: disclosure-trigger, disclosure-icon
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### DisclosureContent · data-slot: disclosure-content
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Tab → 移动到下一操作
+Enter Space → 激活聚焦的按钮
+
+### Pagination · 分页
+在多页数据中定位当前页并跳转。
+import { Pagination, PaginationContent, PaginationItem, PaginationButton, PaginationEllipsis } from "co-ui";
+Anatomy
+<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationButton />
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>
+示例
+import { Pagination, PaginationContent, PaginationItem, PaginationButton } from "co-ui";
+import { useState } from "react";
+export default function Example() {
+  const [page, set] = useState(1);
+  return (
+    <Pagination aria-label="列表分页">
+      <PaginationContent>
+        {[1, 2, 3].map((n) => (
+          <PaginationItem key={n}>
+            <PaginationButton active={page === n} onClick={() => set(n)}>
+              {n}
+            </PaginationButton>
+          </PaginationItem>
+        ))}
+      </PaginationContent>
+    </Pagination>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Pagination · data-slot: pagination
+- aria-label: string 分页名称
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### PaginationContent · data-slot: pagination-content
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### PaginationItem · data-slot: pagination-item
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### PaginationButton · data-slot: pagination-button
+- active?: boolean 标记当前页
+- disabled?: boolean 禁用控件
+- name?: string 表单字段名
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### PaginationEllipsis · data-slot: pagination-ellipsis
+- label?: string 可访问名称
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+Tab → 移动到下一操作
+Enter Space → 激活聚焦的按钮
+
+## 浮层
+
+### Dialog · 对话框
+在当前任务上方展示需要集中处理的内容。
+import { Dialog, DialogTrigger, DialogClose, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "co-ui";
+Anatomy
+<Dialog>
+  <DialogTrigger />
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle />
+      <DialogDescription />
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose />
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+示例
+import {
+  Dialog,
+  DialogTrigger,
+  Button,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  Input,
+  DialogFooter,
+  DialogClose,
+} from "co-ui";
+export default function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>打开对话框</Button>
+      </DialogTrigger>
+      <DialogContent closeLabel="关闭">
+        <DialogHeader>
+          <DialogTitle>编辑名称</DialogTitle>
+          <DialogDescription>为列表设置一个简短标题。</DialogDescription>
+        </DialogHeader>
+        <Input aria-label="标题" defaultValue="设计清单" />
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button>完成</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+使用建议 · 标题提供可访问名称，关闭后恢复触发器焦点。
+
+#### Dialog · data-slot: dialog
+- open?: boolean 受控显示
+- defaultOpen?: boolean 初始打开状态
+- onOpenChange?: ((open: boolean) => void) 打开状态变化回调
+- modal?: boolean
+- children?: ReactNode 子内容
+
+#### DialogTrigger · data-slot: dialog-trigger
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DialogClose · data-slot: dialog-close
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DialogOverlay · data-slot: dialog-overlay
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DialogContent · data-slot: dialog-content, dialog-close
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- deferPointerDownOutside?: boolean When `true`, a `'pointerdown'` event outside of the layered element will
+wait for the interaction's click event before dispatching, allowing
+third-party code to stop propagation of later events and cancel dismissal.
+- onEscapeKeyDown?: ((event: KeyboardEvent) => void) Event handler called when the escape key is down.
+Can be prevented.
+- onPointerDownOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void) Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+Can be prevented.
+- onFocusOutside?: ((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void) Event handler called when the focus moves outside of the `DismissableLayer`.
+Can be prevented.
+- onInteractOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void) Event handler called when an interaction happens outside the `DismissableLayer`.
+Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+Can be prevented.
+- onOpenAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on open.
+Can be prevented.
+- onCloseAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on close.
+Can be prevented.
+- backdrop?: "opaque" | "transparent" | "blur" = "opaque" 遮罩外观
+- closeLabel?: string 右上角关闭按钮的读屏文字。不传就不显示这个按钮。
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DialogHeader · data-slot: dialog-header
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### DialogTitle · data-slot: dialog-title
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DialogDescription · data-slot: dialog-description
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DialogFooter · data-slot: dialog-footer
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Tab → 在可操作项之间移动
+Esc → 关闭浮层并恢复焦点
+Enter → 激活当前操作
+
+### AlertDialog · 确认对话框
+在执行高风险操作前明确告知后果。
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "co-ui";
+Anatomy
+<AlertDialog>
+  <AlertDialogTrigger />
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle />
+      <AlertDialogDescription />
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel />
+      <AlertDialogAction />
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+示例
+import {
+  AlertDialog,
+  AlertDialogTrigger,
+  Button,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+  toast,
+} from "co-ui";
+export default function Example() {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="danger">删除记录</Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>确认删除？</AlertDialogTitle>
+          <AlertDialogDescription>此记录将从列表移除。</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel asChild>
+            <Button>取消</Button>
+          </AlertDialogCancel>
+          <AlertDialogAction asChild>
+            <Button variant="danger" onClick={() => toast("已删除")}>
+              删除
+            </Button>
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### AlertDialog · data-slot: alert-dialog
+- open?: boolean 受控打开状态
+- defaultOpen?: boolean = false 默认打开
+- onOpenChange?: ((open: boolean) => void) 显示变化
+- children?: ReactNode 子内容
+
+#### AlertDialogTrigger · data-slot: alert-dialog-trigger
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### AlertDialogContent · data-slot: alert-dialog-overlay, alert-dialog-content
+- deferPointerDownOutside?: boolean When `true`, a `'pointerdown'` event outside of the layered element will
+wait for the interaction's click event before dispatching, allowing
+third-party code to stop propagation of later events and cancel dismissal.
+- onEscapeKeyDown?: ((event: KeyboardEvent) => void) Event handler called when the escape key is down.
+Can be prevented.
+- onFocusOutside?: ((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void) Event handler called when the focus moves outside of the `DismissableLayer`.
+Can be prevented.
+- onOpenAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on open.
+Can be prevented.
+- onCloseAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on close.
+Can be prevented.
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- backdrop?: "opaque" | "transparent" | "blur" = "opaque" 遮罩外观
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### AlertDialogHeader · data-slot: alert-dialog-header
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### AlertDialogTitle · data-slot: alert-dialog-title
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### AlertDialogDescription · data-slot: alert-dialog-description
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### AlertDialogFooter · data-slot: alert-dialog-footer
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### AlertDialogCancel · data-slot: alert-dialog-cancel
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### AlertDialogAction · data-slot: alert-dialog-action
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+Tab → 在可操作项之间移动
+Esc → 关闭浮层并恢复焦点
+Enter → 激活当前操作
+
+### Drawer · 抽屉
+从页面边缘展开详情或辅助操作。
+import { Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerBody } from "co-ui";
+Anatomy
+<Drawer>
+  <DrawerTrigger />
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle />
+      <DrawerDescription />
+    </DrawerHeader>
+    <DrawerBody />
+  </DrawerContent>
+</Drawer>
+示例
+import {
+  Drawer,
+  DrawerTrigger,
+  Button,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerBody,
+} from "co-ui";
+export default function Example() {
+  return (
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button>查看详情</Button>
+      </DrawerTrigger>
+      <DrawerContent closeLabel="关闭">
+        <DrawerHeader>
+          <DrawerTitle>任务详情</DrawerTitle>
+          <DrawerDescription>查看分配与进度</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody>进度 60%</DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Drawer · data-slot: drawer
+- open?: boolean 受控打开状态
+- defaultOpen?: boolean 初始打开状态
+- onOpenChange?: ((open: boolean) => void) 打开状态变化回调
+- modal?: boolean
+- children?: ReactNode 子内容
+
+#### DrawerTrigger · data-slot: drawer-trigger
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DrawerClose · data-slot: drawer-close
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DrawerContent · data-slot: drawer-content, drawer-close, drawer-overlay
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- deferPointerDownOutside?: boolean When `true`, a `'pointerdown'` event outside of the layered element will
+wait for the interaction's click event before dispatching, allowing
+third-party code to stop propagation of later events and cancel dismissal.
+- onEscapeKeyDown?: ((event: KeyboardEvent) => void) Event handler called when the escape key is down.
+Can be prevented.
+- onPointerDownOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void) Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+Can be prevented.
+- onFocusOutside?: ((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void) Event handler called when the focus moves outside of the `DismissableLayer`.
+Can be prevented.
+- onInteractOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void) Event handler called when an interaction happens outside the `DismissableLayer`.
+Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+Can be prevented.
+- onOpenAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on open.
+Can be prevented.
+- onCloseAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on close.
+Can be prevented.
+- backdrop?: "opaque" | "transparent" | "blur" = "opaque" 遮罩外观
+- side?: "right" | "bottom" | "left" = "right" 展开方向
+- closeLabel?: string 右上角关闭按钮的读屏文字。不传就不显示这个按钮。
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DrawerHeader · data-slot: drawer-header
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### DrawerTitle · data-slot: drawer-title
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DrawerDescription · data-slot: drawer-description
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DrawerFooter · data-slot: drawer-footer
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### DrawerBody · data-slot: drawer-body
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Tab → 在可操作项之间移动
+Esc → 关闭浮层并恢复焦点
+Enter → 激活当前操作
+
+### Popover · 弹出面板
+在触发控件旁呈现短小操作。
+import { Popover, PopoverTrigger, PopoverClose, PopoverContent } from "co-ui";
+Anatomy
+<Popover>
+  <PopoverTrigger />
+  <PopoverContent />
+</Popover>
+示例
+import { Popover, PopoverTrigger, Button, PopoverContent, Checkbox } from "co-ui";
+export default function Example() {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button>筛选</Button>
+      </PopoverTrigger>
+      <PopoverContent aria-label="筛选条件">
+        <label>
+          <Checkbox /> 仅看未读
+        </label>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Popover · data-slot: popover
+- open?: boolean 受控显示
+- defaultOpen?: boolean 初始打开状态
+- onOpenChange?: ((open: boolean) => void) 打开状态变化回调
+- modal?: boolean
+- children?: ReactNode 子内容
+
+#### PopoverTrigger · data-slot: popover-trigger
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### PopoverClose · data-slot: popover-close
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### PopoverContent · data-slot: popover-content
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- deferPointerDownOutside?: boolean When `true`, a `'pointerdown'` event outside of the layered element will
+wait for the interaction's click event before dispatching, allowing
+third-party code to stop propagation of later events and cancel dismissal.
+- onEscapeKeyDown?: ((event: KeyboardEvent) => void) Event handler called when the escape key is down.
+Can be prevented.
+- onPointerDownOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void) Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+Can be prevented.
+- onFocusOutside?: ((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void) Event handler called when the focus moves outside of the `DismissableLayer`.
+Can be prevented.
+- onInteractOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void) Event handler called when an interaction happens outside the `DismissableLayer`.
+Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+Can be prevented.
+- onOpenAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on open.
+Can be prevented.
+- onCloseAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on close.
+Can be prevented.
+- side?: "top" | "right" | "bottom" | "left" 定位方向
+- sideOffset?: number
+- align?: "end" | "center" | "start"
+- alignOffset?: number
+- arrowPadding?: number
+- avoidCollisions?: boolean
+- collisionBoundary?: (Element | null) | null)[]
+- collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>
+- sticky?: ("partial" | "always")
+- hideWhenDetached?: boolean
+- updatePositionStrategy?: ("always" | "optimized")
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+Tab → 在可操作项之间移动
+Esc → 关闭浮层并恢复焦点
+Enter → 激活当前操作
+
+### Tooltip · 工具提示
+悬停或聚焦控件时补充简短说明。
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "co-ui";
+Anatomy
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger />
+    <TooltipContent />
+  </Tooltip>
+</TooltipProvider>
+示例
+import { TooltipProvider, Tooltip, TooltipTrigger, IconButton, Icon, TooltipContent, toast } from "co-ui";
+import { Star } from "lucide-react";
+export default function Example() {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <IconButton label="收藏" nativeTitle={false} onClick={() => toast("已收藏")}>
+            <Icon icon={Star} />
+          </IconButton>
+        </TooltipTrigger>
+        <TooltipContent>添加到收藏夹</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### TooltipProvider · data-slot: tooltip-provider
+- children: ReactNode 子内容
+- delayDuration?: number The duration from when the pointer enters the trigger until the tooltip gets opened.
+- skipDelayDuration?: number How much time a user has to enter another trigger without incurring a delay again.
+- disableHoverableContent?: boolean When `true`, trying to hover the content will result in the tooltip closing as the pointer leaves the trigger.
+
+#### Tooltip · data-slot: tooltip
+- open?: boolean 受控打开状态
+- defaultOpen?: boolean 初始打开状态
+- onOpenChange?: ((open: boolean) => void) 打开状态变化回调
+- delayDuration?: number The duration from when the pointer enters the trigger until the tooltip gets opened. This will
+override the prop with the same name passed to Provider.
+- disableHoverableContent?: boolean When `true`, trying to hover the content will result in the tooltip closing as the pointer leaves the trigger.
+- children?: ReactNode 子内容
+
+#### TooltipTrigger · data-slot: tooltip-trigger
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 复用触发元素
+
+#### TooltipContent · data-slot: tooltip-content
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- onEscapeKeyDown?: ((event: KeyboardEvent) => void) Event handler called when the escape key is down.
+Can be prevented.
+- onPointerDownOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void) Event handler called when the a `pointerdown` event happens outside of the `Tooltip`.
+Can be prevented.
+- side?: "top" | "right" | "bottom" | "left"
+- sideOffset?: number
+- align?: "end" | "center" | "start"
+- alignOffset?: number
+- arrowPadding?: number
+- avoidCollisions?: boolean
+- collisionBoundary?: (Element | null) | null)[]
+- collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>
+- sticky?: ("partial" | "always")
+- hideWhenDetached?: boolean
+- updatePositionStrategy?: ("always" | "optimized")
+- aria-label?: string A more descriptive label for accessibility purpose
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+Tab → 聚焦触发器显示提示
+Esc → 关闭提示
+
+### DropdownMenu · 下拉菜单
+从触发按钮展开操作列表。
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuShortcut } from "co-ui";
+Anatomy
+<DropdownMenu>
+  <DropdownMenuTrigger />
+  <DropdownMenuContent>
+    <DropdownMenuItem />
+  </DropdownMenuContent>
+</DropdownMenu>
+示例
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  Button,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  toast,
+} from "co-ui";
+export default function Example() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button>更多操作</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem onSelect={() => toast("已归档")}>归档</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => toast("已收藏")}>收藏</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### DropdownMenu · data-slot: dropdown-menu
+- dir?: ("rtl" | "ltr")
+- open?: boolean 受控打开状态
+- defaultOpen?: boolean 初始打开状态
+- onOpenChange?: ((open: boolean) => void) 展开状态变化
+- modal?: boolean
+- children?: ReactNode 子内容
+
+#### DropdownMenuTrigger · data-slot: dropdown-menu-trigger
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DropdownMenuContent · data-slot: dropdown-menu-content
+- onEscapeKeyDown?: ((event: KeyboardEvent) => void)
+- onPointerDownOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void)
+- onFocusOutside?: ((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void)
+- onInteractOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void)
+- onCloseAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on close.
+Can be prevented.
+- loop?: boolean Whether keyboard navigation should loop around
+- side?: "top" | "right" | "bottom" | "left"
+- sideOffset?: number
+- align?: "end" | "center" | "start"
+- alignOffset?: number
+- arrowPadding?: number
+- avoidCollisions?: boolean
+- collisionBoundary?: (Element | null) | null)[]
+- collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>
+- sticky?: ("partial" | "always")
+- hideWhenDetached?: boolean
+- updatePositionStrategy?: ("always" | "optimized")
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DropdownMenuGroup · data-slot: dropdown-menu-group
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DropdownMenuLabel · data-slot: dropdown-menu-label
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DropdownMenuItem · data-slot: dropdown-menu-item
+- onSelect?: ((event: Event) => void) 选中操作
+- textValue?: string
+- tone?: "default" | "danger" = variant ?? "default" 兼容 variant
+- variant?: "default" | "danger" 外观变体
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DropdownMenuCheckboxItem · data-slot: dropdown-menu-checkbox-item
+- onSelect?: ((event: Event) => void)
+- textValue?: string
+- onCheckedChange?: ((checked: boolean) => void)
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- checked?: (boolean | "indeterminate") 选中状态
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DropdownMenuSeparator · data-slot: dropdown-menu-separator
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DropdownMenuShortcut · data-slot: dropdown-menu-shortcut
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Tab → 在可操作项之间移动
+Esc → 关闭浮层并恢复焦点
+Enter → 激活当前操作
+
+### ContextMenu · 右键菜单
+右键或长按目标打开关联操作。
+import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuSeparator, ContextMenuShortcut } from "co-ui";
+Anatomy
+<ContextMenu>
+  <ContextMenuTrigger />
+  <ContextMenuContent>
+    <ContextMenuItem />
+  </ContextMenuContent>
+</ContextMenu>
+示例
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+  Button,
+  ContextMenuContent,
+  ContextMenuItem,
+  toast,
+} from "co-ui";
+export default function Example() {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger asChild>
+        <Button onClick={() => toast("已收藏")}>点击收藏，右键查看更多</Button>
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem onSelect={() => toast("已收藏")}>收藏</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### ContextMenu · data-slot: context-menu
+- open?: boolean 受控打开状态
+- onOpenChange?: ((open: boolean) => void) 展开状态变化
+- dir?: ("rtl" | "ltr")
+- modal?: boolean
+- children?: ReactNode 子内容
+
+#### ContextMenuTrigger · data-slot: context-menu-trigger
+- disabled?: boolean 禁用控件
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### ContextMenuContent · data-slot: context-menu-content
+- onEscapeKeyDown?: ((event: KeyboardEvent) => void)
+- onPointerDownOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void)
+- onFocusOutside?: ((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void)
+- onInteractOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void)
+- onCloseAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on close.
+Can be prevented.
+- loop?: boolean Whether keyboard navigation should loop around
+- side?: "top" | "right" | "bottom" | "left"
+- sideOffset?: number
+- align?: "end" | "center" | "start"
+- alignOffset?: number
+- arrowPadding?: number
+- avoidCollisions?: boolean
+- collisionBoundary?: (Element | null) | null)[]
+- collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>
+- sticky?: ("partial" | "always")
+- hideWhenDetached?: boolean
+- updatePositionStrategy?: ("always" | "optimized")
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### ContextMenuGroup · data-slot: context-menu-group
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### ContextMenuLabel · data-slot: context-menu-label
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### ContextMenuItem · data-slot: context-menu-item
+- onSelect?: ((event: Event) => void)
+- textValue?: string
+- tone?: "default" | "danger" = "default" 操作语义
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用操作
+- asChild?: boolean 将行为交给唯一子元素
+
+#### ContextMenuCheckboxItem · data-slot: context-menu-checkbox-item
+- onSelect?: ((event: Event) => void)
+- textValue?: string
+- onCheckedChange?: ((checked: boolean) => void)
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- checked?: (boolean | "indeterminate") 选中状态
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### ContextMenuSeparator · data-slot: context-menu-separator
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### ContextMenuShortcut · data-slot: context-menu-shortcut
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Shift F10 → 打开上下文菜单
+Esc → 关闭菜单
+
+### Command · 命令面板
+搜索命令并通过方向键和回车执行。
+import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandItem, CommandItemTitle, CommandItemDescription, CommandShortcut } from "co-ui";
+Anatomy
+<Command>
+  <CommandInput />
+  <CommandList>
+    <CommandItem />
+  </CommandList>
+  <CommandEmpty />
+</Command>
+示例
+import { Command, CommandInput, CommandList, CommandEmpty, CommandItem, toast } from "co-ui";
+export default function Example() {
+  return (
+    <Command label="快捷操作" className="w-64">
+      <CommandInput placeholder="查找操作" />
+      <CommandList>
+        {["新建", "归档"].map((v) => (
+          <CommandItem key={v} onSelect={() => toast(v)}>
+            {v}
+          </CommandItem>
+        ))}
+      </CommandList>
+      <CommandEmpty>没有结果</CommandEmpty>
+    </Command>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Command · data-slot: command
+- label: string Accessible label for this command menu. Not shown visibly.
+输入框和结果列表的读屏名称。
+- shouldFilter?: boolean = true Optionally set to `false` to turn off the automatic filtering and sorting.
+If `false`, you must conditionally render valid items based on the search query yourself.
+- filter?: ((value: string, search: string, keywords?: string[]) => number) Custom filter function for whether each command menu item should matches the given search query.
+It should return a number between 0 and 1, with 1 being the best match and 0 being hidden entirely.
+By default, uses the `command-score` library.
+- onValueChange?: ((value: string) => void) Event handler called when the selected item of the menu changes.
+- loop?: boolean Optionally set to `true` to turn on looping around when using the arrow keys.
+- disablePointerSelection?: boolean Optionally set to `true` to disable selection via pointer events.
+- vimBindings?: boolean Set to `false` to disable ctrl+n/j/p/k shortcuts. Defaults to `true`.
+- inputLabel?: string
+- listLabel?: string
+- children?: ReactNode 子内容
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- asChild?: boolean 将行为交给唯一子元素
+- value?: string Optional controlled state of the selected command menu item.
+
+#### CommandDialog · data-slot: command-overlay, command-dialog
+- label: string Accessible label for this command menu. Not shown visibly.
+输入框和结果列表的读屏名称。
+- open?: boolean 受控打开状态
+- defaultOpen?: boolean 初始打开状态
+- onOpenChange?: ((open: boolean) => void) 打开状态变化回调
+- modal?: boolean
+- onOpenAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on open.
+Can be prevented.
+- onCloseAutoFocus?: ((event: Event) => void) Event handler called when auto-focusing on close.
+Can be prevented.
+- shouldFilter?: boolean Optionally set to `false` to turn off the automatic filtering and sorting.
+If `false`, you must conditionally render valid items based on the search query yourself.
+- filter?: ((value: string, search: string, keywords?: string[]) => number) Custom filter function for whether each command menu item should matches the given search query.
+It should return a number between 0 and 1, with 1 being the best match and 0 being hidden entirely.
+By default, uses the `command-score` library.
+- onValueChange?: ((value: string) => void) Event handler called when the selected item of the menu changes.
+- loop?: boolean Optionally set to `true` to turn on looping around when using the arrow keys.
+- disablePointerSelection?: boolean Optionally set to `true` to disable selection via pointer events.
+- vimBindings?: boolean Set to `false` to disable ctrl+n/j/p/k shortcuts. Defaults to `true`.
+- inputLabel?: string
+- listLabel?: string
+- contentRef?: Ref<HTMLDivElement>
+- contentClassName?: string 加在浮层外框上的类名；`className` 加在 Command 上。
+- children?: ReactNode 子内容
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- asChild?: boolean 将行为交给唯一子元素
+- value?: string Optional controlled state of the selected command menu item.
+
+#### CommandInput · data-slot: command-input
+- onValueChange?: ((search: string) => void) Event handler called when the search value changes.
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- readOnly?: boolean 只读
+- required?: boolean 必填
+- asChild?: boolean 将行为交给唯一子元素
+- value?: string Optional controlled state for the value of the search input.
+
+#### CommandList · data-slot: command-list
+- label?: string Accessible label for this List of suggestions. Not shown visibly.
+- children?: ReactNode 子内容
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- asChild?: boolean 将行为交给唯一子元素
+
+#### CommandEmpty · data-slot: command-empty
+- children?: ReactNode 子内容
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- asChild?: boolean 将行为交给唯一子元素
+
+#### CommandItem · data-slot: command-item
+- onSelect?: ((value: string) => void) Event handler for when this item is selected, either via click or keyboard selection.
+- keywords?: string[] Optional keywords to match against when filtering.
+- forceMount?: boolean Whether this item is forcibly rendered regardless of filtering.
+- children?: ReactNode 子内容
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- asChild?: boolean 将行为交给唯一子元素
+- disabled?: boolean Whether this item is currently disabled.
+- value?: string A unique value for this item.
+If no value is provided, it will be inferred from `children` or the rendered `textContent`. If your `textContent` changes between renders, you _must_ provide a stable, unique `value`.
+
+#### CommandItemTitle · data-slot: command-item-title
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### CommandItemDescription · data-slot: command-item-description
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### CommandShortcut · data-slot: command-shortcut
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+↑ ↓ → 移动高亮
+Enter → 执行当前命令
+Esc → 关闭命令对话框
+
+### Toast · 消息提示
+在应用根部挂载一次 Toaster，调用 toast 显示短暂反馈。
+import { Toaster, toast } from "co-ui";
+Anatomy
+<Toaster />
+示例
+import { Button, toast } from "co-ui";
+export default function Example() {
+  return <Button onClick={() => toast("更改已保存")}>显示提示</Button>;
+}
+
+使用建议 · 在根部挂载一次 Toaster，持续错误改用 Banner。
+
+#### Toaster · data-slot: toaster
+- label: string 提示区域的读屏名称。
+- id?: string
+- style?: CSSProperties
+- offset?: (string | number | { top?: string | number; right?: string | number; bottom?: string | number; left?: string | number; }) = 20
+- dir?: "auto" | "rtl" | "ltr"
+- invert?: boolean
+- theme?: "light" | "dark" | "system"
+- position?: ("top-left" | "top-right" | "bottom-left" | "bottom-right" | "top-center" | "bottom-center")
+- hotkey?: string[]
+- richColors?: boolean
+- expand?: boolean
+- duration?: number = 5000 显示毫秒数
+- gap?: number
+- visibleToasts?: number
+- toastOptions?: ToastOptions
+- mobileOffset?: (string | number | { top?: string | number; right?: string | number; bottom?: string | number; left?: string | number; })
+- swipeDirections?: ("top" | "right" | "bottom" | "left")[]
+- icons?: ToastIcons
+- className?: string 追加样式
+
+## 数据与展示
+
+### Card · 卡片
+把相关内容和操作收纳在同一容器中。
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "co-ui";
+Anatomy
+<Card>
+  <CardHeader>
+    <CardTitle />
+    <CardDescription />
+  </CardHeader>
+</Card>
+示例
+import { Card, CardHeader, CardTitle, CardDescription } from "co-ui";
+export default function Example() {
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      {([
+        ["default", "本周计划", "共 12 项任务"],
+        ["muted", "已归档", "上周的 8 项任务"],
+        ["info", "进行中", "3 项正在处理"],
+        ["success", "已完成", "6 项已交付"],
+        ["warning", "待确认", "2 项等待审核"],
+        ["danger", "已逾期", "1 项需要重新排期"],
+      ] as const).map(([tone, title, description]) => (
+        <Card key={tone} tone={tone}>
+          <CardHeader>
+            <CardTitle>{title}</CardTitle>
+            <CardDescription>{description}</CardDescription>
+          </CardHeader>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Card · data-slot: card
+- tone?: "default" | "danger" | "muted" | "success" | "info" | "warning" | null = default 语义外观
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 卡片内容
+
+#### CardHeader · data-slot: card-header
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### CardTitle · data-slot: card-title
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### CardDescription · data-slot: card-description
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### CardContent · data-slot: card-content
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### CardFooter · data-slot: card-footer
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+### Surface · 表面
+用背景层级区分内容与嵌套操作区。
+import { Surface } from "co-ui";
+Anatomy
+<Surface />
+示例
+import { Surface } from "co-ui";
+export default function Example() {
+  return (
+    <Surface bordered elevated className="p-4">
+      工作区 · 默认表面
+    </Surface>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Surface · data-slot: surface
+- level?: SurfaceLevel = "default" 表面层级，默认 "default"
+- bordered?: boolean 是否显示边框，默认 false
+- elevated?: boolean 是否启用层级阴影，默认 false
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将样式委托给唯一子元素（如 section / aside / main）
+
+### List · 列表
+按行组织标题、摘要与操作。
+import { List, ListRow, ListRowMain, ListRowTitle, ListRowDescription, ListRowActions } from "co-ui";
+Anatomy
+<List>
+  <ListRow>
+    <ListRowMain>
+      <ListRowTitle />
+      <ListRowDescription />
+    </ListRowMain>
+    <ListRowActions />
+  </ListRow>
+</List>
+示例
+import {
+  List,
+  ListRow,
+  ListRowMain,
+  ListRowTitle,
+  ListRowDescription,
+  ListRowActions,
+  Switch,
+} from "co-ui";
+export default function Example() {
+  return (
+    <List>
+      <ListRow>
+        <ListRowMain>
+          <ListRowTitle>通知</ListRowTitle>
+          <ListRowDescription>接收活动摘要</ListRowDescription>
+        </ListRowMain>
+        <ListRowActions>
+          <Switch aria-label="通知" />
+        </ListRowActions>
+      </ListRow>
+    </List>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### List · data-slot: list
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 列表行
+
+#### ListRow · data-slot: list-row
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ListRowMain · data-slot: list-row-main
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ListRowTitle · data-slot: list-row-title
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ListRowDescription · data-slot: list-row-description
+- tone?: "default" | "danger" = "default" `danger` 用于错误信息。
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ListRowActions · data-slot: list-row-actions
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+### Table · 表格
+用列标题组织可横向比较的数据。
+import { Table, TableRow, TableHead, TableSelectAllCell, TableSelectionCell, TableEmpty, TableLoadingRows, TableHeader, TableBody, TableFooter, TableCell, TableCaption } from "co-ui";
+Anatomy
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableSelectAllCell />
+      <TableHead />
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableLoadingRows />
+    <TableRow>
+      <TableSelectionCell />
+      <TableCell />
+    </TableRow>
+    <TableEmpty />
+  </TableBody>
+</Table>
+示例
+import { useState } from "react";
+import {
+  Table,
+  TableHeader,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableCell,
+  TableSelectAllCell,
+  TableSelectionCell,
+  TableEmpty,
+  TableLoadingRows,
+  SearchField,
+  Button,
+  Progress,
+  Badge,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  IconButton,
+  Icon,
+  EmptyState,
+  type TableProps,
+  type TableSortDescriptor,
+} from "co-ui";
+import { Ellipsis } from "lucide-react";
+export const tasks = [
+  "生成类型声明",
+  "构建组件库",
+  "检查键盘导航",
+  "同步文档索引",
+  "回归测试",
+  "发布预览",
+].map((name, i) => ({ name, priority: [2, 1, 1, 3, 2, 3][i]!, progress: [100, 82, 60, 100, 42, 0][i]! }));
+export default function Example({
+  density = "default",
+  selectionMode = "multiple",
+  stickyHeader = true,
+  loading,
+  empty,
+  onProgress,
+}: {
+  density?: TableProps["density"];
+  selectionMode?: TableProps["selectionMode"];
+  stickyHeader?: boolean;
+  loading?: boolean;
+  empty?: boolean;
+  onProgress?: (value: number) => void;
+}) {
+  const [rows, setRows] = useState(tasks),
+    [selected, select] = useState<string[]>([]),
+    [query, set] = useState("");
+  const [sort, order] = useState<TableSortDescriptor>({ column: "priority", direction: "ascending" });
+  const visible = rows
+    .filter((r) => !empty && r.name.includes(query))
+    .sort((a, b) => {
+      const key = sort.column as keyof typeof a;
+      return (
+        (sort.direction === "ascending" ? 1 : -1) *
+        String(a[key]).localeCompare(String(b[key]), "zh", { numeric: true })
+      );
+    });
+  function change(keys: string[], done = false) {
+    const next = rows.map((r) => (done && keys.includes(r.name) ? { ...r, progress: 100 } : r));
+    setRows(next);
+    select(done ? [] : keys);
+    onProgress?.(
+      Math.round(
+        (next.filter((r) => r.progress === 100 || keys.includes(r.name)).length / next.length) * 100,
+      ),
+    );
+  }
+  const selectable = selectionMode !== "none",
+    columns = selectable ? 5 : 4;
+  return (
+    <div className="grid min-w-0 gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchField
+          aria-label="筛选任务"
+          clearLabel="清除"
+          placeholder="筛选任务…"
+          value={query}
+          onValueChange={set}
+        />
+        {selected.length > 0 ? (
+          <>
+            <Button size="sm" variant="primary" onClick={() => change(selected, true)}>
+              批量完成 · {selected.length}
+            </Button>
+            <Button size="sm" onClick={() => change([])}>
+              清除选择
+            </Button>
+          </>
+        ) : (
+          <span className="ml-auto text-sm text-fg-muted">{visible.length} 个任务</span>
+        )}
+      </div>
+      <Table
+        aria-label="发布任务"
+        containerClassName="overflow-auto max-h-80 rounded-lg border border-line"
+        density={density}
+        stickyHeader={stickyHeader}
+        selectionMode={selectionMode}
+        selectedKeys={selected}
+        allRowKeys={visible.map((r) => r.name)}
+        onSelectionChange={(keys) => change(keys)}
+        sortDescriptor={sort}
+        onSortChange={order}
+      >
+        <TableHeader>
+          <TableRow>
+            {selectionMode === "multiple" ? (
+              <TableSelectAllCell label="全选任务" />
+            ) : selectable ? (
+              <TableHead>选择</TableHead>
+            ) : null}
+            {Object.entries({ name: "任务名称", priority: "优先级", progress: "进度" }).map(
+              ([key, label]) => (
+                <TableHead key={key} sortable columnKey={key} sortLabel={"按" + label + "排序"}>
+                  {label}
+                </TableHead>
+              ),
+            )}
+            <TableHead>
+              <span className="sr-only">操作</span>
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {loading ? (
+            <TableLoadingRows columns={columns} rows={3} label="加载中" />
+          ) : visible.length ? (
+            visible.map((r) => (
+              <TableRow key={r.name} rowKey={r.name}>
+                {selectable && <TableSelectionCell rowKey={r.name} label={"选择" + r.name} />}
+                <TableCell>
+                  <span className="whitespace-nowrap">{r.name}</span>
+                </TableCell>
+                <TableCell>
+                  <Badge
+                    variant={
+                      r.progress === 100
+                        ? "success"
+                        : r.priority === 1
+                          ? "warning"
+                          : r.priority === 2
+                            ? "info"
+                            : "muted"
+                    }
+                  >
+                    P{r.priority}
+                  </Badge>
+                </TableCell>
+                <TableCell>
+                  <div className="flex items-center gap-2 text-sm tabular-nums">
+                    <Progress
+                      className="w-14"
+                      size="sm"
+                      aria-label={r.name}
+                      value={r.progress}
+                      tone={r.progress === 100 ? "success" : "accent"}
+                    />
+                    {r.progress}%
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <IconButton size="sm" label={r.name + "操作"}>
+                        <Icon icon={Ellipsis} />
+                      </IconButton>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                      <DropdownMenuItem onSelect={() => change([r.name], true)}>标记完成</DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </TableCell>
+              </TableRow>
+            ))
+          ) : (
+            <TableEmpty colSpan={columns}>
+              <EmptyState title="暂无匹配任务" />
+            </TableEmpty>
+          )}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+使用建议 · 调用方必须按 sortDescriptor 排序，不能只改变排序图标。行键应稳定且唯一。
+
+#### Table · data-slot: table-container, table
+- density?: TableDensity = "default" 表格行高与单元格内边距密度，默认 "default"
+- stickyHeader?: boolean 粘性表头；开启时外层容器启用纵向滚动，外部通过 containerClassName 指定最大高度
+- containerClassName?: string 外层滚动容器的额外类名（如 max-h-80）
+- sortDescriptor?: TableSortDescriptor | null 受控排序状态
+- defaultSortDescriptor?: TableSortDescriptor | null 非受控初始排序状态
+- onSortChange?: ((descriptor: TableSortDescriptor) => void) 排序变更回调
+- selectionMode?: TableSelectionMode = "none" 行选择模式，默认 "none"
+- selectedKeys?: string[] 受控选中行 key 列表
+- defaultSelectedKeys?: string[] = [] 非受控初始选中行 key 列表
+- onSelectionChange?: ((keys: string[]) => void) 选中行变更回调
+- allRowKeys?: string[] = [] 当前可全选的行 key 列表（不含禁用行），供 TableSelectAllCell 计算全选/半选态
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 表头和数据行
+
+#### TableRow · data-slot: table-row
+- rowKey?: string 行唯一标识，用于选择态自动绑定
+- selected?: boolean 显式覆盖选中态
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 行禁用态（不可通过选择框选中）
+
+#### TableHead · data-slot: table-head, table-sort-button
+- columnKey?: string 列唯一标识，配合 sortable 与 sortDescriptor 使用
+- sortable?: boolean 是否可排序，默认 false
+- sortLabel?: string 可选自定义排序按钮的 aria-label；省略时由列标题 children 提供可访问名称
+- colSpan?: number 跨列数
+- rowSpan?: number 跨行数
+- scope?: string 标题关联范围
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### TableSelectAllCell · data-slot: table-select-all-cell
+- label: string 全选复选框的读屏名称（必填，零硬编码文案）
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- colSpan?: number 跨列数
+- rowSpan?: number 跨行数
+- scope?: string 表头关联范围
+- disabled?: boolean 禁用控件
+
+#### TableSelectionCell · data-slot: table-selection-cell
+- rowKey: string 对应行的 rowKey
+- label: string 该行选择框的读屏名称（必填，零硬编码文案）
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- colSpan?: number 跨列数
+- rowSpan?: number 跨行数
+- scope?: string 表头关联范围
+- disabled?: boolean 禁用控件
+
+#### TableEmpty · data-slot: table-empty
+- colSpan: number 跨越的列数
+- children: ReactNode 子内容
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+
+#### TableLoadingRows · data-slot: table-loading-row
+- columns: number 列数
+- label: string 读屏加载提示文案（必填，挂在 sr-only status 或表体加载行上）
+- rows?: number = 5 骨架行数，默认 5
+
+#### TableHeader · data-slot: table-header
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### TableBody · data-slot: table-body
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### TableFooter · data-slot: table-footer
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### TableCell · data-slot: table-cell
+- colSpan?: number 跨列数
+- rowSpan?: number 跨行数
+- scope?: string 表头关联范围
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### TableCaption · data-slot: table-caption
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Tab → 移动到排序按钮或行选择框
+Enter → 切换当前列的排序方向
+Space → 切换勾选状态
+
+### Avatar · 头像
+展示成员图片，缺少图片时使用备用文字。
+import { Avatar, AvatarGroup } from "co-ui";
+Anatomy
+<Avatar />
+<AvatarGroup>
+  <Avatar />
+</AvatarGroup>
+示例
+import { Avatar, AvatarGroup } from "co-ui";
+export default function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <Avatar size="sm" alt="林" fallback="林" />
+      <Avatar size="md" alt="陈" fallback="陈" />
+      <Avatar size="lg" alt="周" fallback="周" />
+      <AvatarGroup>
+        <Avatar alt="林" fallback="林" className="bg-info-soft text-info" />
+        <Avatar alt="陈" fallback="陈" className="bg-success-soft text-success" />
+        <Avatar alt="周" fallback="周" className="bg-accent-soft text-accent-strong" />
+      </AvatarGroup>
+    </div>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Avatar · data-slot: avatar, avatar-image, avatar-fallback
+- alt: string 图片说明
+- fallback: ReactNode 备用内容
+- src?: string 图片地址
+- size?: "sm" | "md" | "lg" = "md" 头像尺寸
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+
+#### AvatarGroup · data-slot: avatar-group
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+### Badge · 徽标
+突出只读计数或状态。
+import { Badge } from "co-ui";
+Anatomy
+<Badge />
+示例
+import { Badge } from "co-ui";
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Badge>12</Badge>
+      <Badge variant="muted">草稿</Badge>
+      <Badge variant="accent">新功能</Badge>
+      <Badge variant="info">处理中</Badge>
+      <Badge variant="success">已发布</Badge>
+      <Badge variant="warning">待确认</Badge>
+      <Badge variant="danger">失败</Badge>
+    </div>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Badge · data-slot: badge
+- size?: "sm" | "md" | "lg" | null = md 控件尺寸
+- variant?: "default" | "danger" | "muted" | "success" | "info" | "warning" | "accent" | null = default 语义外观
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 徽标内容
+
+### BadgeAnchor · 角标
+为通知入口附加未读数或状态点。
+import { BadgeAnchor } from "co-ui";
+Anatomy
+<BadgeAnchor />
+示例
+import { BadgeAnchor, Button } from "co-ui";
+export default function Example() {
+  return (
+    <BadgeAnchor content={3}>
+      <Button>收件箱</Button>
+    </BadgeAnchor>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### BadgeAnchor · data-slot: badge-anchor, badge-anchor-badge
+- children: ReactNode 子内容
+- content?: ReactNode 角标显示内容（数字或短文本）；dot 为 true 时忽略
+- dot?: boolean 红点/状态点模式，默认 false
+- placement?: BadgeAnchorPlacement = "top-right" 四角定位，默认 "top-right"
+- shape?: "circle" | "rectangle" = "rectangle" 目标形状；"circle" 适配圆形 Avatar，自动向圆周内收，默认 "rectangle"
+- variant?: BadgeAnchorVariant = "danger" 角标语义色，默认 "danger"
+- invisible?: boolean 隐藏角标，默认 false
+- badgeLabel?: string 角标可选可访问名称；未提供且为 dot 模式时自动设 aria-hidden="true"
+- badgeClassName?: string 角标元素的额外类名
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+
+### Chip · 标签
+展示可移除的筛选条件。
+import { Chip, TagGroup } from "co-ui";
+Anatomy
+<TagGroup>
+  <Chip />
+</TagGroup>
+示例
+import { TagGroup, Chip, Button } from "co-ui";
+import { useState } from "react";
+export default function Example() {
+  const [visible, set] = useState(true);
+  return (
+    <TagGroup aria-label="筛选">
+      {visible ? (
+        <Chip variant="accent" removeLabel="移除设计" onRemove={() => set(false)}>设计</Chip>
+      ) : (
+        <Button onClick={() => set(true)}>恢复筛选</Button>
+      )}
+      <Chip>全部</Chip>
+      <Chip variant="muted">归档</Chip>
+      <Chip variant="info">进行中</Chip>
+      <Chip variant="success">已完成</Chip>
+      <Chip variant="warning">即将到期</Chip>
+      <Chip variant="danger">已逾期</Chip>
+    </TagGroup>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Chip · data-slot: chip, chip-remove, tag-group
+- size?: "sm" | "md" | "lg" = "md" 控件尺寸
+- variant?: "default" | "danger" | "muted" | "success" | "info" | "warning" | "accent" = "default" 语义外观
+- onRemove?: () => void 移除回调
+- removeLabel?: string = 移除时必填 移除按钮名称
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+
+#### TagGroup · data-slot: tag-group
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Enter Space → 激活移除按钮（如有）
+
+### Kbd · 快捷键
+标记键盘按键和组合键。
+import { Kbd } from "co-ui";
+Anatomy
+<Kbd />
+示例
+import { Kbd } from "co-ui";
+export default function Example() {
+  return <Kbd>⌘ K</Kbd>;
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Kbd · data-slot: kbd
+- className?: string 附加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 按键文字
+
+### Snippet · 命令片段
+展示可一键复制的命令或配置。
+import { Snippet } from "co-ui";
+Anatomy
+<Snippet />
+示例
+import { Snippet } from "co-ui";
+export default function Example() {
+  return <Snippet code="npm run build" copyLabel="复制" copiedLabel="已复制" />;
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Snippet · data-slot: snippet, snippet-symbol, snippet-pre, snippet-code, snippet-copy
+- code: string 要复制的纯文本；未传 children 时同时作为展示文本
+- copyLabel: string 复制按钮的可访问名称（必填，零硬编码文案）
+- copiedLabel: string 复制成功后的按钮标签与读屏播报文案（必填，零硬编码文案）
+- symbol?: string 可选命令行提示符（如 "$"），纯装饰不参与复制
+- copiedDuration?: number = 1600 复制成功态保持毫秒数，默认 1600
+- size?: "sm" | "md" | "lg" = "md" 尺寸
+- variant?: "default" | "surface" | "bordered" = "surface" 外观变体
+- hideCopyButton?: boolean 隐藏复制按钮，默认 false
+- onCopy?: ((code: string) => void) 复制成功回调
+- onCopyError?: ((error: unknown) => void) 复制失败回调（如浏览器禁用 Clipboard API）
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 可选自定义展示内容（如带高亮的节点），复制仍使用 code
+Tab → 移动到下一操作
+Enter Space → 激活聚焦的按钮
+
+### Code · 行内代码
+在说明中标记属性名和命令。
+import { Code } from "co-ui";
+Anatomy
+<Code />
+示例
+import { Code } from "co-ui";
+export default function Example() {
+  return <Code variant="accent">data-theme</Code>;
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Code · data-slot: code
+- size?: "sm" | "md" | "lg" = "md" 尺寸
+- variant?: "default" | "danger" | "success" | "info" | "warning" | "accent" = "default" 外观变体
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+### Icon · 图标
+使用统一尺寸与线宽渲染图标。
+import { Icon } from "co-ui";
+Anatomy
+<Icon />
+示例
+import { Icon } from "co-ui";
+import { Star } from "lucide-react";
+export default function Example() {
+  return <Icon icon={Star} className="text-accent" />;
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Icon · data-slot: icon
+- icon: LucideIcon lucide-react 导出的图标组件，例如 `Search`。
+- nonScalingStroke?: boolean
+- className?: string 附加样式
+- name?: string 表单字段名
+- href?: string
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+### SectionTitle · 分区标题
+为内容区块提供简短标题。
+import { SectionTitle } from "co-ui";
+Anatomy
+<SectionTitle />
+示例
+import { SectionTitle } from "co-ui";
+export default function Example() {
+  return <SectionTitle>近期活动</SectionTitle>;
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### SectionTitle · data-slot: section-title
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 标题文字
+- asChild?: boolean = false 换成其他级别的标题时用，例如 `<SectionTitle asChild><h3>…</h3></SectionTitle>`。
+
+### Separator · 分隔线
+用水平或垂直细线分隔内容。
+import { Separator } from "co-ui";
+Anatomy
+<Separator />
+示例
+import { Separator } from "co-ui";
+export default function Example() {
+  return (
+    <div className="flex gap-3">
+      昨天
+      <Separator orientation="vertical" />
+      今天
+    </div>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Separator · data-slot: separator
+- orientation?: ("horizontal" | "vertical") = "horizontal" Either `vertical` or `horizontal`. Defaults to `horizontal`.
+- decorative?: boolean = true Whether or not the component is purely decorative. When true, accessibility-related attributes
+are updated so that the rendered element is removed from the accessibility tree.
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+### ScrollArea · 滚动区域
+限制内容高度并保留键盘滚动能力。
+import { ScrollArea, ScrollBar } from "co-ui";
+Anatomy
+<ScrollArea />
+示例
+import { ScrollArea } from "co-ui";
+export default function Example() {
+  return (
+    <ScrollArea className="h-24 w-48 rounded-lg border border-line">
+      {Array.from({ length: 12 }, (_, i) => (
+        <p key={i} className="px-3 py-1">第 {i + 1} 章</p>
+      ))}
+    </ScrollArea>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### ScrollArea · data-slot: scroll-area, scroll-area-viewport
+- dir?: ("rtl" | "ltr")
+- scrollHideDelay?: number
+- viewportProps?: Omit<Primitive.ScrollAreaViewportProps & RefAttributes<HTMLDivElement>, "children"> 视口属性
+- scrollbars?: ReactNode = <ScrollBar /> 滚动条
+- type?: ("auto" | "always" | "hover" | "scroll") 类型
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### ScrollBar · data-slot: scroll-bar, scroll-bar-thumb
+- forceMount?: true
+- orientation?: ("horizontal" | "vertical") = "vertical" 排列方向
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+Tab → 聚焦滚动区域
+↑ ↓ → 滚动内容
+
+### ScrollShadow · 滚动阴影
+用边缘渐隐提示列表还有更多内容。
+import { ScrollShadow } from "co-ui";
+Anatomy
+<ScrollShadow />
+示例
+import { ScrollShadow } from "co-ui";
+export default function Example() {
+  return (
+    <ScrollShadow className="h-20">
+      {Array.from({ length: 12 }, (_, i) => (
+        <div key={i}>版本记录 · {i + 1}</div>
+      ))}
+    </ScrollShadow>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### ScrollShadow · data-slot: scroll-shadow
+- orientation?: "horizontal" | "vertical" | "both" = "vertical" 监测方向，默认 "vertical"
+- size?: "sm" | "md" | "lg" = "md" 边缘渐变尺寸，默认 "md"（sm=20px / md=32px / lg=48px）
+- hideScrollBar?: boolean 是否隐藏原生滚动条，默认 false
+- isEnabled?: boolean = true 是否启用遮罩效果，默认 true
+- offset?: number = 1 边缘判定容差（px），默认 1
+- onVisibilityChange?: ((visibility: ScrollShadowVisibility) => void) 溢出状态变化回调
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Tab → 聚焦滚动区域
+↑ ↓ ← → → 沿可滚动方向浏览
+
+## 反馈与状态
+
+### Banner · 横幅
+在内容区持续显示重要提醒。
+import { Banner } from "co-ui";
+Anatomy
+<Banner />
+示例
+import { Banner } from "co-ui";
+export default function Example() {
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      <Banner tone="info" title="正在同步" description="可以继续编辑当前内容。" />
+      <Banner tone="success" title="保存成功" description="所有修改已同步。" />
+      <Banner tone="warning" title="有未保存的修改" description="离开前请保存当前内容。" />
+      <Banner tone="danger" title="同步失败" description="请检查网络后重试。" />
+    </div>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Banner · data-slot: banner, feedback-title, feedback-description, feedback-actions
+- tone?: "default" | "danger" | "muted" | "success" | "info" | "warning" | null = warning 语义外观
+- title?: ReactNode 提醒标题
+- description?: ReactNode 详细说明
+- actions?: ReactNode
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+
+### EmptyState · 空状态
+解释列表为空的原因并给出下一步。
+import { EmptyState } from "co-ui";
+Anatomy
+<EmptyState />
+示例
+import { EmptyState, Button } from "co-ui";
+export default function Example() {
+  return (
+    <EmptyState
+      title="暂无收藏"
+      description="从组件索引开始浏览。"
+      actions={
+        <Button variant="primary" onClick={() => location.assign("#/components")}>
+          浏览组件
+        </Button>
+      }
+    />
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### EmptyState · data-slot: empty-state, feedback-title, feedback-description, feedback-actions
+- tone?: "default" | "danger" | "muted" | "success" | "info" | "warning" | null = muted 语义外观
+- title?: ReactNode
+- description?: ReactNode
+- actions?: ReactNode 操作入口
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+
+### Spinner · 加载指示器
+提示操作正在进行。
+import { Spinner } from "co-ui";
+Anatomy
+<Spinner />
+示例
+import { Spinner } from "co-ui";
+export default function Example() {
+  return <Spinner label="加载中" />;
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Spinner · data-slot: spinner
+- size?: "sm" | "md" | "lg" = "md" 尺寸
+- label?: string 状态说明
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+### Progress · 进度条
+展示完成比例，省略数值表示进度未知。
+import { Progress } from "co-ui";
+Anatomy
+<Progress />
+示例
+import { Progress } from "co-ui";
+export default function Example() {
+  return (
+    <div className="grid w-72 max-w-full gap-3 text-md">
+      {([
+        ["等待确认", "warning", 36],
+        ["已暂停", "neutral", 57],
+        ["上传中", "accent", 68],
+        ["已完成", "success", 100],
+        ["传输中断", "danger", 42],
+        ["正在准备", "info", undefined],
+      ] as const).map(([label, tone, value]) => (
+        <div key={label} className="grid gap-1">
+          <div className="flex justify-between">
+            {label}
+            {value !== undefined && <span>{value}%</span>}
+          </div>
+          <Progress aria-label={label} tone={tone} value={value} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Progress · data-slot: progress, progress-indicator
+- size?: "sm" | "md" | "lg" = "md" 控件尺寸
+- tone?: "danger" | "success" | "info" | "warning" | "accent" | "neutral" = "accent" 进度颜色
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- value?: number 当前进度
+- max?: number = 100 上限
+
+### ProgressCircle · 环形进度
+在紧凑区域显示任务完成比例。
+import { ProgressCircle } from "co-ui";
+Anatomy
+<ProgressCircle />
+示例
+import { ProgressCircle } from "co-ui";
+export default function Example() {
+  return (
+    <ProgressCircle size="lg" value={64} aria-label="同步">
+      64%
+    </ProgressCircle>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### ProgressCircle · data-slot: progress-circle, progress-circle-track, progress-circle-indicator, progress-circle-label
+- size?: "sm" | "md" | "lg" = "md" 尺寸档：sm=20px / md=32px / lg=44px，默认 "md"
+- tone?: ProgressCircleTone = "accent" 语义色
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- value?: number 省略或 NaN 时进入不确定态
+- max?: number = 100 最大值，默认 100
+- children?: ReactNode 可选中心插槽内容（如百分比数字或图标，由调用方传入，零硬编码文案）
+
+### Meter · 用量计
+展示存储配额与用量警戒区间。
+import { Meter } from "co-ui";
+Anatomy
+<Meter />
+示例
+import { Meter } from "co-ui";
+export default function Example() {
+  return <Meter aria-label="存储" value={78} low={50} high={80} optimum={20} className="w-48 max-w-full" />;
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Meter · data-slot: meter, meter-indicator
+- value: number 受控值
+- low?: number 低区间阈值（参考 HTML <meter>）
+- high?: number 高区间阈值（参考 HTML <meter>）
+- optimum?: number = min 最优参考值（参考 HTML <meter>）
+- tone?: MeterTone = "auto" 语义色；默认 "auto" 按区间自动计算
+- size?: "sm" | "md" | "lg" = "md" 尺寸
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- min?: number = 0
+- max?: number = 100
+
+### Skeleton · 骨架屏
+在数据加载时保留内容占位。
+import { Skeleton } from "co-ui";
+Anatomy
+<Skeleton />
+示例
+import { Skeleton } from "co-ui";
+export default function Example() {
+  return (
+    <div className="grid gap-2">
+      <Skeleton className="h-4 w-48" />
+      <Skeleton className="h-4 w-32" />
+    </div>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Skeleton · data-slot: skeleton
+- className?: string 设置宽度和高度
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容

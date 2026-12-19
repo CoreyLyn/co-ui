@@ -1,0 +1,323 @@
+import { useState, createElement, type ComponentType } from "react";
+import { Star } from "lucide-react";
+import {
+  Button,
+  IconButton,
+  Icon,
+  ToggleButton,
+  ToggleButtonGroup,
+  Input,
+  Textarea,
+  Select,
+  SelectOption,
+  Switch,
+  Checkbox,
+  Badge,
+  Chip,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  Progress,
+  Meter,
+  ProgressCircle,
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  Drawer,
+  DrawerTrigger,
+  DrawerContent,
+  DrawerTitle,
+  DrawerDescription,
+  Card,
+  Surface,
+  Banner,
+  Slider,
+  CloseButton,
+  Code,
+  Snippet,
+} from "../../src";
+import Tasks from "../examples/Table";
+import tableSource from "../examples/Table.tsx?raw";
+import { CodeBlock } from "./CodeBlock";
+const size = ["md", "sm", "lg"],
+  variant = ["default", "muted", "accent", "info", "success", "warning", "danger"],
+  tone = ["accent", "info", "success", "warning", "danger"],
+  backdrop = ["opaque", "blur", "transparent"];
+const field = { size, disabled: false, readOnly: false, "aria-invalid": false };
+const metric = { size, tone, value: 64, indeterminate: false };
+const card = { tone: ["default", "muted", "info", "success", "warning", "danger"] };
+type Options = Record<string, string[] | boolean | number>;
+const configs: Record<string, Options> = {
+  Button: { variant: ["default", "primary", "danger", "ghost"], size, loading: false, disabled: false },
+  IconButton: { variant: ["ghost", "default", "primary", "danger"], size, disabled: false },
+  ToggleButton: {
+    variant: ["default", "ghost"],
+    size,
+    selectionMode: ["single", "multiple"],
+    orientation: ["horizontal", "vertical"],
+  },
+  Input: field,
+  Textarea: { disabled: false, readOnly: false, "aria-invalid": false },
+  Select: field,
+  Switch: { size, checked: true, disabled: false },
+  Checkbox: { size, checked: true, disabled: false, indeterminate: false },
+  Badge: { variant, size },
+  Chip: { variant, size, removable: false, disabled: false },
+  Tabs: { variant: ["segmented", "underline"], size },
+  Progress: metric,
+  ProgressCircle: metric,
+  Meter: { size, value: 78 },
+  Table: {
+    density: ["default", "compact", "comfortable"],
+    selectionMode: ["multiple", "single", "none"],
+    stickyHeader: true,
+    loading: false,
+    empty: false,
+  },
+  Dialog: { backdrop },
+  Drawer: { side: ["right", "left", "bottom"], backdrop },
+  Card: card,
+  Surface: {
+    level: ["default", "secondary", "overlay", "canvas", "transparent"],
+    bordered: true,
+    elevated: false,
+  },
+  Banner: card,
+  CloseButton: { size, variant: ["ghost", "default"] },
+  Code: { size, variant: ["default", "accent", "success", "info", "warning", "danger"] },
+  Snippet: { size, variant: ["default", "bordered", "surface"], hideCopyButton: false },
+};
+const components = {
+  Button,
+  IconButton,
+  Icon,
+  ToggleButtonGroup,
+  ToggleButton,
+  Input,
+  Textarea,
+  Select,
+  SelectOption,
+  Switch,
+  Checkbox,
+  Badge,
+  Chip,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  Progress,
+  Meter,
+  ProgressCircle,
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  Drawer,
+  DrawerTrigger,
+  DrawerContent,
+  DrawerTitle,
+  DrawerDescription,
+  Card,
+  Surface,
+  Banner,
+  CloseButton,
+  Code,
+  Snippet,
+  Tasks,
+};
+type Name = keyof typeof components;
+type Values = Record<string, string | boolean | number>;
+type Tree = { tag: Name; props: Record<string, unknown>; children: (Tree | string)[] };
+function node(tag: Name, props: Tree["props"], ...children: Tree["children"]): Tree {
+  return { tag, props, children };
+}
+function draw(t: Tree | string, i = 0): React.ReactNode {
+  if (typeof t === "string") return t;
+  return createElement(
+    components[t.tag] as ComponentType<Record<string, unknown>>,
+    { ...t.props, key: i },
+    ...t.children.map(draw),
+  );
+}
+function print(t: Tree | string, pad = ""): string {
+  if (typeof t === "string") return pad + t;
+  const attributes = Object.entries(t.props).map(([k, v]) => {
+    if (v === true) return k;
+    if (typeof v === "string") return k + "=" + JSON.stringify(v);
+    const code =
+      {
+        icon: "Star",
+        onRemove: "() => console.log('移除')",
+        ref: "el => { if (el) el.indeterminate = true }",
+      }[k] ?? JSON.stringify(v);
+    return k + "={" + code + "}";
+  });
+  const start = pad + "<" + [t.tag, ...attributes].join(" ");
+  if (!t.children.length) return start + " />";
+  return (
+    start +
+    ">" +
+    (typeof t.children[0] === "string"
+      ? t.children[0]
+      : "\n" + t.children.map((c) => print(c, pad + "  ")).join("\n") + "\n" + pad) +
+    "</" +
+    t.tag +
+    ">"
+  );
+}
+function build(name: Name | "Table", values: Values) {
+  const { indeterminate, removable, checked, ...attrs } = values;
+  const props: Tree["props"] = { ...attrs };
+  if (indeterminate) delete props.value;
+  if (checked !== undefined) props.defaultChecked = checked;
+  if (indeterminate && name === "Checkbox")
+    props.ref = (el: HTMLInputElement | null) => {
+      if (el) el.indeterminate = true;
+    };
+  if (removable) Object.assign(props, { removeLabel: "移除", onRemove: () => console.log("移除") });
+  switch (name) {
+    case "Table":
+      return node("Tasks", props);
+    case "Button":
+      return node(name, props, "保存修改");
+    case "IconButton":
+      return node(name, { ...props, label: "收藏" }, node("Icon", { icon: Star }));
+    case "ToggleButton":
+      return node(
+        "ToggleButtonGroup",
+        { ...props, "aria-label": "排列" },
+        node(name, { value: "list" }, "列表"),
+        node(name, { value: "grid" }, "网格"),
+      );
+    case "Input":
+    case "Textarea":
+      return node(name, { ...props, "aria-label": "名称", defaultValue: "设计清单" });
+    case "Select":
+      return node(
+        name,
+        { ...props, "aria-label": "周期" },
+        node("SelectOption", { value: "day" }, "每天"),
+        node("SelectOption", { value: "week" }, "每周"),
+      );
+    case "Switch":
+    case "Checkbox":
+      return node(name, { ...props, "aria-label": "自动同步" });
+    case "Badge":
+    case "Chip":
+      return node(name, props, "进行中");
+    case "Tabs":
+      return node(
+        name,
+        { ...props, defaultValue: "a" },
+        node(
+          "TabsList",
+          { "aria-label": "视图" },
+          node("TabsTrigger", { value: "a" }, "动态"),
+          node("TabsTrigger", { value: "b" }, "评论"),
+        ),
+        node("TabsContent", { value: "a" }, "已更新标题"),
+        node("TabsContent", { value: "b" }, "暂无评论"),
+      );
+    case "Progress":
+    case "Meter":
+    case "ProgressCircle":
+      return node(name, { ...props, "aria-label": "同步" });
+    case "Dialog":
+    case "Drawer":
+      return node(
+        name,
+        {},
+        node(`${name}Trigger`, { asChild: true }, node("Button", {}, "打开面板")),
+        node(
+          `${name}Content`,
+          { ...props, closeLabel: "关闭" },
+          node(`${name}Title`, {}, "工作区"),
+          node(`${name}Description`, {}, "查看工作区配置。"),
+        ),
+      );
+    case "Banner":
+      return node(name, { ...props, title: "同步状态", description: "上次更新于 10:24" });
+    case "CloseButton":
+      return node(name, { ...props, label: "关闭" });
+    case "Snippet":
+      return node(name, { ...props, code: "npm run build", copyLabel: "复制", copiedLabel: "已复制" });
+    default:
+      return node(name, { ...props, className: "p-4" }, "工作区");
+  }
+}
+export function Playground({ name }: { name: string }) {
+  const config = configs[name];
+  const [state, set] = useState<Values>({});
+  if (!config) return null;
+  const values = Object.fromEntries(
+    Object.entries(config).map(([key, v]) => [key, state[key] ?? (Array.isArray(v) ? v[0]! : v)]),
+  );
+  const tree = build(name as Name, values);
+  function change(k: string, v: string | number | boolean) {
+    set({ ...state, [k]: v });
+  }
+  return (
+    <>
+      <h2>Props Playground</h2>
+      <Card className="overflow-hidden p-0">
+        <div className="grid md:grid-cols-3">
+          <div
+            key={JSON.stringify(values)}
+            className="flex min-h-44 min-w-0 items-center justify-center overflow-auto p-4 md:col-span-2"
+          >
+            <div className={["Table", "Progress", "Meter"].includes(name) ? "w-full min-w-0" : "max-w-full"}>
+              {draw(tree)}
+            </div>
+          </div>
+          <div className="grid content-center gap-3 border-line bg-surface p-4 text-md md:border-l">
+            {Object.entries(config).map(([key, v]) => (
+              <div key={key} className="flex flex-wrap items-center justify-between gap-1">
+                <code>{key}</code>
+                {Array.isArray(v) ? (
+                  <Select
+                    aria-label={key}
+                    size="sm"
+                    value={String(values[key])}
+                    onChange={(e) => change(key, e.target.value)}
+                  >
+                    {v.map((opt) => (
+                      <SelectOption key={opt} value={opt}>
+                        {opt}
+                      </SelectOption>
+                    ))}
+                  </Select>
+                ) : typeof v === "boolean" ? (
+                  <Switch aria-label={key} checked={!!values[key]} onCheckedChange={(x) => change(key, x)} />
+                ) : (
+                  <>
+                    <span>{values[key]}</span>
+                    <Slider
+                      aria-label={key}
+                      value={[Number(values[key])]}
+                      onValueChange={(x) => change(key, x[0]!)}
+                    />
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+        <CodeBlock
+          code={
+            name === "Table"
+              ? `export default function Demo() {
+  return ${print(tree)};
+}
+
+${tableSource.replace("../../src", "co-ui").replace("export default function Example", "function Tasks")}`
+              : (name === "IconButton" ? 'import { Star } from "lucide-react";\n' : "") + print(tree)
+          }
+        />
+      </Card>
+    </>
+  );
+}
