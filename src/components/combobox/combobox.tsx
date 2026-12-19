@@ -1,4 +1,5 @@
-import { useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { FormValues, type FormField } from "../../lib/form-values";
+import { useLayoutEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { Check, X, ChevronDown } from "lucide-react";
 import { Icon } from "../icon/icon";
 import { Chip } from "../chip/chip";
@@ -10,7 +11,7 @@ import { useSelection, type Selection } from "../../lib/selection";
 import type { AccessibleName } from "../../lib/accessible-name";
 
 export type ComboboxItem = { value: string; label: string; disabled?: boolean };
-export type ComboboxProps = Selection &
+export type ComboboxProps = FormField & Selection &
   AccessibleName &
   Pick<
     ComponentProps<"input">,
@@ -33,6 +34,8 @@ export type ComboboxProps = Selection &
 export function Combobox(props: ComboboxProps) {
   const { multiple, selected, choose, rest } = useSelection(props);
   const {
+    name,
+    required,
     items,
     empty,
     clearLabel,
@@ -49,6 +52,21 @@ export function Combobox(props: ComboboxProps) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<string>();
   const visible = open && !disabled && !readOnly;
+  const panel = useRef<HTMLDivElement>(null);
+  const [exiting, setExiting] = useState(false);
+  useLayoutEffect(() => {
+    if (visible || !exiting) return;
+    const animations = panel.current?.getAnimations() ?? [];
+    if (!animations.length) {
+      setExiting(false);
+      return;
+    }
+    let cancelled = false;
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+      if (!cancelled) setExiting(false);
+    });
+    return () => { cancelled = true; };
+  }, [visible, exiting]);
   const matches = items.filter((item) => filter(item, query));
   const enabled = matches.filter((i) => !i.disabled);
   const current = enabled.find((i) => i.value === active) ?? enabled[0];
@@ -59,6 +77,7 @@ export function Combobox(props: ComboboxProps) {
     setActive(undefined);
   }
   function close() {
+    setExiting(visible);
     setOpen(false);
     search("");
   }
@@ -75,6 +94,7 @@ export function Combobox(props: ComboboxProps) {
         if (open && !e.currentTarget.contains(e.relatedTarget)) close();
       }}
     >
+      <FormValues name={name} required={required && !readOnly} disabled={disabled} values={selected} target="input[role=combobox]" />
       {multiple && selected.length > 0 && (
         <div className="mb-1 flex flex-wrap gap-1">
           {selected.map((v) => (
@@ -93,6 +113,7 @@ export function Combobox(props: ComboboxProps) {
           readOnly={readOnly}
           autoComplete="off"
           role="combobox"
+          aria-required={required}
           aria-autocomplete="list"
           aria-expanded={visible}
           aria-controls={visible ? id : undefined}
@@ -150,8 +171,12 @@ export function Combobox(props: ComboboxProps) {
           />
         )}
       </div>
-      {visible && (
+      {(visible || exiting) && (
         <div
+          ref={panel}
+          aria-hidden={!visible}
+          data-state={visible ? "open" : "closed"}
+          inert={!visible}
           id={id}
           role="listbox"
           aria-label={input["aria-label"]}
@@ -169,7 +194,7 @@ export function Combobox(props: ComboboxProps) {
               aria-disabled={item.disabled}
               aria-selected={selected.includes(item.value)}
               ref={(node) => {
-                if (node && item === current) node.scrollIntoView({ block: "nearest" });
+                if (visible && node && item === current) node.scrollIntoView({ block: "nearest" });
               }}
               onMouseMove={() => {
                 if (!item.disabled) setActive(item.value);

@@ -29,7 +29,7 @@ export function TooltipContent({ className, ...props }: TooltipContentProps) {
         data-slot="tooltip-content"
         sideOffset={6}
         collisionPadding={8}
-        className={cn("z-50 flex items-center gap-2 rounded-md bg-fg px-2 py-1 text-sm text-canvas", className)}
+        className={cn("z-dropdown flex items-center gap-2 rounded-md bg-fg px-2 py-1 text-sm text-canvas", className)}
         {...props}
       />
     </Primitive.Portal>

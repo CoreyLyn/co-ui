@@ -17,6 +17,12 @@
   --*: initial;
 
   /* 颜色 */
+  --color-warning: light-dark(#795313, #efca82);
+  --color-surface-secondary: light-dark(#f1f0ed, #292927);
+  --color-overlay: light-dark(#ffffff, #1c1c1b);
+  --color-field: light-dark(#ffffff, #1c1c1b);
+  --color-field-hover: light-dark(#faf9f8, #222220);
+  --color-field-border: light-dark(#dcdad5, #44433f);
   --color-canvas: light-dark(#ffffff, #1c1c1b);
   --color-surface: light-dark(#f8f7f5, #232321);
   --color-selected: light-dark(#e9e8e6, #353431);
@@ -79,6 +85,8 @@
 
   /* 间距：以 4px 为一格，p-2 = 8px、h-7.5 = 30px。 */
   --spacing: 4px;
+  --density-compact: 3.5px;
+  --density-comfortable: 4.5px;
 
   /* 圆角：md（5px）是控件的默认圆角。 */
   --radius-xs: 2px;
@@ -89,12 +97,24 @@
   --radius-2xl: 10px;
   --radius-full: 9999px;
 
+  --shadow-surface: 0 1px 4px var(--color-shadow);
+  --shadow-dialog: 0 24px 72px var(--color-shadow);
+  --blur-xs: 4px;
+  --duration-fast: 100ms;
+  --duration-normal: 150ms;
+  --duration-slow: 220ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --z-overlay: 40;
+  --z-dialog: 50;
+  --z-dropdown: 60;
+  --z-toast: 70;
   --shadow-overlay: 0 16px 48px var(--color-shadow);
 
   --breakpoint-md: 760px;
 
-  --default-transition-duration: 150ms;
-  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition-duration: var(--duration-normal);
+  --default-transition-timing-function: var(--ease-in-out);
 }
 
 /* Radix 组件用 data-state 表示状态。 */
@@ -237,7 +257,7 @@
 @layer components {
   /* 只跟随输入框，忽略到达上下限时禁用的操作按钮。 */
   :where([data-slot="input-group"]):focus-within { @apply outline-accent; }
-  :where([data-slot="input-group"]) { @apply border-border bg-canvas text-fg; }
+  :where([data-slot="input-group"]) { @apply border-field-border bg-field text-fg; }
   :where([data-slot="input-group"]):has(input:disabled) {
     @apply opacity-50;
   }
@@ -267,7 +287,7 @@
     }
 
     [data-slot="drawer-content"][data-state="open"] {
-      animation: co-ui-slide var(--default-transition-duration) ease-out;
+      animation: co-ui-slide var(--duration-slow) var(--ease-out);
     }
 
     [data-slot="drawer-content"][data-side="left"] { --drawer-start: -100% 0; }
@@ -278,3 +298,70 @@
 @keyframes co-ui-slide {
   from { translate: var(--drawer-start, 100% 0); }
 }
+
+@utility z-dropdown { z-index: var(--z-dropdown); }
+
+@utility z-overlay { z-index: var(--z-overlay); }
+
+@utility z-dialog { z-index: var(--z-dialog); }
+
+@utility z-toast { z-index: var(--z-toast); }
+
+@utility duration-fast { transition-duration: var(--duration-fast); }
+
+@utility duration-normal { transition-duration: var(--duration-normal); }
+
+@utility duration-slow { transition-duration: var(--duration-slow); }
+
+@layer base {
+  [data-density="compact"] { --spacing: var(--density-compact); }
+  [data-density="comfortable"] { --spacing: var(--density-comfortable); }
+}
+
+@layer components {
+  [data-slot="tabs-list"] { @apply rounded-xl bg-surface p-1; }
+  [data-slot="tabs-trigger"] { @apply rounded-md px-3 py-1 aria-selected:bg-selected; }
+  [data-slot="tabs"][data-size="sm"] > [data-slot="tabs-list"] [data-slot="tabs-trigger"] {
+    @apply px-2 py-0.5 text-sm;
+  }
+  [data-slot="tabs"][data-size="lg"] > [data-slot="tabs-list"] [data-slot="tabs-trigger"] {
+    @apply px-4 py-1.5 text-lg;
+  }
+  [data-slot="tabs"][data-variant="underline"] > [data-slot="tabs-list"] {
+    @apply rounded-none border-b border-line bg-transparent p-0;
+    & [data-slot="tabs-trigger"] {
+      @apply rounded-none border-b-2 border-transparent aria-selected:border-accent aria-selected:bg-transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-slot="button"], [data-slot="icon-button"], [data-slot="tabs-trigger"],
+      [data-slot="checkbox"], [data-slot="radio"], [data-slot="switch"], [data-slot="chip"],
+      [data-slot="chip-remove"], [data-slot="pagination-button"], [data-slot="input"],
+      [data-slot="select"], [data-slot="textarea"], [data-slot="input-group"]) {
+      @apply transition-colors duration-normal ease-out;
+      transition-property: color, background-color, border-color, accent-color, scale;
+    }
+    :is([data-slot="button"], [data-slot="icon-button"], [data-slot="tabs-trigger"],
+        [data-slot="chip-remove"], [data-slot="pagination-button"], [data-slot="switch"]):active:not(:disabled, [aria-busy="true"], [aria-disabled="true"]) {
+      @apply scale-98 duration-fast;
+    }
+
+    :is([data-slot="dialog-overlay"], [data-slot="dialog-content"], [data-slot="alert-dialog-overlay"],
+        [data-slot="alert-dialog-content"], [data-slot="drawer-overlay"], [data-slot="popover-content"],
+        [data-slot="dropdown-menu-content"], [data-slot="context-menu-content"], [data-slot="tooltip-content"])[data-state="closed"] {
+      animation: co-ui-exit var(--duration-fast) var(--ease-out);
+    }
+    [data-slot="drawer-content"][data-state="closed"] {
+      animation: co-ui-slide-out var(--duration-normal) var(--ease-in-out);
+    }
+    [data-slot="combobox-list"][data-state="open"] {
+      animation: co-ui-enter var(--duration-normal) var(--ease-out);
+    }
+    [data-slot="combobox-list"][data-state="closed"] {
+      animation: co-ui-exit var(--duration-fast) var(--ease-out);
+    }
+  }
+}
+@keyframes co-ui-exit { to { opacity: 0; } }
+@keyframes co-ui-slide-out { to { translate: var(--drawer-start, 100% 0); } }

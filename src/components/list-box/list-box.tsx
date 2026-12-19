@@ -1,4 +1,5 @@
-import { useState, createContext, useContext, type ComponentProps } from "react";
+import { FormValues, type FormField } from "../../lib/form-values";
+import { useRef, useState, createContext, useContext, type ComponentProps } from "react";
 import { Check } from "lucide-react";
 import { Icon } from "../icon/icon";
 import { cn } from "../../lib/cn";
@@ -8,21 +9,27 @@ import type { AccessibleName } from "../../lib/accessible-name";
 
 const Context = createContext<ReturnType<typeof useSelection> | null>(null);
 type Div = ComponentProps<"div">;
-export type ListBoxProps = Omit<Div, "defaultValue"> & Selection & AccessibleName;
+export type ListBoxProps = Omit<Div, "defaultValue"> & FormField & Selection & AccessibleName;
 export function ListBox(props: ListBoxProps) {
   const state = useSelection(props);
   const [inside, focus] = useState(false);
-  const { className, onKeyDown, onFocus, onBlur, ...rest } = state.rest;
+  const search = useRef({ prefix: "", time: 0 });
+  const { name, required, className, onKeyDown, onFocus, onBlur, ...rest } = state.rest;
   return (
-    <Context.Provider value={state}>
+    <Context value={state}>
+      <FormValues name={name} required={required} values={state.selected} target="[role=listbox]" />
       <div
         {...rest}
         role="listbox"
         data-slot="list-box"
+        aria-required={required}
         aria-multiselectable={state.multiple}
         tabIndex={inside ? -1 : 0}
         onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) focus(false);
+          if (!e.currentTarget.contains(e.relatedTarget)) {
+            search.current = { prefix: "", time: 0 };
+            focus(false);
+          }
           onBlur?.(e);
         }}
         className={cn("w-56 max-w-full rounded-xl border border-line bg-canvas p-1 text-fg", className)}
@@ -36,7 +43,7 @@ export function ListBox(props: ListBoxProps) {
         }}
         onKeyDown={(e) => {
           onKeyDown?.(e);
-          if (e.defaultPrevented) return;
+          if (e.defaultPrevented || e.nativeEvent.isComposing || e.keyCode === 229) return;
           const items = options(e.currentTarget);
           const i = items.indexOf(e.target as HTMLElement);
           if (i < 0) return;
@@ -52,24 +59,27 @@ export function ListBox(props: ListBoxProps) {
           } else if (Object.hasOwn(keys, e.key)) {
             e.preventDefault();
             items[keys[e.key]!]?.focus();
+          } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            const key = e.key.toLocaleLowerCase();
+            const previous = e.timeStamp - search.current.time < 600 ? search.current.prefix : "";
+            const prefix = previous === key ? key : previous + key;
+            search.current = { prefix, time: e.timeStamp };
+            const start = prefix.length === 1 ? i + 1 : i;
+            const ordered = [...items.slice(start), ...items.slice(0, start)];
+            ordered
+              .find((item) => (item.ariaLabel ?? item.textContent)?.trim().toLocaleLowerCase().startsWith(prefix))
+              ?.focus();
           }
         }}
       />
-    </Context.Provider>
+    </Context>
   );
 }
 function options(root: HTMLElement) {
   return Array.from(root.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])'));
 }
 export type ListBoxOptionProps = Div & { value: string; disabled?: boolean };
-export function ListBoxOption({
-  value,
-  disabled,
-  children,
-  className,
-  onClick,
-  ...rest
-}: ListBoxOptionProps) {
+export function ListBoxOption({ value, disabled, children, className, onClick, ...rest }: ListBoxOptionProps) {
   const state = useContext(Context)!;
   const selected = state.selected.includes(value);
   return (

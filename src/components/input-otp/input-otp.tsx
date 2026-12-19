@@ -45,6 +45,7 @@ export function InputOTP({
       <input
         {...props}
         ref={ref}
+        pattern={props.required ? "[0-9]{" + length + "}" : undefined}
         autoComplete="one-time-code"
         type="text"
         inputMode="numeric"

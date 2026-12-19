@@ -3,7 +3,7 @@ import { InputGroup } from "../input-group/input-group";
 import { cn } from "../../lib/cn";
 export type TimeFieldProps = Pick<
   ComponentProps<"input">,
-  "aria-invalid" | "aria-describedby" | "disabled" | "readOnly" | "className" | "name"
+  "aria-invalid" | "aria-describedby" | "disabled" | "readOnly" | "className" | "name" | "required" | "id"
 > & {
   hourLabel: string;
   minuteLabel: string;
@@ -19,6 +19,7 @@ export function TimeField({
   defaultValue = "",
   onValueChange,
   className,
+  id,
   name,
   ...props
 }: TimeFieldProps) {
@@ -49,6 +50,7 @@ export function TimeField({
     return (
       <input
         {...props}
+        id={index === 0 ? id : undefined}
         role="spinbutton"
         aria-label={label}
         aria-valuemin={0}

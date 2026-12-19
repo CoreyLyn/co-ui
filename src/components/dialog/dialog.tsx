@@ -1,4 +1,4 @@
-import { dialogPanel } from "../../lib/panels";
+import { dialogPanel, backdrops, type BackdropProps } from "../../lib/panels";
 import { X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
@@ -30,13 +30,13 @@ export function DialogOverlay({ className, ...props }: DialogOverlayProps) {
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn("fixed inset-0 z-50 bg-backdrop", className)}
+      className={cn("fixed inset-0 z-overlay bg-backdrop", className)}
       {...props}
     />
   );
 }
 
-export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> & {
+export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> & BackdropProps & {
   /** 右上角关闭按钮的读屏文字。不传就不显示这个按钮。 */
   closeLabel?: string;
 };
@@ -49,6 +49,7 @@ export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> 
 export function DialogContent({
   className,
   children,
+  backdrop = "opaque",
   closeLabel,
   onOpenAutoFocus,
   onCloseAutoFocus,
@@ -57,7 +58,7 @@ export function DialogContent({
   const returnFocus = useReturnFocus(onOpenAutoFocus, onCloseAutoFocus);
   return (
     <DialogPrimitive.Portal>
-      <DialogOverlay />
+      <DialogOverlay className={backdrops[backdrop]} />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(

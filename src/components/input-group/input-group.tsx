@@ -1,17 +1,19 @@
+import { fieldSizes, type FieldSize } from "../input/input";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { focusWithinRing } from "../../lib/focus";
 
-export type InputGroupProps = ComponentProps<"div">;
+export type InputGroupProps = ComponentProps<"div"> & { size?: FieldSize };
 export type InputGroupAddonProps = ComponentProps<"span">;
 export type InputGroupInputProps = ComponentProps<"input">;
 
-export function InputGroup({ className, ...props }: InputGroupProps) {
+export function InputGroup({ size = "md", className, ...props }: InputGroupProps) {
   return (
     <div
       data-slot="input-group"
       className={cn(
-        "flex h-7.5 w-50 min-w-0 max-w-full items-center gap-1 rounded-md border px-0.5 max-md:w-full",
+        "flex w-50 min-w-0 max-w-full items-center gap-1 rounded-md border px-0.5 max-md:w-full",
+        fieldSizes[size],
         focusWithinRing,
         className,
       )}

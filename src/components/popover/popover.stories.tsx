@@ -50,6 +50,7 @@ export const AllStates: StoryObj = {
     await settled(await screen.findByRole("dialog"));
     await screen.findByRole("tooltip");
     await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
     await expect(screen.getByRole("dialog")).toBeVisible();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(trigger).toHaveFocus());
