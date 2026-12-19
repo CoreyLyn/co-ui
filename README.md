@@ -3,7 +3,7 @@
 React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用共用同一套外观。
 
 - 设计值：颜色（浅色和深色两套）、字号、字重、圆角、间距、阴影，在 `theme.css` 里统一定义。
-- 组件：ButtonGroup、Link、Avatar / AvatarGroup、Chip / TagGroup、Spinner、Progress、Accordion、Button、IconButton、Field、Fieldset、Input、InputGroup、SearchField、NumberField、CheckboxGroup、RadioGroup、Slider、Textarea、Select、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及Skeleton、Separator，以及交互组件 Tabs、Tooltip、DropdownMenu、Popover、AlertDialog、Dialog、Command（命令面板）、Toast。
+- 组件：ButtonGroup、Link、Avatar / AvatarGroup、Chip / TagGroup、Spinner、Progress、Accordion、Button、IconButton、Field、Fieldset、Input、InputGroup、SearchField、NumberField、CheckboxGroup、RadioGroup、Slider、Textarea、Select、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card（含组合子组件）、Table、Pagination、ScrollArea、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及Skeleton、Separator，以及交互组件 Tabs、Tooltip、DropdownMenu、ContextMenu、Drawer、Popover、AlertDialog、Dialog、Command（命令面板）、Toast。
 - 组件里没有任何内置文字，按钮文字、读屏文字、占位文字都由使用者通过 props 传入。
 
 ## 接入
@@ -102,6 +102,12 @@ lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布�
 | 删除等高风险确认 | `AlertDialog` | 避免手写行内确认或用普通 Dialog。提供标题和后果说明，Cancel 和 Action 用 asChild 包 Button，确认可用 danger。默认聚焦取消，Esc 关闭，点遮罩保留 |
 | 页内分组 | `Tabs` | 为 TabsList 提供名称，Trigger 与 Content 的 value 对应。左右键切换，跨页导航用链接 |
 | 图标按钮提示 | `Tooltip` | 在 TooltipProvider 下用 TooltipTrigger asChild 包 IconButton，保留 label 并设 nativeTitle={false}。快捷键用 Kbd，提示内不放交互控件 |
+| 居中编辑或侧边详情 | `Dialog`、`Drawer` | 短表单用 Dialog。需要保留页面位置感、浏览长内容时用 Drawer，给 DrawerContent 设置 side（默认 right，也可用 left 或 bottom）和 closeLabel。标题放在 DrawerTitle，滚动内容放在 DrawerBody，固定操作放在 DrawerFooter |
+| 对象快捷操作 | `ContextMenu` | 右键对象打开 ContextMenu，危险项用 tone="danger"。同时提供可见的 DropdownMenu 按钮，让键盘和触屏用户也能访问相同操作 |
+| 多列数据 | `Table` | 逐项浏览用 List，跨行比较相同字段用 Table。TableCaption 说明表格用途，列头设置 scope="col"，数值列用 text-right tabular-nums。窄屏可横向滚动 |
+| 分页 | `Pagination` | 传入 aria-label，按钮名称和页码描述由调用方提供。当前页设置 active，首尾禁用对应方向。PaginationEllipsis 可传 label 供读屏使用 |
+| 局部滚动 | `ScrollArea` | 设置固定高度，默认纵向滚动。用 viewportProps 为滚动区设置角色和名称，用 scrollbars 传入一个或多个 ScrollBar，横向条设置 orientation="horizontal" |
+| 结构化卡片 | `Card` | 简单内容直接传 children。分区时在 CardHeader 内放 CardTitle 和 CardDescription，正文用 CardContent，操作用 CardFooter。两种写法均支持原有四种 tone |
 | 更多操作 | `DropdownMenu` | 用 Group 和 Label 分组，CheckboxItem 表示开关，危险项用 variant="danger"。Shortcut 只展示按键，绑定由应用处理 |
 | 锚点旁的轻量面板 | `Popover` | 为 Content 提供可访问名称，交互控件放在面板内，Close asChild 包关闭按钮。强制确认用 AlertDialog |
 | 加载占位 | `Skeleton` | 用宽高类匹配预期内容，默认对读屏隐藏。加载状态由外层表达 |

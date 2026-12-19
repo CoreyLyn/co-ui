@@ -1,12 +1,10 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { DropdownMenu as Primitive } from "radix-ui";
-import { floatingPanel } from "../../lib/panels";
+import { floatingPanel, menuItem } from "../../lib/panels";
 import { Icon } from "../icon/icon";
 import { Check, Minus } from "lucide-react";
 
-const item =
-  "flex cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5 outline-none data-highlighted:bg-selected data-disabled:pointer-events-none data-disabled:opacity-50";
 export type DropdownMenuProps = ComponentProps<typeof Primitive.Root>;
 
 export function DropdownMenu(props: DropdownMenuProps) {
@@ -60,7 +58,7 @@ export function DropdownMenuItem({ className, variant = "default", ...props }: D
     <Primitive.Item
       data-slot="dropdown-menu-item"
       data-variant={variant}
-      className={cn(item, variant === "danger" && "text-danger data-highlighted:bg-danger-soft", className)}
+      className={cn(menuItem, variant === "danger" && "text-danger data-highlighted:bg-danger-soft", className)}
       {...props}
     />
   );
@@ -72,7 +70,7 @@ export function DropdownMenuCheckboxItem({ className, children, ...props }: Drop
   return (
     <Primitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
-      className={cn(item, "relative pl-8", className)}
+      className={cn(menuItem, "relative pl-8", className)}
       {...props}
     >
       <Primitive.ItemIndicator className="absolute left-2 inline-flex">

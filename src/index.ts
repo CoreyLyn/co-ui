@@ -11,7 +11,21 @@ export {
   type SelectOptGroupProps,
 } from "./components/select/select";
 export { Switch, type SwitchProps } from "./components/switch/switch";
-export { Card, cardVariants, type CardProps } from "./components/card/card";
+export {
+  Card,
+  cardVariants,
+  type CardProps,
+  CardHeader,
+  type CardHeaderProps,
+  CardTitle,
+  type CardTitleProps,
+  CardDescription,
+  type CardDescriptionProps,
+  CardContent,
+  type CardContentProps,
+  CardFooter,
+  type CardFooterProps,
+} from "./components/card/card";
 export {
   List,
   ListRow,
@@ -226,3 +240,79 @@ export {
   type FieldsetDescriptionProps,
 } from "./components/fieldset/fieldset";
 export { Slider, type SliderProps } from "./components/slider/slider";
+export {
+  Drawer,
+  type DrawerProps,
+  DrawerTrigger,
+  type DrawerTriggerProps,
+  DrawerClose,
+  type DrawerCloseProps,
+  DrawerContent,
+  type DrawerContentProps,
+  DrawerHeader,
+  type DrawerHeaderProps,
+  DrawerTitle,
+  type DrawerTitleProps,
+  DrawerDescription,
+  type DrawerDescriptionProps,
+  DrawerFooter,
+  type DrawerFooterProps,
+  DrawerBody,
+  type DrawerBodyProps,
+} from "./components/drawer/drawer";
+export {
+  ContextMenu,
+  type ContextMenuProps,
+  ContextMenuTrigger,
+  type ContextMenuTriggerProps,
+  ContextMenuContent,
+  type ContextMenuContentProps,
+  ContextMenuGroup,
+  type ContextMenuGroupProps,
+  ContextMenuLabel,
+  type ContextMenuLabelProps,
+  ContextMenuItem,
+  type ContextMenuItemProps,
+  ContextMenuCheckboxItem,
+  type ContextMenuCheckboxItemProps,
+  ContextMenuSeparator,
+  type ContextMenuSeparatorProps,
+  ContextMenuShortcut,
+  type ContextMenuShortcutProps,
+} from "./components/context-menu/context-menu";
+export {
+  Table,
+  type TableProps,
+  TableHeader,
+  type TableHeaderProps,
+  TableBody,
+  type TableBodyProps,
+  TableFooter,
+  type TableFooterProps,
+  TableRow,
+  type TableRowProps,
+  TableHead,
+  type TableHeadProps,
+  TableCell,
+  type TableCellProps,
+  TableCaption,
+  type TableCaptionProps,
+} from "./components/table/table";
+export {
+  Pagination,
+  type PaginationProps,
+  PaginationContent,
+  type PaginationContentProps,
+  PaginationItem,
+  type PaginationItemProps,
+  PaginationButton,
+  type PaginationButtonProps,
+  PaginationEllipsis,
+  type PaginationEllipsisProps,
+} from "./components/pagination/pagination";
+export {
+  ScrollArea,
+  type ScrollAreaProps,
+  ScrollBar,
+  type ScrollBarProps,
+} from "./components/scroll-area/scroll-area";
