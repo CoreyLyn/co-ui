@@ -55,6 +55,7 @@
   --color-shadow: light-dark(rgba(39, 39, 37, 0.18), rgba(0, 0, 0, 0.5));
 
   /* 字体 */
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --default-font-family: var(--font-sans);
 
@@ -145,6 +146,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  [data-slot="progress-circle-indicator"], [data-slot="toggle-button"], [data-slot="close-button"],
   [data-slot="switch"],
   [data-slot="switch-thumb"],
   [data-slot="breadcrumb-link"],
@@ -336,6 +338,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     :where([data-slot="button"], [data-slot="icon-button"], [data-slot="tabs-trigger"],
+      [data-slot="toggle-button"], [data-slot="close-button"], [data-slot="table-sort-button"],
       [data-slot="checkbox"], [data-slot="radio"], [data-slot="switch"], [data-slot="chip"],
       [data-slot="chip-remove"], [data-slot="pagination-button"], [data-slot="input"],
       [data-slot="select"], [data-slot="textarea"], [data-slot="input-group"]) {
@@ -343,6 +346,7 @@
       transition-property: color, background-color, border-color, accent-color, scale;
     }
     :is([data-slot="button"], [data-slot="icon-button"], [data-slot="tabs-trigger"],
+      [data-slot="toggle-button"], [data-slot="close-button"], [data-slot="table-sort-button"],
         [data-slot="chip-remove"], [data-slot="pagination-button"], [data-slot="switch"]):active:not(:disabled, [aria-busy="true"], [aria-disabled="true"]) {
       @apply scale-98 duration-fast;
     }
@@ -365,3 +369,48 @@
 }
 @keyframes co-ui-exit { to { opacity: 0; } }
 @keyframes co-ui-slide-out { to { translate: var(--drawer-start, 100% 0); } }
+
+@layer components {
+  [data-slot="table-container"] {
+    &[data-density="compact"] > table > :is(thead, tbody, tfoot) > tr > :is(th, td) { @apply px-2.5 py-1 text-sm; }
+    &[data-density="default"] > table > :is(thead, tbody, tfoot) > tr > :is(th, td) { @apply px-3 py-2; }
+    &[data-density="comfortable"] > table > :is(thead, tbody, tfoot) > tr > :is(th, td) { @apply px-4 py-3 text-base; }
+    &[data-sticky-header="true"] {
+      @apply overflow-auto;
+      & > table > thead { @apply sticky top-0 z-10 bg-surface shadow-surface; }
+    }
+  }
+  [data-slot="scroll-shadow"] {
+    --scroll-shadow-size: 32px;
+    --fade-top: 0px;
+    --fade-bottom: 0px;
+    --fade-left: 0px;
+    --fade-right: 0px;
+    &[data-shadow-size="sm"] { --scroll-shadow-size: 20px; }
+    &[data-shadow-size="lg"] { --scroll-shadow-size: 48px; }
+    &[data-top-scroll] { --fade-top: var(--scroll-shadow-size); }
+    &[data-bottom-scroll] { --fade-bottom: var(--scroll-shadow-size); }
+    &[data-left-scroll] { --fade-left: var(--scroll-shadow-size); }
+    &[data-right-scroll] { --fade-right: var(--scroll-shadow-size); }
+    &:is([data-top-scroll], [data-bottom-scroll], [data-left-scroll], [data-right-scroll]) {
+      mask-image: linear-gradient(to bottom, transparent, black var(--fade-top), black calc(100% - var(--fade-bottom)), transparent),
+        linear-gradient(to right, transparent, black var(--fade-left), black calc(100% - var(--fade-right)), transparent);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+    &[data-hide-scrollbar] {
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="progress-circle"][data-indeterminate] > svg { animation: co-ui-spin 900ms linear infinite; }
+    [data-slot="progress-circle-indicator"] { transition: stroke-dashoffset var(--duration-normal) var(--ease-out); }
+  }
+  [data-slot="badge-anchor"][data-shape="circle"] {
+    &[data-placement^="top"] > [data-slot="badge-anchor-badge"] { top: 12%; }
+    &[data-placement^="bottom"] > [data-slot="badge-anchor-badge"] { bottom: 12%; }
+    &[data-placement$="right"] > [data-slot="badge-anchor-badge"] { inset-inline-end: 12%; }
+    &[data-placement$="left"] > [data-slot="badge-anchor-badge"] { inset-inline-start: 12%; }
+  }
+}

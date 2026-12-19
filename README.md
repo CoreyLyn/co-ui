@@ -8,13 +8,24 @@ React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用�
 
 | 分组 | 组件与入口 |
 | --- | --- |
-| 按钮 | Button、ButtonGroup、IconButton、Icon |
-| 表单与输入 | Field、Fieldset、Input、InputGroup、Textarea、SearchField、NumberField、InputOTP、Slider、Checkbox、CheckboxGroup、Radio、RadioGroup、Switch |
-| 选择与日期时间 | Select、ListBox、Combobox、Calendar、RangeCalendar、DatePicker、DateRangePicker、TimeField |
+| 按钮 | Button、ButtonGroup、IconButton、Icon、ToggleButton、ToggleButtonGroup、CloseButton |
+| 表单与输入 | Form、Field、Fieldset、Input、InputGroup、Textarea、SearchField、NumberField、InputOTP、Slider、Checkbox、CheckboxGroup、Radio、RadioGroup、Switch |
+| 选择与日期时间 | Select、ListBox、Combobox、Calendar、RangeCalendar、DatePicker、DateRangePicker、TimeField、DateField |
 | 导航 | Link、PageHeader、PageTitle、Breadcrumb、Tabs、Pagination |
 | 浮层 | Tooltip、Popover、DropdownMenu、ContextMenu、Dialog、AlertDialog、Drawer、Command、CommandDialog |
-| 布局与展示 | Card、SectionTitle、List、ListRow、Table、ScrollArea、Separator、Disclosure、Accordion、Avatar、AvatarGroup、Kbd |
-| 反馈与状态 | Banner、EmptyState、Badge、Chip、TagGroup、Skeleton、Spinner、Progress、Toaster、toast |
+| 布局与展示 | Card、SectionTitle、List、ListRow、Table、ScrollArea、Separator、Disclosure、Accordion、Avatar、AvatarGroup、Kbd、Surface、ScrollShadow、Code、Snippet |
+| 反馈与状态 | Banner、EmptyState、Badge、Chip、TagGroup、Skeleton、Spinner、Progress、ProgressCircle、Meter、BadgeAnchor、Toaster、toast |
+
+## 表格和工作台控件
+
+- TableHead 设置 sortable 和 columnKey。Table 通过 onSortChange 返回列与方向，调用方负责排好行数据。sortDescriptor 受控，defaultSortDescriptor 设置初值。stickyHeader 搭配 containerClassName 限高，density 支持 compact、default、comfortable。
+- Table 设置 selectionMode 为 single 或 multiple。表头放 TableSelectAllCell，行内放 TableSelectionCell，均传 label。TableRow 与选择单元格使用相同的 rowKey。allRowKeys 只包含可选行。用 selectedKeys 和 onSelectionChange 受控，或传 defaultSelectedKeys。TableBody 内可放 TableEmpty（传 colSpan 和内容）或 TableLoadingRows（传 columns、label，可选 rows）。
+- ToggleButton 独立使用 pressed 或 defaultPressed。ToggleButtonGroup 传可访问名称，子按钮传 value。单选可用 allowEmpty={false} 保留当前项，多选设置 selectionMode="multiple"。CloseButton 传 label，可放入 DialogClose asChild。
+- Surface 的 level 支持 canvas、default、secondary、overlay、transparent。bordered 和 elevated 控制描边与阴影，内边距由外部提供。长列表用 ScrollShadow 限高，横向溢出用 orientation="horizontal"，双向用 "both"。
+- Code 展示行内代码。Snippet 传 code、copyLabel、copiedLabel，复制只取 code，忽略 symbol 和自定义显示内容。可用 onCopyError 处理剪贴板拒绝。
+- DateField 传 yearLabel、monthLabel、dayLabel。locale 控制段顺序，value、defaultValue、min、max 使用 YYYY-MM-DD。name 对应隐藏提交域，未完成时值为空。
+- Form 默认保留原生校验。validationBehavior="aria" 在提交时显示原生错误并聚焦首个无效字段。Field 与控件传相同 name，显式 error 优先于 validationErrors[name] 和原生错误。用 onClearError 清理外部错误，自定义控件可调用 useFormFieldError(name)。
+- Meter 表示用量，默认在 70% 和 90% 变色，可指定 low、high、optimum。ProgressCircle 表示任务进度，省略 value 为不确定态。二者均需可访问名称。BadgeAnchor 包裹 Avatar 或 IconButton，传 content 或 dot，状态有意义时提供 badgeLabel。
 
 ## 接入
 

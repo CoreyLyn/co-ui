@@ -19,7 +19,7 @@ const twMerge = extendTailwindMerge({
       ease: ["out", "in-out"],
       leading: ["none", "snug", "normal"],
       "font-weight": ["normal", "medium", "semibold", "bold"],
-      font: ["sans"],
+      font: ["sans", "mono"],
       breakpoint: ["md"],
       color: [
         "warning", "surface-secondary", "overlay", "field", "field-hover", "field-border",

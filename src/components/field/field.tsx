@@ -1,3 +1,4 @@
+import { useFormFieldError } from "../form/form";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
@@ -9,6 +10,7 @@ export type FieldControlProps = {
 
 export type FieldProps = Omit<ComponentProps<"div">, "children"> & {
   controlId?: string;
+  name?: string;
   label: ReactNode;
   description?: ReactNode;
   error?: ReactNode;
@@ -36,7 +38,19 @@ function hasContent(value: ReactNode) {
   return value != null && typeof value !== "boolean" && value !== "";
 }
 
-export function Field({ controlId, label, description, error, describedBy, children, className, ...props }: FieldProps) {
+export function Field({
+  controlId,
+  name,
+  label,
+  description,
+  error: explicit,
+  describedBy,
+  children,
+  className,
+  ...props
+}: FieldProps) {
+  const inherited = useFormFieldError(name);
+  const error = explicit === undefined ? inherited : explicit;
   const generated = useId();
   const id = controlId ?? generated;
   const hintId = hasContent(description) ? generated + "-description" : undefined;
