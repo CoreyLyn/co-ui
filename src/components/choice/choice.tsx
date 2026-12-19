@@ -1,4 +1,5 @@
-import type { ComponentProps } from "react";
+import { CheckboxContext } from "./checkbox-context";
+import { useContext, type ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { focusRing } from "../../lib/focus";
 
@@ -23,7 +24,23 @@ function Choice({ className, type, ...props }: CheckboxProps & { type: "checkbox
 }
 
 export function Checkbox(props: CheckboxProps) {
-  return <Choice {...props} type="checkbox" />;
+  const group = useContext(CheckboxContext);
+  if (!group) return <Choice {...props} type="checkbox" />;
+  const item = String(props.value ?? "on");
+  return (
+    <Choice
+      {...props}
+      type="checkbox"
+      defaultChecked={undefined}
+      disabled={group.disabled || props.disabled}
+      aria-invalid={props["aria-invalid"] ?? group.invalid}
+      checked={group.selected.includes(item)}
+      onChange={(event) => {
+        props.onChange?.(event);
+        if (!event.defaultPrevented) group.toggle(item, event.currentTarget.checked);
+      }}
+    />
+  );
 }
 
 export function Radio(props: RadioProps) {

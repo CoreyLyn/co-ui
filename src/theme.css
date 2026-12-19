@@ -227,3 +227,25 @@
   from { height: var(--radix-accordion-content-height); }
   to { height: 0; }
 }
+
+@layer components {
+  /* 只跟随输入框，忽略到达上下限时禁用的操作按钮。 */
+  :where([data-slot="input-group"]):focus-within { @apply outline-accent; }
+  :where([data-slot="input-group"]) { @apply border-border bg-canvas text-fg; }
+  :where([data-slot="input-group"]):has(input:disabled) {
+    @apply opacity-50;
+  }
+  :where([data-slot="input-group"]):has(input[readonly]) {
+    @apply bg-surface text-fg-muted;
+  }
+  :where([data-slot="input-group"]):has(input[aria-invalid="true"]) {
+    @apply border-danger;
+  }
+  [data-slot="input-group"]:has(input[aria-invalid="true"]):focus-within {
+    @apply outline-danger;
+  }
+  [data-slot="number-field"]::-webkit-inner-spin-button,
+  [data-slot="number-field"]::-webkit-outer-spin-button {
+    @apply m-0 appearance-none;
+  }
+}
