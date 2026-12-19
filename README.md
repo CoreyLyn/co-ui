@@ -237,6 +237,9 @@ Select 的 readOnly 由组件拦截指针和键盘更改，保持可聚焦和表
 ## 开发
 
 ```sh
+npm run docs:dev    # 启动交互文档站
+npm run docs:build  # 生成可部署到任意子路径的 site/dist
+npm run docs:preview # 预览已构建的文档站
 npm run storybook   # 组件开发和预览，工具栏里可以切换深浅色和强调色
 npm test            # Storybook 组件测试：交互、键盘、焦点、无障碍检查
 npm run check       # 类型检查和 lint（包括禁止任意值、禁止组件里写死文字）

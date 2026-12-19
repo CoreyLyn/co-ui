@@ -28,7 +28,10 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test": "vitest run",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "docs:dev": "vite --config vite.site.config.ts",
+    "docs:build": "vite build --config vite.site.config.ts",
+    "docs:preview": "vite preview --config vite.site.config.ts"
   },
   "peerDependencies": {
     "lucide-react": ">=1.0.0",

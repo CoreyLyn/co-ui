@@ -12,7 +12,7 @@ const textAttributes =
   "aria-label|aria-description|aria-placeholder|aria-roledescription|aria-valuetext|title|placeholder|alt|label";
 
 export default tseslint.config(
-  { ignores: ["dist", "storybook-static", "node_modules"] },
+  { ignores: ["dist", "site/dist", "storybook-static", "node_modules"] },
   js.configs.recommended,
   tseslint.configs.recommended,
   {
