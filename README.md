@@ -3,7 +3,7 @@
 React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用共用同一套外观。
 
 - 设计值：颜色（浅色和深色两套）、字号、字重、圆角、间距、阴影，在 `theme.css` 里统一定义。
-- 组件：Button、IconButton、Field、Input、Textarea、Select、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及Skeleton、Separator，以及交互组件 Tabs、Tooltip、DropdownMenu、Popover、AlertDialog、Dialog、Command（命令面板）、Toast。
+- 组件：ButtonGroup、Link、Avatar / AvatarGroup、Chip / TagGroup、Spinner、Progress、Accordion、Button、IconButton、Field、Input、Textarea、Select、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及Skeleton、Separator，以及交互组件 Tabs、Tooltip、DropdownMenu、Popover、AlertDialog、Dialog、Command（命令面板）、Toast。
 - 组件里没有任何内置文字，按钮文字、读屏文字、占位文字都由使用者通过 props 传入。
 
 ## 接入
@@ -108,6 +108,11 @@ lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布�
 | 分隔内容 | `Separator` | 默认水平装饰线，语义分隔传 decorative={false}，竖线用 orientation="vertical" 并由父行提供高度 |
 | 单行输入、有限选项 | `Field` 配 `Input` 或 `Select` | 默认宽 200px，允许收缩。Select 的 className 作用于控件，wrapperClassName 控制外层布局 |
 | 多选、互斥单选、即时开关 | `Checkbox`、同名 `Radio`、`Switch` | 用可见标签关联控件，选项组用 fieldset 和 legend。保留原生 name、value 和 disabled 语义 |
+| 相邻操作、页面跳转 | `ButtonGroup`、`Link` | 将 Button 和 IconButton 直接放入组中，垂直排列用 orientation="vertical"。导航用 Link，路由链接用 asChild |
+| 成员头像 | `Avatar`、`AvatarGroup` | 提供 alt 和 fallback，堆叠时可用最后一个 Avatar 的 fallback 显示剩余人数 |
+| 筛选标签 | `Chip`、`TagGroup` | 只读状态用 Badge。可移除标签同时提供 onRemove 和 removeLabel，集合用 aria-label 或 aria-labelledby 命名 |
+| 正在处理 | `Spinner`、`Progress` | Button 的 aria-busy 表示操作进行中，内嵌无 label 的 Spinner 提供视觉提示。独立 Spinner 传 label。Progress 必须命名，省略 value 表示进度未知 |
+| 多段折叠 | `Accordion` | 单段用 Disclosure。多段用 AccordionItem 包含 AccordionTrigger 和 AccordionContent，single 可配 collapsible，multiple 允许同时展开 |
 | 展开补充信息 | `Disclosure` | 第一个子元素用 DisclosureTrigger，后接 DisclosureContent。展开由原生 open 和 onToggle 管理 |
 | 空列表、持续提醒 | `EmptyState`、`Banner` | 用 title、description、actions 组合。默认 muted、warning，错误传 tone="danger"。需要播报时由应用选 role="status" 或紧急的 role="alert" |
 | 普通容器、行、计数 | `Card`、`List` 和 `ListRow`、`Badge` | 中性标签用 Badge 的 muted 变体，错误说明用 ListRowDescription 的 danger 色调 |

@@ -172,3 +172,58 @@
 @keyframes co-ui-pulse {
   50% { opacity: 0.55; }
 }
+
+@layer utilities {
+  /* 混排时让图标按钮与文字按钮等高。 */
+  [data-slot="button-group"][data-orientation="horizontal"]:has(> [data-slot="button"]) > [data-slot="icon-button"] {
+    @apply h-auto;
+  }
+
+  [data-slot="button-group"][data-orientation="vertical"]:has(> [data-slot="button"]) > [data-slot="icon-button"] {
+    @apply w-auto;
+  }
+}
+
+@layer components {
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="avatar-image"], [data-slot="avatar-fallback"] {
+      animation: co-ui-enter var(--default-transition-duration) ease-out;
+    }
+
+    [data-slot="spinner"] {
+      animation: co-ui-spin 900ms linear infinite;
+    }
+
+    [data-slot="progress"]:not([aria-valuenow]) > [data-slot="progress-indicator"] {
+      animation: co-ui-travel 1.4s ease-in-out infinite alternate;
+    }
+
+    [data-slot="accordion-content"][data-state="open"] {
+      animation: co-ui-expand var(--default-transition-duration) ease-out;
+    }
+
+    [data-slot="accordion-content"][data-state="closed"] {
+      animation: co-ui-collapse var(--default-transition-duration) ease-in;
+    }
+  }
+}
+
+@keyframes co-ui-spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes co-ui-travel {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes co-ui-expand {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes co-ui-collapse {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
