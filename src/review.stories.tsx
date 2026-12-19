@@ -54,7 +54,7 @@ export const Sizes: StoryObj = {
       {sizes.map((size) => (
         <div key={size} className={row}>
           <strong className="w-8 text-md text-fg-muted">{size.toUpperCase()}</strong>
-          <Button size={size} variant="primary">
+          <Button size={size} variant="primary" loading={false}>
             保存
           </Button>
           <Button size={size} variant="primary" loading>
@@ -95,6 +95,11 @@ export const Sizes: StoryObj = {
       const busy = buttons[i * 2 + 1]!;
       await expect(busy).toBeDisabled();
       await expect(busy).toHaveAttribute("aria-busy", "true");
+      const style = await settled(busy);
+      await expect(style.borderStyle).toBe("solid");
+      await expect(style.cursor).toBe("progress");
+      await expect(style.opacity).toBe("1");
+      await expect(busy).toHaveTextContent("保存");
       await expect(busy.offsetWidth).toBe(normal.offsetWidth);
       for (const control of [
         normal,

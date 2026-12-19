@@ -19,6 +19,7 @@ export function IconButton({
   return (
     <Button
       {...props}
+      children={props.loading ? null : props.children}
       variant={variant}
       size={size === "default" ? "md" : size}
       data-slot="icon-button"
