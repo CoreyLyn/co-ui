@@ -9,18 +9,22 @@ export const buttonVariants = cva(
     "inline-flex h-7.5 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border px-3",
     "whitespace-nowrap select-none",
     focusRing,
-    "aria-busy:cursor-progress aria-busy:relative aria-busy:after:absolute aria-busy:after:bottom-0.5 aria-busy:after:w-3 aria-busy:after:border-b-2 aria-busy:after:border-dotted aria-pressed:inset-ring-2 aria-pressed:inset-ring-current",
+    "aria-busy:cursor-progress aria-busy:border-dashed",
     "disabled:cursor-default disabled:opacity-50",
   ],
   {
     variants: {
       variant: {
-        default: "border-border bg-canvas text-fg focus-visible:-outline-offset-1 enabled:hover:bg-surface aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong",
+        default: [
+          "border-border bg-canvas text-fg focus-visible:-outline-offset-1 enabled:hover:bg-surface",
+          "aria-busy:border-fg-muted aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong",
+          "aria-pressed:enabled:hover:bg-accent-soft aria-pressed:enabled:hover:text-accent-strong",
+        ],
         // 实心按钮的焦点环画在外侧，否则会和同色的边框重叠看不见。
         primary:
-          "border-accent bg-accent text-accent-fg focus-visible:outline-offset-1 enabled:hover:bg-accent-strong",
+          "border-accent bg-accent text-accent-fg focus-visible:outline-offset-1 enabled:hover:bg-accent-strong aria-busy:border-current/75 aria-pressed:bg-accent-strong aria-pressed:border-accent-strong aria-pressed:aria-busy:border-current/75",
         danger:
-          "border-danger bg-danger text-canvas focus-visible:outline-offset-1 focus-visible:outline-danger enabled:hover:bg-danger/90",
+          "border-danger bg-danger text-canvas focus-visible:outline-offset-1 focus-visible:outline-danger enabled:hover:bg-danger/90 aria-busy:border-current/75 aria-pressed:bg-danger-pressed aria-pressed:enabled:hover:bg-danger-pressed",
       },
     },
     defaultVariants: {

@@ -135,3 +135,8 @@
     @apply rotate-90;
   }
 }
+
+/* 沿正文色方向加重危险底色，浅色下变深，深色下变亮。 */
+@utility bg-danger-pressed {
+  background-color: color-mix(in srgb, var(--color-danger) 82%, var(--color-fg));
+}

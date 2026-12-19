@@ -119,12 +119,28 @@ export const PrimaryWithCustomAccent: Story = {
 
 export const StateFeedback: Story = {
   ...AllStates,
-  play: async ({ canvas }) => {
-    const busy = canvas.getByRole("button", { name: "Busy default" });
-    await expect(getComputedStyle(busy).cursor).toBe("progress");
-    await expect(getComputedStyle(busy, "::after").borderBottomStyle).toBe("dotted");
-    const pressed = canvas.getByRole("button", { name: "Pressed default" });
-    await expect(getComputedStyle(pressed).boxShadow).not.toBe("none");
-    await expect(pressed).toBeEnabled();
+  globals: { theme: "light" },
+  play: async ({ canvas, userEvent }) => {
+    for (const variant of ["default", "primary", "danger"]) {
+      const button = (name: string) => canvas.getByRole("button", { name });
+      const busy = button(`Busy ${variant}`);
+      const normal = button(variant);
+      const pressed = button(`Pressed ${variant}`);
+      await expect(getComputedStyle(busy).cursor).toBe("progress");
+      await expect(getComputedStyle(busy).borderStyle).toBe("dashed");
+      await expect(getComputedStyle(busy, "::after").content).toBe("none");
+      await expect(getComputedStyle(busy).height).toBe(getComputedStyle(normal).height);
+      await expect(getComputedStyle(pressed).backgroundColor).not.toBe(getComputedStyle(normal).backgroundColor);
+      await expect(getComputedStyle(pressed).outlineStyle).toBe("none");
+      await expect(getComputedStyle(pressed).boxShadow).toBe("none");
+      await userEvent.tab();
+      await expect(normal).toHaveFocus();
+      await userEvent.tab();
+      await userEvent.tab();
+      await expectFocusRing(pressed);
+      await userEvent.tab();
+      await expect(busy).toHaveFocus();
+    }
   },
 };
+export const StateFeedbackDark: Story = { ...StateFeedback, globals: { theme: "dark" } };

@@ -96,7 +96,7 @@ lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布�
 
 | 场景 | 优先选用 | 注意事项 |
 | --- | --- | --- |
-| 文字操作、开关式筛选 | `Button` | `aria-pressed` 表示持续选中，`aria-busy` 显示进度光标和点线。需阻止重复提交时同时传 `disabled` |
+| 文字操作、开关式筛选 | `Button` | `aria-pressed` 表示持续选中，`aria-busy` 显示进度光标和虚线边框。需阻止重复提交时同时传 `disabled` |
 | 纯图标操作 | `IconButton` 包 `Icon` | 必传 `label`，同时用于读屏名称和 title。默认 ghost，另有 default、primary、danger。常规 28px，sm 24px |
 | 单行输入、有限选项 | `Field` 配 `Input` 或 `Select` | 默认宽 200px，允许收缩。Select 的 className 作用于控件，wrapperClassName 控制外层布局 |
 | 多选、互斥单选、即时开关 | `Checkbox`、同名 `Radio`、`Switch` | 用可见标签关联控件，选项组用 fieldset 和 legend。保留原生 name、value 和 disabled 语义 |
