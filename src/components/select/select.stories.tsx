@@ -26,6 +26,8 @@ function AllStatesGrid() {
   return (
     <div className="flex flex-col items-start gap-3">
       <Select aria-label="Default">{options}</Select>
+      <Select aria-label="Locked" readOnly>{options}</Select>
+      <Select aria-label="Invalid" aria-invalid>{options}</Select>
       <Select aria-label="Grouped" defaultValue="b">
         <SelectOptGroup label="Group one">
           <SelectOption value="a">Option A</SelectOption>
@@ -67,5 +69,28 @@ export const Chevron: Story = {
     await expect(getComputedStyle(icon).pointerEvents).toBe("none");
     const gap = select.getBoundingClientRect().right - icon.getBoundingClientRect().right;
     await expect(gap).toBe(8);
+  },
+};
+
+export const ReadOnlyAndNarrow: Story = {
+  render: () => (
+    <form aria-label="Options" className="flex w-32 flex-col gap-2">
+      <Select name="view" aria-label="Locked" defaultValue="light" readOnly>{options}</Select>
+      <Select aria-label="Invalid" aria-invalid>{options}</Select>
+    </form>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const form = canvas.getByRole<HTMLFormElement>("form");
+    const locked = canvas.getByRole("combobox", { name: "Locked" });
+    await userEvent.tab();
+    await expectFocusRing(locked);
+    const keyboard = import.meta.env.MODE === "test" ? (await import("vitest/browser")).userEvent : userEvent;
+    await keyboard.keyboard("{ArrowDown}d");
+    await expect(new FormData(form).get("view")).toBe("light");
+    await userEvent.tab();
+    const invalid = canvas.getByRole("combobox", { name: "Invalid" });
+    await expect(invalid).toHaveFocus();
+    await expect(getComputedStyle(invalid).borderColor).not.toBe(getComputedStyle(locked).borderColor);
+    await expect(form.scrollWidth).toBeLessThanOrEqual(form.clientWidth);
   },
 };

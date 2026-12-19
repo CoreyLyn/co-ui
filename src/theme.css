@@ -34,6 +34,8 @@
   --color-badge: light-dark(#f4e7c8, #4a3d1f);
   --color-badge-fg: light-dark(#7a5a1e, #e8cf94);
   --color-danger: light-dark(#b3392f, #f08a7e);
+  --color-danger-soft: light-dark(#fcece9, #392522);
+  --color-danger-line: light-dark(#edbdb6, #744039);
   --color-highlight: light-dark(#c9952b, #e0b04a);
   --color-warning-soft: light-dark(#fbf5e4, #2e2716);
   --color-warning-line: light-dark(#ecd9a8, #5c4a22);
@@ -109,5 +111,27 @@
 
   :root[data-theme="dark"] {
     color-scheme: dark;
+  }
+}
+
+@utility dialog-height {
+  max-height: calc(100dvh - var(--spacing) * 12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="switch"],
+  [data-slot="switch-thumb"],
+  [data-slot="breadcrumb-link"],
+  [data-slot="disclosure-icon"],
+  [data-slot="toaster"] * {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@layer components {
+  details[open] > [data-slot="disclosure-trigger"] > [data-slot="disclosure-icon"] {
+    @apply rotate-90;
   }
 }

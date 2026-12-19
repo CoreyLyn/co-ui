@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
+import { focusRing } from "../../lib/focus";
 import { cn } from "../../lib/cn";
 import { useReturnFocus } from "../../lib/return-focus";
 import { Icon } from "../icon/icon";
@@ -59,7 +60,7 @@ export function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed inset-x-6 top-1/2 z-50 mx-auto flex max-w-120 -translate-y-1/2 flex-col gap-4 rounded-2xl border border-line bg-canvas p-5 text-fg shadow-overlay outline-none",
+          "fixed inset-x-6 top-1/2 z-50 mx-auto flex max-w-120 dialog-height overflow-y-auto -translate-y-1/2 flex-col gap-4 rounded-2xl border border-line bg-canvas p-5 text-fg shadow-overlay outline-none",
           className,
         )}
         {...props}
@@ -70,7 +71,7 @@ export function DialogContent({
           <DialogPrimitive.Close
             data-slot="dialog-close"
             aria-label={closeLabel}
-            className="absolute top-3 right-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-muted outline-accent hover:bg-hover hover:text-fg focus-visible:outline-2"
+            className={cn("absolute top-3 right-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-hover hover:text-fg", focusRing)}
           >
             <Icon icon={X} />
           </DialogPrimitive.Close>

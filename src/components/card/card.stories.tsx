@@ -7,7 +7,7 @@ const meta = {
   title: "Components/Card",
   component: Card,
   args: { children: "Card content" },
-  argTypes: { tone: { control: "inline-radio", options: ["default", "muted", "warning"] } },
+  argTypes: { tone: { control: "inline-radio", options: ["default", "muted", "warning", "danger"] } },
 } satisfies Meta<typeof Card>;
 
 export default meta;
@@ -20,6 +20,7 @@ function AllStatesGrid() {
     <div className="flex flex-col gap-3">
       <Card>Default tone</Card>
       <Card tone="muted">Muted tone</Card>
+      <Card tone="danger">Danger tone</Card>
       <Card tone="warning">Warning tone</Card>
     </div>
   );
@@ -35,6 +36,7 @@ export const Tones: Story = {
     const bg = (text: string) => getComputedStyle(canvas.getByText(text)).backgroundColor;
     await expect(bg("Default tone")).toBe(rgb("#ffffff"));
     await expect(bg("Muted tone")).toBe(rgb("#f8f7f5"));
+    await expect(bg("Danger tone")).toBe(rgb("#fcece9"));
     await expect(bg("Warning tone")).toBe(rgb("#fbf5e4"));
   },
 };

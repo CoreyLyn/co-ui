@@ -17,7 +17,7 @@ const twMerge = extendTailwindMerge({
         "canvas", "surface", "selected", "hover", "line", "border", "border-strong",
         "fg", "fg-muted", "fg-faint",
         "accent", "accent-soft", "accent-strong", "accent-fg",
-        "badge", "badge-fg", "danger", "highlight", "warning-soft", "warning-line",
+        "badge", "badge-fg", "danger", "danger-soft", "danger-line", "highlight", "warning-soft", "warning-line",
         "backdrop", "shadow",
       ],
     },

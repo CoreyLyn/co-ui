@@ -1,19 +1,21 @@
 import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
+import { focusRing } from "../../lib/focus";
 import { cn } from "../../lib/cn";
 
 export const buttonVariants = cva(
   [
     "inline-flex h-7.5 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border px-3",
     "whitespace-nowrap select-none",
-    "focus-visible:outline-2 focus-visible:outline-accent",
+    focusRing,
+    "aria-busy:cursor-progress aria-busy:relative aria-busy:after:absolute aria-busy:after:bottom-0.5 aria-busy:after:w-3 aria-busy:after:border-b-2 aria-busy:after:border-dotted aria-pressed:inset-ring-2 aria-pressed:inset-ring-current",
     "disabled:cursor-default disabled:opacity-50",
   ],
   {
     variants: {
       variant: {
-        default: "border-border bg-canvas text-fg focus-visible:-outline-offset-1 enabled:hover:bg-surface",
+        default: "border-border bg-canvas text-fg focus-visible:-outline-offset-1 enabled:hover:bg-surface aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong",
         // 实心按钮的焦点环画在外侧，否则会和同色的边框重叠看不见。
         primary:
           "border-accent bg-accent text-accent-fg focus-visible:outline-offset-1 enabled:hover:bg-accent-strong",

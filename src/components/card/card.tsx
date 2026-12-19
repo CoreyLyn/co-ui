@@ -7,6 +7,7 @@ export const cardVariants = cva("rounded-xl border px-3.5 py-2.5", {
     tone: {
       default: "border-line bg-canvas",
       muted: "border-transparent bg-surface",
+      danger: "border-danger-line bg-danger-soft",
       warning: "border-warning-line bg-warning-soft",
     },
   },

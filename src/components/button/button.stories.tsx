@@ -31,6 +31,8 @@ function AllStatesGrid() {
             <Icon icon={Plus} />
             {variant} with icon
           </Button>
+          <Button variant={variant} aria-pressed>Pressed {variant}</Button>
+          <Button variant={variant} aria-busy>Busy {variant}</Button>
           <Button variant={variant} disabled>
             {variant} disabled
           </Button>
@@ -112,5 +114,17 @@ export const PrimaryWithCustomAccent: Story = {
   globals: { theme: "light", accent: "green" },
   play: async ({ canvas }) => {
     await expect(getComputedStyle(canvas.getByRole("button")).backgroundColor).toBe(rgb("#3d7a4f"));
+  },
+};
+
+export const StateFeedback: Story = {
+  ...AllStates,
+  play: async ({ canvas }) => {
+    const busy = canvas.getByRole("button", { name: "Busy default" });
+    await expect(getComputedStyle(busy).cursor).toBe("progress");
+    await expect(getComputedStyle(busy, "::after").borderBottomStyle).toBe("dotted");
+    const pressed = canvas.getByRole("button", { name: "Pressed default" });
+    await expect(getComputedStyle(pressed).boxShadow).not.toBe("none");
+    await expect(pressed).toBeEnabled();
   },
 };
