@@ -89,11 +89,95 @@ export { Toaster, toast, type ToasterProps } from "./components/toast/toast";
 export { IconButton, type IconButtonProps } from "./components/icon-button/icon-button";
 export { Checkbox, Radio, type CheckboxProps, type RadioProps } from "./components/choice/choice";
 export {
-  Disclosure, DisclosureTrigger, DisclosureContent,
-  type DisclosureProps, type DisclosureTriggerProps, type DisclosureContentProps,
+  Disclosure,
+  DisclosureTrigger,
+  DisclosureContent,
+  type DisclosureProps,
+  type DisclosureTriggerProps,
+  type DisclosureContentProps,
 } from "./components/disclosure/disclosure";
 export { EmptyState, Banner, type EmptyStateProps, type BannerProps } from "./components/feedback/feedback";
 export {
-  Field, FieldLabel, FieldDescription, FieldError,
-  type FieldProps, type FieldControlProps, type FieldLabelProps, type FieldDescriptionProps, type FieldErrorProps,
+  Field,
+  FieldLabel,
+  FieldDescription,
+  FieldError,
+  type FieldProps,
+  type FieldControlProps,
+  type FieldLabelProps,
+  type FieldDescriptionProps,
+  type FieldErrorProps,
 } from "./components/field/field";
+export { Textarea, type TextareaProps } from "./components/textarea/textarea";
+export { Skeleton, type SkeletonProps } from "./components/skeleton/skeleton";
+export { Separator, type SeparatorProps } from "./components/separator/separator";
+export {
+  Tabs,
+  type TabsProps,
+  TabsList,
+  type TabsListProps,
+  TabsTrigger,
+  type TabsTriggerProps,
+  TabsContent,
+  type TabsContentProps,
+} from "./components/tabs/tabs";
+export {
+  TooltipProvider,
+  type TooltipProviderProps,
+  Tooltip,
+  type TooltipProps,
+  TooltipTrigger,
+  type TooltipTriggerProps,
+  TooltipContent,
+  type TooltipContentProps,
+} from "./components/tooltip/tooltip";
+export {
+  Popover,
+  type PopoverProps,
+  PopoverTrigger,
+  type PopoverTriggerProps,
+  PopoverClose,
+  type PopoverCloseProps,
+  PopoverContent,
+  type PopoverContentProps,
+} from "./components/popover/popover";
+export {
+  DropdownMenu,
+  type DropdownMenuProps,
+  DropdownMenuTrigger,
+  type DropdownMenuTriggerProps,
+  DropdownMenuContent,
+  type DropdownMenuContentProps,
+  DropdownMenuGroup,
+  type DropdownMenuGroupProps,
+  DropdownMenuLabel,
+  type DropdownMenuLabelProps,
+  DropdownMenuItem,
+  type DropdownMenuItemProps,
+  DropdownMenuCheckboxItem,
+  type DropdownMenuCheckboxItemProps,
+  DropdownMenuSeparator,
+  type DropdownMenuSeparatorProps,
+  DropdownMenuShortcut,
+  type DropdownMenuShortcutProps,
+} from "./components/dropdown-menu/dropdown-menu";
+export {
+  AlertDialog,
+  type AlertDialogProps,
+  AlertDialogTrigger,
+  type AlertDialogTriggerProps,
+  AlertDialogContent,
+  type AlertDialogContentProps,
+  AlertDialogHeader,
+  type AlertDialogHeaderProps,
+  AlertDialogTitle,
+  type AlertDialogTitleProps,
+  AlertDialogDescription,
+  type AlertDialogDescriptionProps,
+  AlertDialogFooter,
+  type AlertDialogFooterProps,
+  AlertDialogCancel,
+  type AlertDialogCancelProps,
+  AlertDialogAction,
+  type AlertDialogActionProps,
+} from "./components/alert-dialog/alert-dialog";

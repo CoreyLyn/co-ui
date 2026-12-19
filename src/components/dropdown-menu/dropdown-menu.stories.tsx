@@ -1,0 +1,86 @@
+import { settled } from "../../../.storybook/test-helpers";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, waitFor, screen } from "storybook/test";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuItem,
+  DropdownMenuCheckboxItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+} from "./dropdown-menu";
+import { Button } from "../../index";
+
+import { useState } from "react";
+export default { title: "Components/DropdownMenu" } satisfies Meta;
+export const AllStates: StoryObj = {
+  render: function Example() {
+    const [checked, setChecked] = useState(false);
+    return (
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger asChild>
+          <Button className="mx-auto mt-8 flex">更多操作</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>页面操作</DropdownMenuLabel>
+            <DropdownMenuItem>
+              复制链接<DropdownMenuShortcut>⌘ C</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem disabled>移动到</DropdownMenuItem>
+            <DropdownMenuItem>
+              重命名<DropdownMenuShortcut>F2</DropdownMenuShortcut>
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuCheckboxItem checked={checked} onCheckedChange={setChecked}>
+            显示摘要
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem variant="danger">删除页面</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button");
+    trigger.focus();
+    await userEvent.keyboard("{ArrowDown}");
+    const first = await screen.findByRole("menuitem", { name: /复制链接/ });
+    await waitFor(() => expect(first).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(screen.getByRole("menuitem", { name: /重命名/ })).toHaveFocus();
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(await screen.findByRole("menuitemcheckbox")).toBeChecked();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.click(trigger);
+    await settled(await screen.findByRole("menu"));
+  },
+};
+export const Dark: StoryObj = { ...AllStates, globals: { theme: "dark" } };
+
+export const Modal: StoryObj = {
+  render: () => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild><Button>页面操作</Button></DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>重命名</DropdownMenuItem>
+        <DropdownMenuItem variant="danger">删除</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button");
+    await userEvent.click(trigger);
+    await settled(await screen.findByRole("menu"));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await expect(screen.queryByRole("menu")).toBeNull();
+  },
+};

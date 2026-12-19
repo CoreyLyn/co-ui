@@ -3,7 +3,7 @@
 React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用共用同一套外观。
 
 - 设计值：颜色（浅色和深色两套）、字号、字重、圆角、间距、阴影，在 `theme.css` 里统一定义。
-- 组件：Button、IconButton、Field、Input、Select、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及交互组件 Dialog、Command（命令面板）、Toast。
+- 组件：Button、IconButton、Field、Input、Textarea、Select、Checkbox、Radio、Switch、Disclosure、EmptyState、Banner、Card、List / ListRow、PageHeader（标题和面包屑）、SectionTitle、Kbd、Badge、Icon，以及Skeleton、Separator，以及交互组件 Tabs、Tooltip、DropdownMenu、Popover、AlertDialog、Dialog、Command（命令面板）、Toast。
 - 组件里没有任何内置文字，按钮文字、读屏文字、占位文字都由使用者通过 props 传入。
 
 ## 接入
@@ -98,13 +98,21 @@ lucide 里没有的图标，按 `iconSpec` 的规范自己绘制：24 格画布�
 | --- | --- | --- |
 | 文字操作、开关式筛选 | `Button` | `aria-pressed` 表示持续选中，`aria-busy` 显示进度光标和虚线边框。需阻止重复提交时同时传 `disabled` |
 | 纯图标操作 | `IconButton` 包 `Icon` | 必传 `label`，同时用于读屏名称和 title。默认 ghost，另有 default、primary、danger。常规 28px，sm 24px |
+| 多行文本 | `Field` 配 `Textarea` | 用 rows 设置初始行数。只读仍可复制，校验错误交给 Field 关联 |
+| 删除等高风险确认 | `AlertDialog` | 避免手写行内确认或用普通 Dialog。提供标题和后果说明，Cancel 和 Action 用 asChild 包 Button，确认可用 danger。默认聚焦取消，Esc 关闭，点遮罩保留 |
+| 页内分组 | `Tabs` | 为 TabsList 提供名称，Trigger 与 Content 的 value 对应。左右键切换，跨页导航用链接 |
+| 图标按钮提示 | `Tooltip` | 在 TooltipProvider 下用 TooltipTrigger asChild 包 IconButton，保留 label 并设 nativeTitle={false}。快捷键用 Kbd，提示内不放交互控件 |
+| 更多操作 | `DropdownMenu` | 用 Group 和 Label 分组，CheckboxItem 表示开关，危险项用 variant="danger"。Shortcut 只展示按键，绑定由应用处理 |
+| 锚点旁的轻量面板 | `Popover` | 为 Content 提供可访问名称，交互控件放在面板内，Close asChild 包关闭按钮。强制确认用 AlertDialog |
+| 加载占位 | `Skeleton` | 用宽高类匹配预期内容，默认对读屏隐藏。加载状态由外层表达 |
+| 分隔内容 | `Separator` | 默认水平装饰线，语义分隔传 decorative={false}，竖线用 orientation="vertical" 并由父行提供高度 |
 | 单行输入、有限选项 | `Field` 配 `Input` 或 `Select` | 默认宽 200px，允许收缩。Select 的 className 作用于控件，wrapperClassName 控制外层布局 |
 | 多选、互斥单选、即时开关 | `Checkbox`、同名 `Radio`、`Switch` | 用可见标签关联控件，选项组用 fieldset 和 legend。保留原生 name、value 和 disabled 语义 |
 | 展开补充信息 | `Disclosure` | 第一个子元素用 DisclosureTrigger，后接 DisclosureContent。展开由原生 open 和 onToggle 管理 |
 | 空列表、持续提醒 | `EmptyState`、`Banner` | 用 title、description、actions 组合。默认 muted、warning，错误传 tone="danger"。需要播报时由应用选 role="status" 或紧急的 role="alert" |
 | 普通容器、行、计数 | `Card`、`List` 和 `ListRow`、`Badge` | 中性标签用 Badge 的 muted 变体，错误说明用 ListRowDescription 的 danger 色调 |
 | 页面层次 | `PageHeader`、`Breadcrumb`、`PageTitle`、`SectionTitle` | 页面布局和业务操作由使用者组合，保持标题层级 |
-| 需确认的操作、搜索、短暂反馈 | `Dialog`、`CommandDialog`、`toast` | 对话框长内容可内部滚动。快捷键用 Kbd，持续错误保留在字段或 Banner 中 |
+| 常规编辑、搜索、短暂反馈 | `Dialog`、`CommandDialog`、`toast` | 对话框长内容可内部滚动。快捷键用 Kbd，持续错误保留在字段或 Banner 中 |
 
 已有等价组件时，禁止手写原生控件来复制外观，也不要复制焦点环、硬编码颜色或使用 Tailwind 任意值。对于尚无等价语义的控件（如多行文本），保留原生语义并使用现有设计值。组件源码中的可见文案、占位文字和读屏名称都由调用方传入。业务文案与操作留在应用层。
 
