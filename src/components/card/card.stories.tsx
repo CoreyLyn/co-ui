@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 import { rgb } from "../../../.storybook/test-helpers";
-import { Card } from "./card";
+import { Button } from "../button/button";
+import { expectFocusRing } from "../../../.storybook/test-helpers";
+import { Card, CardTitle, CardHeader, CardDescription, CardContent, CardFooter } from "./card";
 
 const meta = {
   title: "Components/Card",
@@ -47,3 +49,28 @@ export const ClassNameOverride: Story = {
     await expect(getComputedStyle(canvas.getByText("Card content")).paddingTop).toBe("24px");
   },
 };
+
+export const Composed: Story = {
+  render: () => (
+    <div className="grid max-w-88 gap-4">
+      {(["default", "muted"] as const).map((tone, i) => (
+        <Card key={tone} tone={tone} className="p-4">
+          <CardHeader>
+            <CardTitle>{i ? "Archived pages" : "Published pages"}</CardTitle>
+            <CardDescription>{i ? "Hidden from the main list." : "Visible to everyone with access."}</CardDescription>
+          </CardHeader>
+          <CardContent className="text-lg font-semibold tabular-nums">{i ? 12 : 48} pages</CardContent>
+          <CardFooter>
+            <Button>{i ? "Browse archive" : "View pages"}</Button>
+          </CardFooter>
+        </Card>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getAllByRole("heading")).toHaveLength(2);
+    await userEvent.tab();
+    await expectFocusRing(canvas.getByRole("button", { name: "View pages" }));
+  },
+};
+export const ComposedDark: Story = { ...Composed, globals: { theme: "dark" } };
