@@ -5,3 +5,4 @@ storybook-static/
 .DS_Store
 .vitest-attachments/
 __screenshots__/
+/site/dist/
