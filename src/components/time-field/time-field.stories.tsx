@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, fn } from "storybook/test";
 import { TimeField } from "./time-field";
 export default { title: "Components/TimeField" } satisfies Meta;
 
@@ -44,5 +44,31 @@ export const Keyboard: StoryObj = {
       "aria-invalid",
       "true",
     );
+  },
+};
+
+const changed = fn();
+export const EditSegments: StoryObj = {
+  render: () => (
+    <TimeField hourLabel="小时" minuteLabel="分钟" defaultValue="09:30" onValueChange={changed} />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    changed.mockClear();
+    const hour = canvas.getByRole("spinbutton", { name: "小时" });
+    const minute = canvas.getByRole("spinbutton", { name: "分钟" });
+    await userEvent.click(hour);
+    await userEvent.keyboard("{Backspace}");
+    await expect(hour).toHaveValue("");
+    await expect(minute).toHaveValue("30");
+    await expect(changed).not.toHaveBeenCalled();
+    await userEvent.keyboard("12");
+    await expect(changed).toHaveBeenLastCalledWith("12:30");
+    await userEvent.click(minute);
+    await userEvent.keyboard("{Backspace}");
+    await expect(hour).toHaveValue("12");
+    await userEvent.click(hour);
+    await userEvent.keyboard("{Backspace}");
+    await expect(changed).toHaveBeenLastCalledWith("");
+    await expect(changed).toHaveBeenCalledTimes(2);
   },
 };

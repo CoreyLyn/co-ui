@@ -5,8 +5,9 @@ export default function Example() {
       locale="zh-CN"
       previousMonthLabel="上个月"
       nextMonthLabel="下个月"
-      aria-label="日期"
-      placeholder="选择日期"
+      aria-label="日期范围"
+      clearLabel="清除日期范围"
+      placeholder="选择起止日期"
     />
   );
 }

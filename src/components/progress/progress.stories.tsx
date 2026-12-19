@@ -22,6 +22,7 @@ function Grid() {
 
 const play: Story["play"] = async ({ canvas }) => {
   const bar = canvas.getByRole("progressbar", { name: "Importing" });
+  await expect(bar.getBoundingClientRect().width).toBeGreaterThan(0);
   await expect(bar).toHaveAttribute("aria-valuemax", "20");
   await expect(bar).toHaveAttribute("aria-valuenow", "13");
   await expect(canvas.getByRole("progressbar", { name: "Preparing" })).not.toHaveAttribute("aria-valuenow");

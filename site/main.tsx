@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Blocks,
@@ -93,12 +93,51 @@ function Navigation({ hash, close }: { hash: string; close?: () => void }) {
     </nav>
   );
 }
+function preference(key: string) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function savePreference(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // 禁用存储时仍允许在当前页面切换。
+  }
+}
+
+function focusTitle() {
+  const title = document.querySelector("main h1");
+  if (title instanceof HTMLElement) {
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }
+}
+
 function App() {
   const [hash, navigate] = useState(location.hash || "#/");
   const [menu, showMenu] = useState(false);
   const [search, showSearch] = useState(false);
-  const [dark, setDark] = useState(matchMedia("(prefers-color-scheme: dark)").matches);
-  const [accent, setAccent] = useState("梅红 Plum");
+  const [dark, setDark] = useState(() => {
+    const theme = preference("co-ui.theme");
+    return theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  });
+  const [accent, setAccent] = useState(() => {
+    const saved = preference("co-ui.accent");
+    return Object.keys(accents).find((name) => name === saved) ?? "梅红 Plum";
+  });
+  const previousHash = useRef(hash);
+  const leavingDialog = useRef(false);
+  function onCloseAutoFocus(event: Event) {
+    if (leavingDialog.current) {
+      leavingDialog.current = false;
+      event.preventDefault();
+      focusTitle();
+    }
+  }
   useEffect(() => {
     const route = () => {
       navigate(location.hash || "#/");
@@ -108,7 +147,7 @@ function App() {
     const key = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        showMenu(false);
+        if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
         showSearch(true);
       }
     };
@@ -119,10 +158,17 @@ function App() {
       window.removeEventListener("keydown", key);
     };
   }, []);
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = dark ? "dark" : "light";
+    for (const [key, value] of Object.entries(accents[accent as keyof typeof accents]))
+      root.style.setProperty(key, value);
+  }, [dark, accent]);
   useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-  }, [dark]);
-  useEffect(() => {
+    if (previousHash.current !== hash) {
+      previousHash.current = hash;
+      focusTitle();
+    }
     document.title = (pages.find((p) => p.href === hash)?.name ?? "Home") + " · co-ui";
     if (component) document.querySelector("aside a[aria-current]")?.scrollIntoView({ block: "nearest" });
     else document.querySelector("aside [data-slot=scroll-area-viewport]")?.scrollTo(0, 0);
@@ -166,8 +212,7 @@ function App() {
                   key={name}
                   onSelect={() => {
                     setAccent(name);
-                    for (const [key, value] of Object.entries(colors))
-                      document.documentElement.style.setProperty(key, value);
+                    savePreference("co-ui.accent", name);
                   }}
                 >
                   <span
@@ -182,7 +227,14 @@ function App() {
           </DropdownMenu>
           <Tooltip>
             <TooltipTrigger asChild>
-              <IconButton label={themeLabel} nativeTitle={false} onClick={() => setDark(!dark)}>
+              <IconButton
+                label={themeLabel}
+                nativeTitle={false}
+                onClick={() => {
+                  setDark(!dark);
+                  savePreference("co-ui.theme", dark ? "light" : "dark");
+                }}
+              >
                 <Icon icon={dark ? Sun : Moon} />
               </IconButton>
             </TooltipTrigger>
@@ -204,13 +256,16 @@ function App() {
         </ScrollArea>
       </aside>
       <Drawer open={menu} onOpenChange={showMenu}>
-        <DrawerContent side="left" closeLabel="关闭导航">
+        <DrawerContent onCloseAutoFocus={onCloseAutoFocus} side="left" closeLabel="关闭导航">
           <DrawerHeader>
             <DrawerTitle>co-ui</DrawerTitle>
             <DrawerDescription>文档导航</DrawerDescription>
           </DrawerHeader>
           <DrawerBody>
-            <Navigation hash={hash} close={() => showMenu(false)} />
+            <Navigation hash={hash} close={() => {
+              leavingDialog.current = true;
+              showMenu(false);
+            }} />
           </DrawerBody>
         </DrawerContent>
       </Drawer>
@@ -229,7 +284,7 @@ function App() {
           )}
         </div>
       </main>
-      <CommandDialog label="搜索文档" open={search} onOpenChange={showSearch}>
+      <CommandDialog onCloseAutoFocus={onCloseAutoFocus} label="搜索文档" open={search} onOpenChange={showSearch}>
         <CommandInput placeholder="输入组件、中文名或分组…" />
         <CommandList>
           {pages.map((p) => (
@@ -238,6 +293,7 @@ function App() {
               value={p.name}
               keywords={[p.title, p.group]}
               onSelect={() => {
+                leavingDialog.current = true;
                 showSearch(false);
                 location.hash = p.href;
               }}

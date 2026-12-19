@@ -36,3 +36,12 @@ export const Keyboard: StoryObj = {
     await expect(canvas.getByRole("textbox", { name: "禁用" })).toBeDisabled();
   },
 };
+
+export const Overwrite: StoryObj = {
+  render: () => <InputOTP aria-label="验证码" defaultValue="123456" />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText("3"));
+    await userEvent.keyboard("98");
+    await expect(canvas.getByRole("textbox", { name: "验证码" })).toHaveValue("129856");
+  },
+};

@@ -53,17 +53,19 @@ export function InputOTP({
         onSelect={(e) => move(e.currentTarget.selectionStart ?? 0)}
         onChange={(e) => {
           const el = e.currentTarget;
-          update(digits(el.value), digits(el.value.slice(0, el.selectionStart ?? 0)).length);
+          const caret = digits(el.value.slice(0, el.selectionStart ?? 0)).length;
+          // 原生输入会插入并右移尾部数字。按格覆盖时跳过被挤到光标右边的旧数字。
+          const raw = el.value.replace(/\D/g, "");
+          const inserted = Math.max(0, raw.length - code.length);
+          update(digits(raw.slice(0, caret) + raw.slice(caret + inserted)), caret);
         }}
         onPaste={(e) => {
           e.preventDefault();
           const part = digits(e.clipboardData.getData("text"));
           if (!part) return;
           const start = part.length === length ? 0 : (e.currentTarget.selectionStart ?? 0);
-          update(
-            digits(code.slice(0, start) + part + code.slice(e.currentTarget.selectionEnd ?? start)),
-            Math.min(start + part.length, length),
-          );
+          const end = Math.max(start + part.length, e.currentTarget.selectionEnd ?? start);
+          update(digits(code.slice(0, start) + part + code.slice(end)), Math.min(start + part.length, length));
         }}
       />
       {Array.from({ length }, (_, i) => (

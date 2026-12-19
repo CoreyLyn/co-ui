@@ -25,11 +25,21 @@ export function TimeField({
   const [local, set] = useState(defaultValue);
   const time = value ?? local;
   const [draft, edit] = useState<{ index: number; text: string }>();
-  const parts = time.split(separator);
+  // 缺一段时只保留编辑草稿，避免提交不完整的时间。
+  const [partial, setPartial] = useState<{ base: string; parts: string[] }>();
+  if (partial && partial.base !== time) setPartial(undefined);
+  const incomplete = partial?.base === time;
+  const parts = incomplete ? partial.parts : time.split(separator);
   function commit(index: number, n: number) {
-    const next = [0, 1]
-      .map((i) => (i === index ? String(n).padStart(2, "0") : parts[i] || "00"))
-      .join(separator);
+    const filled = String(n).padStart(2, "0");
+    const other = parts[1 - index] ?? "00";
+    const pair = index === 0 ? [filled, other] : [other, filled];
+    if (incomplete && !other) {
+      setPartial({ base: time, parts: pair });
+      return;
+    }
+    setPartial(undefined);
+    const next = pair.map((part) => part || "00").join(separator);
     if (value === undefined) set(next);
     onValueChange?.(next);
   }
@@ -58,6 +68,13 @@ export function TimeField({
           const text = e.target.value;
           if (!text) {
             edit(undefined);
+            if (parts[1 - index]) {
+              const remaining = [...parts];
+              remaining[index] = "";
+              setPartial({ base: time, parts: remaining });
+              return;
+            }
+            setPartial(undefined);
             if (value === undefined) set("");
             onValueChange?.("");
             return;
@@ -100,7 +117,7 @@ export function TimeField({
       {segment(0, hourLabel, 23)}
       <span aria-hidden="true">{separator}</span>
       {segment(1, minuteLabel, 59)}
-      {name && <input type="hidden" name={name} value={time} disabled={props.disabled} />}
+      {name && <input type="hidden" name={name} value={incomplete ? "" : time} disabled={props.disabled} />}
     </InputGroup>
   );
 }
