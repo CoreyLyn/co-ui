@@ -1,16 +1,74 @@
-import { type ComponentProps } from "react";
+import { Button } from "../button/button";
+import { useState, type ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 export type TextDiffSegment = { kind: "equal" | "add" | "remove"; text: string };
 
+type Source =
+  | { segments: readonly TextDiffSegment[]; before?: never; after?: never }
+  | { before: string; after: string; segments?: never };
+export type TextDiffHunk = Source & {
+  id: string;
+  /** 提供时由调用方控制审批状态。 */
+  status?: "pending" | "accepted" | "rejected";
+};
+type Approval = {
+  interactive: true;
+  hunks: readonly TextDiffHunk[];
+  segments?: never;
+  before?: never;
+  after?: never;
+  onAccept?: (id: string) => void;
+  onReject?: (id: string) => void;
+  acceptLabel: string;
+  rejectLabel: string;
+  acceptedLabel: string;
+  rejectedLabel: string;
+};
 export type TextDiffProps = Omit<ComponentProps<"div">, "children"> & { mode?: "inline" | "lines" } & (
-    | {
-        /** 按显示顺序提供片段，与 before、after 二选一。 */
-        segments: readonly TextDiffSegment[];
-        before?: never;
-        after?: never;
-      }
-    | { before: string; after: string; segments?: never }
+    (Source & { interactive?: false }) | Approval
   );
+
+function Review({
+  hunk,
+  mode,
+  actions,
+}: {
+  hunk: TextDiffHunk;
+  mode: TextDiffProps["mode"];
+  actions: Approval;
+}) {
+  const [local, set] = useState<TextDiffHunk["status"]>("pending");
+  const status = hunk.status ?? local;
+  function decide(accept: boolean) {
+    if (hunk.status === undefined) set(accept ? "accepted" : "rejected");
+    const callback = accept ? actions.onAccept : actions.onReject;
+    callback?.(hunk.id);
+  }
+  return (
+    <div data-slot="text-diff-hunk" data-state={status} className="flex flex-col gap-2">
+      <TextDiff
+        mode={mode}
+        {...(hunk.segments ? { segments: hunk.segments } : { before: hunk.before, after: hunk.after })}
+      />
+      <div className="flex items-center justify-end gap-2 text-sm" aria-live="polite">
+        {status === "pending" ? (
+          <>
+            <Button type="button" size="sm" onClick={() => decide(false)}>
+              {actions.rejectLabel}
+            </Button>
+            <Button type="button" size="sm" variant="primary" onClick={() => decide(true)}>
+              {actions.acceptLabel}
+            </Button>
+          </>
+        ) : (
+          <span className={status === "accepted" ? "text-success" : "text-danger"}>
+            {status === "accepted" ? actions.acceptedLabel : actions.rejectedLabel}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
 function lines(text: string) {
   return text.match(/[^\n]*\n|[^\n]+$/g) ?? [];
 }
@@ -62,12 +120,51 @@ function diff(before: string, after: string, mode: TextDiffProps["mode"]) {
   push("equal", a.slice(m).join(""));
   return out;
 }
-export function TextDiff({ mode = "inline", segments, before, after, className, ...props }: TextDiffProps) {
+export function TextDiff(input: TextDiffProps) {
+  if (input.interactive) {
+    const {
+      interactive,
+      hunks,
+      mode,
+      className,
+      onAccept,
+      onReject,
+      acceptLabel,
+      rejectLabel,
+      acceptedLabel,
+      rejectedLabel,
+      ...rest
+    } = input;
+    const actions = {
+      interactive,
+      hunks,
+      onAccept,
+      onReject,
+      acceptLabel,
+      rejectLabel,
+      acceptedLabel,
+      rejectedLabel,
+    } as const;
+    return (
+      <div {...rest} data-slot="text-diff" className={cn("flex flex-col gap-4", className)}>
+        {hunks.map((hunk) => (
+          <Review
+            key={JSON.stringify([hunk.id, hunk.before, hunk.after, hunk.segments])}
+            hunk={hunk}
+            mode={mode}
+            actions={actions}
+          />
+        ))}
+      </div>
+    );
+  }
+  const { mode = "inline", segments, before, after, className, interactive, ...props } = input;
   const rows = mode === "lines";
   const parts = segments ?? diff(before, after, mode);
   return (
     <div
       data-slot="text-diff"
+      data-interactive={interactive}
       className={cn(
         "wrap-anywhere whitespace-pre-wrap text-fg",
         rows ? "overflow-hidden rounded-lg border border-line font-mono text-sm" : "text-md leading-6",

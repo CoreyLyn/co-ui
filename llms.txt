@@ -72,8 +72,8 @@ Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 
 - Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerBody · 抽屉
 - Popover, PopoverTrigger, PopoverClose, PopoverContent · 弹出面板
 - TooltipProvider, Tooltip, TooltipTrigger, TooltipContent · 工具提示
-- DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuShortcut · 下拉菜单
-- ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuSeparator, ContextMenuShortcut · 右键菜单
+- DropdownMenu, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuShortcut · 下拉菜单
+- ContextMenu, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuSeparator, ContextMenuShortcut · 右键菜单
 - Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandItem, CommandItemTitle, CommandItemDescription, CommandShortcut · 命令面板
 - Toaster, toast · 消息提示
 
@@ -113,6 +113,10 @@ Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 
 - TimelineItem, Timeline, TimelineHeader, TimelineTitle, TimelineMeta, TimelineBody · 时间线
 - Reasoning, ReasoningTrigger, ReasoningContent · 折叠说明
 - StatCard, StatCardValue, StatCardTrend, StatCardLabel, StatCardDescription · 指标卡
+- HoverCard, HoverCardTrigger, HoverCardContent · 悬停预览
+- SegmentedControl, SegmentedControlItem · 分段选择
+- CodeBlock · 代码块
+- ThinkingIndicator · 思考指示
 - TextDiff · 文本差异
 - TerminalStream, TerminalStreamLine · 终端输出
 - TreeItem, Tree · 树形视图

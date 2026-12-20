@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { screen, expect, waitFor, fireEvent } from "storybook/test";
 import { Button } from "../button/button";
+import Nested from "../../../site/examples/ContextMenu";
+import { screen, expect, waitFor, fireEvent } from "storybook/test";
+
 import {
   ContextMenu,
   ContextMenuTrigger,
@@ -73,3 +75,21 @@ export const Keyboard: Story = {
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   },
 };
+
+export const Submenu: StoryObj = {
+  render: () => <Nested />,
+  play: async ({ canvas, userEvent }) => {
+    await openMenu(canvas.getByRole("button"));
+    const trigger = await screen.findByRole("menuitem", { name: "移动到" });
+    await userEvent.keyboard("{End}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard("{ArrowRight}");
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "工作区" })).toHaveFocus());
+    await userEvent.keyboard("{ArrowLeft}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await waitFor(() => expect(screen.queryByRole("menuitem", { name: "工作区" })).toBeNull());
+    await userEvent.keyboard("{ArrowRight}");
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "工作区" })).toHaveFocus());
+  },
+};
+export const SubmenuDark: StoryObj = { ...Submenu, globals: { theme: "dark" } };

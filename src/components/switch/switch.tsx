@@ -26,7 +26,7 @@ export function Switch({ size = "md", className, ...props }: SwitchProps) {
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          "pointer-events-none block rounded-full bg-canvas transition-transform state-checked:bg-accent-fg",
+          "pointer-events-none block rounded-full bg-canvas transition-transform duration-spring ease-spring state-checked:bg-accent-fg",
           {
             sm: "size-2.5 state-checked:translate-x-2.5",
             md: "size-3 state-checked:translate-x-3",

@@ -613,6 +613,11 @@ export default function WorkspaceExplorer() {
 --shadow-surface: 0 1px 4px var(--color-shadow)
 --shadow-dialog: 0 24px 72px var(--color-shadow)
 --blur-xs: 4px
+--co-ease-spring: cubic-bezier(0.22, 1, 0.36, 1)
+--co-ease-pop: cubic-bezier(0.2, 0.9, 0.3, 1.08)
+--ease-spring: var(--co-ease-spring)
+--ease-pop: var(--co-ease-pop)
+--duration-spring: 280ms
 --duration-fast: 100ms
 --duration-normal: 150ms
 --duration-slow: 220ms
@@ -3192,12 +3197,18 @@ Esc → 关闭提示
 
 ### DropdownMenu · 下拉菜单
 从触发按钮展开操作列表。
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuShortcut } from "co-ui";
+import { DropdownMenu, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuShortcut } from "co-ui";
 Anatomy
 <DropdownMenu>
   <DropdownMenuTrigger />
   <DropdownMenuContent>
     <DropdownMenuItem />
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger />
+      <DropdownMenuSubContent>
+        <DropdownMenuItem />
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>
   </DropdownMenuContent>
 </DropdownMenu>
 示例
@@ -3207,17 +3218,28 @@ import {
   Button,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
   toast,
 } from "co-ui";
 export default function Example() {
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button>更多操作</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem onSelect={() => toast("已归档")}>归档</DropdownMenuItem>
         <DropdownMenuItem onSelect={() => toast("已收藏")}>收藏</DropdownMenuItem>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>移动到</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem>工作区</DropdownMenuItem>
+            <DropdownMenuItem>个人收藏</DropdownMenuItem>
+            <DropdownMenuItem>归档目录</DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -3232,6 +3254,50 @@ export default function Example() {
 - onOpenChange?: ((open: boolean) => void) 展开状态变化
 - modal?: boolean
 - children?: ReactNode 子内容
+
+#### DropdownMenuSub · data-slot: dropdown-menu-sub
+- open?: boolean 受控打开状态
+- defaultOpen?: boolean 初始打开状态
+- onOpenChange?: ((open: boolean) => void) 打开状态变化回调
+- children?: ReactNode 子内容
+
+#### DropdownMenuSubTrigger · data-slot: dropdown-menu-sub-trigger
+- textValue?: string
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### DropdownMenuSubContent · data-slot: dropdown-menu-sub-content
+- onEscapeKeyDown?: ((event: KeyboardEvent) => void)
+- onPointerDownOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void)
+- onFocusOutside?: ((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void)
+- onInteractOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void)
+- loop?: boolean Whether keyboard navigation should loop around
+- sideOffset?: number
+- align?: ("end" | "start") Controls the direction the subcontent appears from its anchor menu item
+Default: start
+- alignOffset?: number
+- arrowPadding?: number
+- avoidCollisions?: boolean
+- collisionBoundary?: (Element | null) | null)[]
+- collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>
+- sticky?: ("partial" | "always")
+- hideWhenDetached?: boolean
+- updatePositionStrategy?: ("always" | "optimized")
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
 
 #### DropdownMenuTrigger · data-slot: dropdown-menu-trigger
 - className?: string 追加样式
@@ -3335,18 +3401,25 @@ controlling animation with React animation libraries.
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
-Tab → 在可操作项之间移动
-Esc → 关闭浮层并恢复焦点
-Enter → 激活当前操作
+Enter Space → 打开菜单或激活当前操作
+↑ ↓ → 移动焦点
+→ ← → 打开子菜单或返回上一级
+Esc → 关闭菜单
 
 ### ContextMenu · 右键菜单
 右键或长按目标打开关联操作。
-import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuSeparator, ContextMenuShortcut } from "co-ui";
+import { ContextMenu, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuSeparator, ContextMenuShortcut } from "co-ui";
 Anatomy
 <ContextMenu>
   <ContextMenuTrigger />
   <ContextMenuContent>
     <ContextMenuItem />
+    <ContextMenuSub>
+      <ContextMenuSubTrigger />
+      <ContextMenuSubContent>
+        <ContextMenuItem />
+      </ContextMenuSubContent>
+    </ContextMenuSub>
   </ContextMenuContent>
 </ContextMenu>
 示例
@@ -3356,16 +3429,27 @@ import {
   Button,
   ContextMenuContent,
   ContextMenuItem,
+  ContextMenuSub,
+  ContextMenuSubTrigger,
+  ContextMenuSubContent,
   toast,
 } from "co-ui";
 export default function Example() {
   return (
-    <ContextMenu>
+    <ContextMenu modal={false}>
       <ContextMenuTrigger asChild>
         <Button onClick={() => toast("已收藏")}>点击收藏，右键查看更多</Button>
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem onSelect={() => toast("已收藏")}>收藏</ContextMenuItem>
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>移动到</ContextMenuSubTrigger>
+          <ContextMenuSubContent>
+            <ContextMenuItem>工作区</ContextMenuItem>
+            <ContextMenuItem>个人收藏</ContextMenuItem>
+            <ContextMenuItem>归档目录</ContextMenuItem>
+          </ContextMenuSubContent>
+        </ContextMenuSub>
       </ContextMenuContent>
     </ContextMenu>
   );
@@ -3379,6 +3463,50 @@ export default function Example() {
 - dir?: ("rtl" | "ltr")
 - modal?: boolean
 - children?: ReactNode 子内容
+
+#### ContextMenuSub · data-slot: context-menu-sub
+- open?: boolean 受控打开状态
+- defaultOpen?: boolean 初始打开状态
+- onOpenChange?: ((open: boolean) => void) 打开状态变化回调
+- children?: ReactNode 子内容
+
+#### ContextMenuSubTrigger · data-slot: context-menu-sub-trigger
+- textValue?: string
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- asChild?: boolean 将行为交给唯一子元素
+
+#### ContextMenuSubContent · data-slot: context-menu-sub-content
+- onEscapeKeyDown?: ((event: KeyboardEvent) => void)
+- onPointerDownOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void)
+- onFocusOutside?: ((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void)
+- onInteractOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void)
+- loop?: boolean Whether keyboard navigation should loop around
+- sideOffset?: number
+- align?: ("end" | "start") Controls the direction the subcontent appears from its anchor menu item
+Default: start
+- alignOffset?: number
+- arrowPadding?: number
+- avoidCollisions?: boolean
+- collisionBoundary?: (Element | null) | null)[]
+- collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>
+- sticky?: ("partial" | "always")
+- hideWhenDetached?: boolean
+- updatePositionStrategy?: ("always" | "optimized")
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
 
 #### ContextMenuTrigger · data-slot: context-menu-trigger
 - disabled?: boolean 禁用控件
@@ -3481,6 +3609,7 @@ controlling animation with React animation libraries.
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
 Shift F10 → 打开上下文菜单
+→ ← → 打开子菜单或返回上一级
 Esc → 关闭菜单
 
 ### Command · 命令面板
@@ -5230,8 +5359,225 @@ export default function Example() {
 - children?: ReactNode 子内容
 无 → 只读指标，注明计量单位
 
+### HoverCard · 悬停预览
+悬停或聚焦链接时展示补充内容。
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "co-ui";
+Anatomy
+<HoverCard>
+  <HoverCardTrigger />
+  <HoverCardContent />
+</HoverCard>
+示例
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "co-ui";
+export default function Example() {
+  return (
+    <HoverCard>
+      <HoverCardTrigger className="text-accent-strong underline" href="#overview">
+        查看发布摘要
+      </HoverCardTrigger>
+      <HoverCardContent align="start">
+        <strong>十二月更新</strong>
+        <span className="text-fg-muted">支持逐段审核改动，新增代码行高亮和多种处理状态。</span>
+        <span className="text-sm text-fg-muted">更新于 12 月 20 日</span>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### HoverCard · data-slot: hover-card
+- open?: boolean 受控打开状态
+- defaultOpen?: boolean 初始打开状态
+- onOpenChange?: ((open: boolean) => void) 打开状态变化回调
+- openDelay?: number
+- closeDelay?: number
+- children?: ReactNode 子内容
+
+#### HoverCardTrigger · data-slot: hover-card-trigger
+- className?: string 追加样式
+- href?: string
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+
+#### HoverCardContent · data-slot: hover-card-content
+- forceMount?: true Used to force mounting when more control is needed. Useful when
+controlling animation with React animation libraries.
+- onEscapeKeyDown?: ((event: KeyboardEvent) => void) Event handler called when the escape key is down.
+Can be prevented.
+- onPointerDownOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void) Event handler called when the a `pointerdown` event happens outside of the `HoverCard`.
+Can be prevented.
+- onFocusOutside?: ((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void) Event handler called when the focus moves outside of the `HoverCard`.
+Can be prevented.
+- onInteractOutside?: ((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void) Event handler called when an interaction happens outside the `HoverCard`.
+Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+Can be prevented.
+- side?: "top" | "right" | "bottom" | "left"
+- sideOffset?: number
+- align?: "end" | "center" | "start"
+- alignOffset?: number
+- arrowPadding?: number
+- avoidCollisions?: boolean
+- collisionBoundary?: (Element | null) | null)[]
+- collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>
+- sticky?: ("partial" | "always")
+- hideWhenDetached?: boolean
+- updatePositionStrategy?: ("always" | "optimized")
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean 将行为交给唯一子元素
+Tab → 聚焦链接打开预览
+
+### SegmentedControl · 分段选择
+在一组互斥选项间移动高亮。
+import { SegmentedControl, SegmentedControlItem } from "co-ui";
+Anatomy
+<SegmentedControl>
+  <SegmentedControlItem />
+</SegmentedControl>
+示例
+import { SegmentedControl, SegmentedControlItem } from "co-ui";
+export default function Example() {
+  return (
+    <div className="flex flex-col items-start gap-4">
+      {(["sm", "md", "lg"] as const).map((size, i) => (
+        <SegmentedControl
+          key={size}
+          aria-label={size}
+          size={size}
+          fullWidth={size === "lg"}
+          defaultValue={String(i)}
+        >
+          <SegmentedControlItem value="0">全部</SegmentedControlItem>
+          <SegmentedControlItem value="1">处理中</SegmentedControlItem>
+          <SegmentedControlItem value="2">已完成</SegmentedControlItem>
+        </SegmentedControl>
+      ))}
+    </div>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### SegmentedControl · data-slot: segmented-control, segmented-indicator
+- form?: string
+- dir?: ("rtl" | "ltr")
+- loop?: boolean
+- onValueChange?: ((value: string) => void) 值变化回调
+- size?: "sm" | "md" | "lg" = "md" 尺寸
+- fullWidth?: boolean
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- required?: boolean 必填
+- value?: string | null 受控值
+- defaultValue?: string 初始值
+
+#### SegmentedControlItem · data-slot: segmented-control-item
+- value: string 受控值
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- checked?: boolean 选中状态
+- disabled?: boolean 禁用控件
+- required?: boolean 必填
+- asChild?: boolean 将行为交给唯一子元素
+← → Home End → 切换选项
+
+### CodeBlock · 代码块
+用行号和高亮行标示重点，传入复制文案启用复制。
+import { CodeBlock } from "co-ui";
+Anatomy
+<CodeBlock />
+示例
+import { CodeBlock } from "co-ui";
+export default function Example() {
+  return (
+    <CodeBlock
+      filename="settings.ts"
+      language="TypeScript"
+      showLineNumbers
+      highlightLines={[2, 3]}
+      copyLabel="复制代码"
+      copiedLabel="已复制"
+      code={`export const settings = {
+  cache: true,
+  limit: 20,
+  delay: 250,
+}`}
+    />
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### CodeBlock · data-slot: code-block, code-block-header, code-block-pre, code-block-line
+- code: string
+- filename?: string
+- language?: string
+- showLineNumbers?: boolean
+- highlightLines?: readonly number[] 从 1 开始的高亮行号。
+- copyLabel?: string 提供复制按钮名称后显示复制操作。
+- copiedLabel?: string
+- onCopyError?: ((error: unknown) => void)
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+Enter Space → 复制代码
+
+### ThinkingIndicator · 思考指示
+用文字和静态或动态标识展示处理状态。
+import { ThinkingIndicator } from "co-ui";
+Anatomy
+<ThinkingIndicator />
+示例
+import { ThinkingIndicator } from "co-ui";
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <ThinkingIndicator>正在分析请求</ThinkingIndicator>
+      <ThinkingIndicator variant="bars">整理参考资料</ThinkingIndicator>
+      <ThinkingIndicator variant="pulse">检查变更</ThinkingIndicator>
+      <ThinkingIndicator variant="dots" size="sm">
+        准备摘要
+      </ThinkingIndicator>
+    </div>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### ThinkingIndicator · data-slot: thinking-indicator, thinking-pulse, thinking-text
+- variant?: "shimmer" | "bars" | "pulse" | "dots" = "shimmer" 外观变体
+- size?: "sm" | "md" = "md" 尺寸
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+无 → 只读状态
+
 ### TextDiff · 文本差异
-传入原文与改稿，或按顺序提供 equal、add、remove 片段。
+传入原文与改稿或片段。开启 interactive 后按 hunks 逐段审批，提供 status 时由外部更新状态。
 import { TextDiff } from "co-ui";
 Anatomy
 <TextDiff />
@@ -5254,6 +5600,19 @@ export default function Example() {
         before={"export const options = {\n  interval: 86400,\n  history: true\n}"}
         after={"export const options = {\n  interval: 3600,\n  history: true\n}"}
       />
+      <TextDiff
+        interactive
+        mode="lines"
+        acceptLabel="接受"
+        rejectLabel="拒绝"
+        acceptedLabel="已接受"
+        rejectedLabel="已拒绝"
+        hunks={[
+          { id: "cache", before: "cache: false", after: "cache: true" },
+          { id: "limit", before: "limit: 10", after: "limit: 20" },
+          { id: "delay", before: "delay: 500", after: "delay: 250" },
+        ]}
+      />
     </div>
   );
 }
@@ -5261,16 +5620,24 @@ export default function Example() {
 使用建议 · 提供可访问名称，不要移除键盘焦点环。
 
 #### TextDiff · data-slot: text-diff
-- mode?: "inline" | "lines" = "inline"
-- segments?: readonly TextDiffSegment[] 按显示顺序提供片段，与 before、after 二选一。
+- mode?: "inline" | "lines"
+- segments?: readonly TextDiffSegment[]
+- interactive?: false | true
 - before?: string
 - after?: string
+- hunks?: readonly TextDiffHunk[]
+- onAccept?: ((id: string) => void)
+- onReject?: ((id: string) => void)
+- acceptLabel?: string
+- rejectLabel?: string
+- acceptedLabel?: string
+- rejectedLabel?: string
 - className?: string 追加样式
 - aria-busy?: (boolean | "true" | "false") 标记正在更新
 - aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
-无 → 静态差异，由外部控件切换模式
+Enter Space → 审批模式下接受或拒绝当前变化段
 
 ### TerminalStream · 终端输出
 逐行追加日志，使用可辨认的文字说明级别。

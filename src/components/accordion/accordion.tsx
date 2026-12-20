@@ -55,9 +55,11 @@ export function AccordionContent({ children, className, ...props }: AccordionCon
     <Primitive.Content
       {...props}
       data-slot="accordion-content"
-      className={cn("overflow-hidden px-2 text-fg-muted", className)}
+      className={cn("grid px-2 text-fg-muted", className)}
     >
-      <div className="pb-3">{children}</div>
+      <div className="co-fold">
+        <div className="pb-3">{children}</div>
+      </div>
     </Primitive.Content>
   );
 }

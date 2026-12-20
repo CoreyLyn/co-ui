@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn";
 import { DropdownMenu as Primitive } from "radix-ui";
 import { floatingPanel, menuItem } from "../../lib/panels";
 import { Icon } from "../icon/icon";
-import { Check, Minus } from "lucide-react";
+import { Check, Minus, ChevronRight } from "lucide-react";
 
 export type DropdownMenuProps = ComponentProps<typeof Primitive.Root>;
 
@@ -51,9 +51,17 @@ export function DropdownMenuLabel({ className, ...props }: DropdownMenuLabelProp
   );
 }
 
-export type DropdownMenuItemProps = ComponentProps<typeof Primitive.Item> & { tone?: "default" | "danger"; variant?: "default" | "danger" };
+export type DropdownMenuItemProps = ComponentProps<typeof Primitive.Item> & {
+  tone?: "default" | "danger";
+  variant?: "default" | "danger";
+};
 
-export function DropdownMenuItem({ className, variant, tone = variant ?? "default", ...props }: DropdownMenuItemProps) {
+export function DropdownMenuItem({
+  className,
+  variant,
+  tone = variant ?? "default",
+  ...props
+}: DropdownMenuItemProps) {
   return (
     <Primitive.Item
       data-slot="dropdown-menu-item"
@@ -103,5 +111,37 @@ export function DropdownMenuShortcut({ className, ...props }: DropdownMenuShortc
       className={cn("ml-auto pl-4 text-sm text-fg-muted", className)}
       {...props}
     />
+  );
+}
+
+export type DropdownMenuSubProps = ComponentProps<typeof Primitive.Sub>;
+export function DropdownMenuSub(props: DropdownMenuSubProps) {
+  return <Primitive.Sub data-slot="dropdown-menu-sub" {...props} />;
+}
+export type DropdownMenuSubTriggerProps = ComponentProps<typeof Primitive.SubTrigger>;
+export function DropdownMenuSubTrigger({ children, className, ...props }: DropdownMenuSubTriggerProps) {
+  return (
+    <Primitive.SubTrigger
+      data-slot="dropdown-menu-sub-trigger"
+      className={cn(menuItem, "aria-expanded:bg-selected", className)}
+      {...props}
+    >
+      {children}
+      <Icon icon={ChevronRight} className="ml-auto text-fg-muted" />
+    </Primitive.SubTrigger>
+  );
+}
+export type DropdownMenuSubContentProps = ComponentProps<typeof Primitive.SubContent>;
+export function DropdownMenuSubContent({ className, ...props }: DropdownMenuSubContentProps) {
+  return (
+    <Primitive.Portal>
+      <Primitive.SubContent
+        data-slot="dropdown-menu-sub-content"
+        collisionPadding={8}
+        sideOffset={4}
+        className={cn(floatingPanel, "min-w-48 p-1", className)}
+        {...props}
+      />
+    </Primitive.Portal>
   );
 }

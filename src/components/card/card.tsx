@@ -5,7 +5,7 @@ import { cn } from "../../lib/cn";
 export const cardVariants = cva("rounded-xl border px-3.5 py-2.5", {
   variants: {
     tone: {
-      default: "border-line bg-canvas",
+      default: "bg-canvas",
       muted: "border-transparent bg-surface",
       success: "border-success-line bg-success-soft text-success",
       info: "border-info-line bg-info-soft text-info",
