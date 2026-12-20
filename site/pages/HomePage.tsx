@@ -2,7 +2,6 @@ import { ScrollableTabsList } from "../components/ScrollableTabsList";
 import { useState } from "react";
 import { Bell, PanelsTopLeft, Layers, SlidersHorizontal, Keyboard, Bot, ArrowRight } from "lucide-react";
 import {
-  Badge,
   PageTitle,
   Surface,
   Snippet,
@@ -33,7 +32,8 @@ import {
   ProgressCircle,
 } from "../../src";
 import { catalog } from "../data/catalog";
-import { version } from "../../package.json";
+import { patterns } from "../data/patterns";
+import { devDependencies, version } from "../../package.json";
 import { ThemeControls } from "../components/ThemeControls";
 import { Grid } from "./ComponentsIndexPage";
 import Tasks from "../examples/Table";
@@ -158,31 +158,38 @@ function Desk() {
 export function Home() {
   return (
     <>
-      <div className="flex gap-2">
-        <Badge variant="accent">v{version}</Badge>
-        <Badge variant="muted">{catalog.length} 组件 · React 19 · Tailwind v4</Badge>
-      </div>
-      <PageTitle className="mt-4 text-2xl font-bold">为高密度桌面工作台而生的 React 组件库</PageTitle>
-      <p className="mt-2 text-fg-muted">
-        无需全局 Provider，原生双主题与纯 CSS 微交互。每个组件都附带可运行示例和 AI 可读的 API 参考。
-      </p>
-      <div className="my-5 flex flex-wrap items-center gap-2">
-        <Snippet className="max-w-full" code={install} copyLabel="复制安装命令" copiedLabel="已复制" />
-        <Button asChild variant="primary">
-          <a href="#/components">
-            浏览全部组件 <Icon icon={ArrowRight} />
-          </a>
-        </Button>
-        <Button asChild>
-          <a href="#/tokens">主题定制器</a>
-        </Button>
-        <Button asChild variant="ghost">
-          <a href="#/patterns">AI Agent 范式</a>
-        </Button>
-        <Button asChild variant="ghost">
-          <a href="#/ai">AI 协作</a>
-        </Button>
-      </div>
+      <header data-home-hero className="mb-7">
+        <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-fg-muted">
+          <span className="size-1.5 shrink-0 rounded-full bg-accent opacity-75" />
+          <span className="font-medium text-fg">v{version}</span>
+          <span className="border-l border-border pl-2 text-balance">
+            {catalog.length} 组件 · {patterns.length} AI 范式 · React {devDependencies.react.split(".")[0]} · Tailwind v{devDependencies.tailwindcss.split(".")[0]}
+          </span>
+        </div>
+        <PageTitle className="mt-4 text-balance">
+          为高密度桌面工作台而生的 <span className="whitespace-nowrap">React 组件库</span>
+        </PageTitle>
+        <p className="mt-3 text-fg-muted">
+          无需全局 Provider，原生双主题与纯 CSS 微交互。每个组件都附带可运行示例和 AI 可读的 API 参考。
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Button asChild variant="primary" size="lg">
+            <a href="#/components">
+              浏览全部组件 <Icon icon={ArrowRight} />
+            </a>
+          </Button>
+          <Button asChild variant="default" size="lg">
+            <a href="#/patterns">AI Agent 范式</a>
+          </Button>
+          <Snippet
+            className="h-9 w-full gap-1 rounded-md px-2 py-0 text-xs md:w-auto md:gap-2 md:px-3 md:text-sm"
+            symbol="$"
+            code={install}
+            copyLabel="复制安装命令"
+            copiedLabel="已复制"
+          />
+        </div>
+      </header>
       <Surface bordered className="p-4">
         <ThemeControls />
       </Surface>
