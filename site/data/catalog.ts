@@ -527,6 +527,14 @@ export const catalog = [
     ],
   },
   {
+    name: "DropdownMenuSub",
+    slug: "dropdown-menu-sub",
+    title: "下拉子菜单",
+    group: "浮层",
+    description: "点击打开菜单，在操作项上按右方向键进入下一层。",
+    props: [],
+  },
+  {
     name: "DropdownMenu",
     slug: "dropdown-menu",
     title: "下拉菜单",
@@ -537,6 +545,14 @@ export const catalog = [
       ["onOpenChange", "(open: boolean) => void", "—", "展开状态变化"],
       ["DropdownMenuItem.onSelect", "(event: Event) => void", "—", "选中操作"],
     ],
+  },
+  {
+    name: "ContextMenuSub",
+    slug: "context-menu-sub",
+    title: "右键子菜单",
+    group: "浮层",
+    description: "右键打开菜单，在操作项上按右方向键进入下一层。",
+    props: [],
   },
   {
     name: "ContextMenu",
@@ -874,6 +890,30 @@ export const catalog = [
     props: [],
   },
   {
+    name: "Sparkline",
+    slug: "sparkline",
+    title: "迷你趋势图",
+    description: "比较短期变化。用 label 描述趋势，开启 fill 添加渐变面积。",
+    group: "工作台",
+    props: [],
+  },
+  {
+    name: "SpanWaterfall",
+    slug: "span-waterfall",
+    title: "耗时瀑布图",
+    description: "以同一时间尺度比较并行任务，选择一行查看耗时。",
+    group: "工作台",
+    props: [],
+  },
+  {
+    name: "FileDropzone",
+    slug: "file-dropzone",
+    title: "文件投放与附件",
+    description: "拖入或选择文件，用 AttachmentList 和 AttachmentItem 管理附件。",
+    group: "工作台",
+    props: [],
+  },
+  {
     name: "CodeBlock",
     slug: "code-block",
     title: "代码块",
@@ -972,10 +1012,13 @@ export function keyboard(name: string): string[][] {
     ],
     StatusPill: [["无", "只读状态，使用文字区分含义"]],
     StatCard: [["无", "只读指标，注明计量单位"]],
-    HoverCard: [["Tab","聚焦链接打开预览"]],
-    SegmentedControl: [["← → Home End","切换选项"]],
-    CodeBlock: [["Enter Space","复制代码"]],
-    ThinkingIndicator: [["无","只读状态"]],
+    HoverCard: [["Tab", "聚焦链接打开预览"]],
+    SegmentedControl: [["← → Home End", "切换选项"]],
+    Sparkline: [["无", "只读图形"]],
+    SpanWaterfall: [["Enter Space", "选择可交互的行"]],
+    FileDropzone: [["Enter Space", "选择文件或移除附件"]],
+    CodeBlock: [["Enter Space", "复制代码"]],
+    ThinkingIndicator: [["无", "只读状态"]],
     TextDiff: [["Enter Space", "审批模式下接受或拒绝当前变化段"]],
     Timeline: [["Enter Space", "切换可折叠步骤"]],
     TerminalStream: [
@@ -1099,14 +1142,14 @@ export function keyboard(name: string): string[][] {
       ["Tab", "聚焦触发器显示提示"],
       ["Esc", "关闭提示"],
     ];
-  if (name === "DropdownMenu")
+  if (name === "DropdownMenu" || name === "DropdownMenuSub")
     return [
       ["Enter Space", "打开菜单或激活当前操作"],
       ["↑ ↓", "移动焦点"],
       ["→ ←", "打开子菜单或返回上一级"],
       ["Esc", "关闭菜单"],
     ];
-  if (name === "ContextMenu")
+  if (name === "ContextMenu" || name === "ContextMenuSub")
     return [
       ["Shift F10", "打开上下文菜单"],
       ["→ ←", "打开子菜单或返回上一级"],

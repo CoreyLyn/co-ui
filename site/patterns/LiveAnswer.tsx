@@ -5,11 +5,12 @@ import {
   ReasoningContent,
   ReasoningTrigger,
   SourceStack,
-  Citation,
-  TooltipProvider,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
+  Chip,
+  Button,
+  ThinkingIndicator,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
   ActionBar,
   IconButton,
   Icon,
@@ -29,8 +30,46 @@ const sources = [
     href: "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
   },
 ];
-const answer = "用 ins 和 del 标记修订，让读者能区分新增与删除。把相关操作放在同一工具栏，支持方向键导航。";
+const original = "用 ins 和 del 标记修订，让读者能区分新增与删除。把相关操作放在同一工具栏，支持方向键导航。";
+const answers = [
+  original,
+  "在正文中用 ins 标出新增，del 标出删除。工具栏用方向键切换焦点。",
+  "先按 Tab 进入工具栏，再用左右键浏览操作。用 ins 和 del 呈现修改。",
+];
+function ResponseVersions({ index, onChange }: { index: number; onChange: (i: number) => void }) {
+  return (
+    <div className="inline-flex items-center gap-2 text-sm tabular-nums">
+      <Button
+        variant="ghost"
+        size="sm"
+        aria-label="上一版"
+        disabled={!index}
+        onClick={() => onChange(index - 1)}
+      >
+        ‹
+      </Button>
+      {index + 1} / {answers.length}
+      <Button
+        variant="ghost"
+        size="sm"
+        aria-label="下一版"
+        disabled={index === answers.length - 1}
+        onClick={() => onChange(index + 1)}
+      >
+        ›
+      </Button>
+    </div>
+  );
+}
 export default function LiveAnswer() {
+  const [version, setVersion] = useState(0);
+  const [question, ask] = useState("");
+  const answer =
+    question === "如何标记修订？"
+      ? "例如将「每天」放入 del，将「每周」放入 ins。"
+      : question
+        ? "按 Tab 聚焦工具栏，方向键移动，空格执行。"
+        : answers[version]!;
   const [length, setLength] = useState(answer.length);
   const [vote, setVote] = useState("");
   const [copy, setCopy] = useState("");
@@ -39,7 +78,7 @@ export default function LiveAnswer() {
     if (!streaming) return;
     const timer = setInterval(() => setLength((n) => Math.min(n + 1, answer.length)), 65);
     return () => clearInterval(timer);
-  }, [streaming]);
+  }, [streaming, answer]);
   useEffect(() => {
     if (copy) {
       const timer = setTimeout(() => setCopy(""), 1800);
@@ -47,14 +86,18 @@ export default function LiveAnswer() {
     }
   }, [copy]);
   function replay() {
-    setLength(0);
+    setLength(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? Infinity : 0);
     setVote("");
     setCopy("");
   }
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <Reasoning defaultOpen streaming={streaming} meta={(length * 0.065).toFixed(1) + " s"}>
+        <Reasoning
+          defaultOpen
+          streaming={streaming}
+          meta={(Math.min(length, answer.length) * 0.065).toFixed(1) + " s"}
+        >
           <ReasoningTrigger>{streaming ? "正在核对资料" : "已核对 2 个来源"}</ReasoningTrigger>
           <ReasoningContent>先确认修订语义，再核对键盘操作。</ReasoningContent>
         </Reasoning>
@@ -67,25 +110,53 @@ export default function LiveAnswer() {
           流式
         </label>
       </div>
-      <TooltipProvider>
-        <p className="leading-7">
-          {answer.slice(0, length)}{" "}
-          {!streaming &&
-            sources.map(({ title, excerpt, href }, i) => (
-              <Tooltip key={title}>
-                <TooltipTrigger asChild>
-                  <Citation label={"[" + (i + 1) + "]"} {...{ title, excerpt, href }} className="mx-0.5" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <strong>{title}</strong>
-                  <p>{excerpt}</p>
-                </TooltipContent>
-              </Tooltip>
-            ))}
-        </p>
-      </TooltipProvider>
+      {streaming && <ThinkingIndicator variant="shimmer">正在组织回答</ThinkingIndicator>}
+      {question && (
+        <div className="flex items-center gap-2">
+          {question}
+          <Button
+            size="sm"
+            onClick={() => {
+              ask("");
+              replay();
+            }}
+          >
+            返回原回答
+          </Button>
+        </div>
+      )}
+      <p className="leading-7">
+        {answer.slice(0, length)}{" "}
+        {!streaming &&
+          sources.map(({ title, href, excerpt }, i) => (
+            <HoverCard key={title}>
+              <HoverCardTrigger
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={"[" + (i + 1) + "] " + title}
+                className="mx-1 rounded-md bg-accent-soft px-1 text-sm text-accent-strong"
+              >
+                [{i + 1}]
+              </HoverCardTrigger>
+              <HoverCardContent>
+                <strong>{title}</strong>
+                {excerpt}
+              </HoverCardContent>
+            </HoverCard>
+          ))}
+      </p>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <SourceStack label="2 个来源" items={sources} />
+        {!question && (
+          <ResponseVersions
+            index={version}
+            onChange={(i) => {
+              setVersion(i);
+              replay();
+            }}
+          />
+        )}
         <ActionBar aria-label="回答操作">
           <IconButton
             label={copy || "复制回答"}
@@ -116,6 +187,19 @@ export default function LiveAnswer() {
             </IconButton>
           ))}
         </ActionBar>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {["如何标记修订？", "键盘怎么操作？"].map((q) => (
+          <button
+            key={q}
+            onClick={() => {
+              ask(q);
+              replay();
+            }}
+          >
+            <Chip variant="muted">{q}</Chip>
+          </button>
+        ))}
       </div>
     </div>
   );

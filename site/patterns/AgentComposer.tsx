@@ -4,7 +4,10 @@ import {
   ComposerAttachments,
   ComposerInput,
   ComposerFooter,
-  Chip,
+  AttachmentList,
+  AttachmentItem,
+  FileDropzone,
+  ThinkingIndicator,
   Select,
   SelectOption,
   Switch,
@@ -19,8 +22,10 @@ export default function AgentComposer() {
   const [model, setModel] = useState("标准");
   const [tools, setTools] = useState(true);
   const [sent, setSent] = useState("");
+  const [running, run] = useState(false);
   function send(value: string) {
-    if (!value.trim()) return;
+    if (running || !value.trim()) return;
+    run(true);
     setSent([model, tools ? "工具已启用" : "仅文本", ...attachments, value].join(" · "));
     setDraft("");
     setFiles([]);
@@ -33,18 +38,33 @@ export default function AgentComposer() {
         </p>
       )}
       <Composer>
+        {running ? (
+          <ThinkingIndicator>正在生成 · 可随时停止</ThinkingIndicator>
+        ) : (
+          <FileDropzone
+            className="p-2"
+            multiple
+            label="添加附件"
+            onFiles={(list) => setFiles([...new Set([...attachments, ...list.map((f) => f.name)])])}
+          />
+        )}
         <ComposerAttachments>
-          {attachments.map((file) => (
-            <Chip
-              key={file}
-              removeLabel={"移除 " + file}
-              onRemove={() => setFiles(attachments.filter((f) => f !== file))}
+          <AttachmentList>
+            {attachments.map((file) => (
+              <AttachmentItem
+                name={file}
+                key={file}
+                removeLabel={"移除 " + file}
+                onRemove={() => setFiles(attachments.filter((f) => f !== file))}
+              />
+            ))}
+          </AttachmentList>
+          {files.some((file) => !attachments.includes(file)) && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setFiles([...new Set([...attachments, ...files])])}
             >
-              {file}
-            </Chip>
-          ))}
-          {attachments.length < files.length && (
-            <Button size="sm" variant="ghost" onClick={() => setFiles(files)}>
               恢复附件
             </Button>
           )}
@@ -81,9 +101,15 @@ export default function AgentComposer() {
               <Kbd>⌘</Kbd>
               <Kbd>↵</Kbd>
             </KbdGroup>
-            <Button variant="primary" size="sm" disabled={!draft.trim()} onClick={() => send(draft)}>
-              发送
-            </Button>
+            {running ? (
+              <Button size="sm" onClick={() => run(false)}>
+                停止生成
+              </Button>
+            ) : (
+              <Button variant="primary" size="sm" disabled={!draft.trim()} onClick={() => send(draft)}>
+                发送
+              </Button>
+            )}
           </div>
         </ComposerFooter>
       </Composer>

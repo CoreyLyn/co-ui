@@ -12,12 +12,20 @@ export const AllStates: StoryObj = {
         </div>
       ))}
       <Meter aria-label="Quality" value={15} low={30} high={60} optimum={80} />
+      <Meter
+        aria-label="Context"
+        segments={[
+          { id: "system", value: 20, label: "System", tone: "accent" },
+          { id: "tools", value: 30, label: "Tools", tone: "info" },
+        ]}
+      />
       <Meter aria-label="Capacity" value={120} tone="info" />
     </div>
   ),
   play: async ({ canvas }) => {
-    for (const [i, color] of ["success", "warning", "danger", "danger", "info"].entries())
+    for (const [i, color] of ["success", "warning", "danger", "danger", "success", "info"].entries())
       await expect(canvas.getAllByRole("meter")[i]).toHaveAttribute("data-tone", color);
+    await expect(canvas.getByRole("meter", { name: "Context" })).toHaveAttribute("aria-valuenow", "50");
     await expect(canvas.getByRole("meter", { name: "Capacity" })).toHaveAttribute("aria-valuenow", "100");
   },
 };

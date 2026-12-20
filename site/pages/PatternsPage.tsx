@@ -60,7 +60,7 @@ export function Patterns({ id }: { id?: string }) {
   return (
     <>
       <PageTitle>AI Agent 范式</PageTitle>
-      <p className="mt-2 text-fg-muted">6 个可交互的工作台配方。所有操作均在本地模拟。</p>
+      <p className="mt-2 text-fg-muted">{patterns.length} 个可交互的工作台配方。所有操作均在本地模拟。</p>
       <div className="my-5 flex flex-wrap gap-2">
         {["全部", ...groups].map((group) => (
           <Button
