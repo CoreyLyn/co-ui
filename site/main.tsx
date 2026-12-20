@@ -53,7 +53,7 @@ import "./style.css";
 const intro = [
   { title: "概览", name: "Home", icon: BookOpen, slug: "" },
   { title: "安装与接入", name: "Getting started", icon: Download, slug: "getting-started" },
-  { title: "设计 Token 与主题定制", name: "Tokens", icon: SwatchBook, slug: "tokens" },
+  { title: "Token 与主题定制", name: "Tokens", icon: SwatchBook, slug: "tokens" },
   { title: "AI 协作", name: "llms.txt", icon: Bot, slug: "ai" },
   { title: "全部组件", name: "Components", icon: LayoutGrid, slug: "components" },
 ].map((item) => ({ ...item, group: "入门", href: "#/" + item.slug }));
@@ -66,8 +66,8 @@ function Navigation({ hash, close }: { hash: string; close?: () => void }) {
   return (
     <nav aria-label="文档导航" className="grid gap-5 px-2 py-3 text-md">
       {Object.entries(groups).map(([group, items]) => (
-        <div key={group}>
-          <div className="mb-1 px-3 text-sm font-semibold text-fg-muted">{group}</div>
+        <div key={group} className="grid gap-0.5">
+          <div className="mb-0.5 px-3 text-sm font-semibold text-fg-muted">{group}</div>
           {items?.map((p) => (
             <a
               key={p.href}
