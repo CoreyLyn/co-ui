@@ -56,3 +56,17 @@ export const AllStates: StoryObj = {
   },
 };
 export const AllStatesDark: StoryObj = { ...AllStates, globals: { theme: "dark" } };
+
+export const SubmitSpacing: StoryObj = {
+  render: () => (
+    <Form>
+      <Input aria-label="Name" />
+      <Button type="submit">Save</Button>
+    </Form>
+  ),
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole("textbox").getBoundingClientRect();
+    const submit = canvas.getByRole("button", { name: "Save" }).getBoundingClientRect();
+    await expect(submit.top - field.bottom).toBe(12);
+  },
+};

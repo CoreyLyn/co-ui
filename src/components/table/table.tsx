@@ -242,6 +242,7 @@ export function TableSelectAllCell({ label, disabled, className, ...props }: Tab
       {mode === "multiple" && (
         <Checkbox
           ref={ref}
+          className="mx-auto block"
           disabled={disabled || !all.length}
           checked={full}
           aria-label={label}
@@ -263,6 +264,7 @@ export function TableSelectionCell({ rowKey, label, disabled, className, ...prop
     <td data-slot="table-selection-cell" className={cn("w-10 text-center", className)} {...props}>
       {mode !== "none" && (
         <Control
+          className="mx-auto block"
           aria-label={label}
           name={single ? name : undefined}
           value={rowKey}

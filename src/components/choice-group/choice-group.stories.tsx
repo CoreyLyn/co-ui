@@ -75,6 +75,6 @@ export const InlineLabel: Story = {
     const dot = canvas.getByRole("radio", { name: "单行" }).getBoundingClientRect();
     const text = canvas.getByText("单行").getBoundingClientRect();
     await expect(dot.right).toBeLessThanOrEqual(text.left);
-    await expect(dot.bottom).toBeGreaterThan(text.top);
+    await expect(Math.abs(dot.top + dot.height / 2 - text.top - text.height / 2)).toBeLessThanOrEqual(1);
   },
 };

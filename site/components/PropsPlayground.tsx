@@ -29,6 +29,11 @@ import {
   Drawer,
   DrawerTrigger,
   DrawerContent,
+  DrawerHeader,
+  DrawerBody,
+  DrawerFooter,
+  DrawerClose,
+  FieldLabel,
   DrawerTitle,
   DrawerDescription,
   Card,
@@ -119,6 +124,11 @@ const components = {
   Drawer,
   DrawerTrigger,
   DrawerContent,
+  DrawerHeader,
+  DrawerBody,
+  DrawerFooter,
+  DrawerClose,
+  FieldLabel,
   DrawerTitle,
   DrawerDescription,
   Card,
@@ -226,8 +236,37 @@ function build(name: Name | "Table", values: Values) {
     case "Meter":
     case "ProgressCircle":
       return node(name, { ...props, "aria-label": "同步" });
-    case "Dialog":
     case "Drawer":
+      return node(
+        name,
+        {},
+        node("DrawerTrigger", { asChild: true }, node("Button", {}, "打开面板")),
+        node(
+          "DrawerContent",
+          { ...props, closeLabel: "关闭", ...(props.side === "bottom" && { className: "mx-auto max-w-160" }) },
+          node(
+            "DrawerHeader",
+            {},
+            node("DrawerTitle", {}, "工作区设置"),
+            node("DrawerDescription", {}, "更新所有成员可见的名称和简介。"),
+          ),
+          node(
+            "DrawerBody",
+            { className: "grid content-start gap-2" },
+            node("FieldLabel", { htmlFor: "workspace-name" }, "工作区名称"),
+            node("Input", { id: "workspace-name", defaultValue: "设计团队", className: "w-full" }),
+            node("FieldLabel", { htmlFor: "workspace-description", className: "mt-2" }, "简介"),
+            node("Textarea", { id: "workspace-description", defaultValue: "共享设计资源与项目进度", className: "w-full" }),
+          ),
+          node(
+            "DrawerFooter",
+            {},
+            node("DrawerClose", { asChild: true }, node("Button", {}, "取消")),
+            node("DrawerClose", { asChild: true }, node("Button", { variant: "primary" }, "保存")),
+          ),
+        ),
+      );
+    case "Dialog":
       return node(
         name,
         {},

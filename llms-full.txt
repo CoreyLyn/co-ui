@@ -754,7 +754,7 @@ Anatomy
 import { Checkbox } from "co-ui";
 export default function Example() {
   return (
-    <label>
+    <label className="inline-flex items-center gap-2">
       <Checkbox defaultChecked /> 接收更新
     </label>
   );
@@ -799,10 +799,10 @@ import { Radio } from "co-ui";
 export default function Example() {
   return (
     <div className="flex gap-4">
-      <label>
+      <label className="inline-flex items-center gap-2">
         <Radio name="density" defaultChecked value="compact" /> 紧凑
       </label>
-      <label>
+      <label className="inline-flex items-center gap-2">
         <Radio name="density" value="relaxed" /> 宽松
       </label>
     </div>
@@ -848,10 +848,10 @@ import { CheckboxGroup, Checkbox } from "co-ui";
 export default function Example() {
   return (
     <CheckboxGroup aria-label="渠道" defaultValue={["email"]}>
-      <label>
+      <label className="inline-flex items-center gap-2">
         <Checkbox value="email" /> 邮件
       </label>
-      <label>
+      <label className="inline-flex items-center gap-2">
         <Checkbox value="sms" /> 短信
       </label>
     </CheckboxGroup>
@@ -926,6 +926,7 @@ export default function Example() {
 
 #### RadioGroupItem · data-slot: radio-group-item, radio-group-indicator
 - value: string 受控值
+- size?: "sm" | "md" | "lg" = "md" 尺寸
 - className?: string 追加样式
 - type?: "button" | "submit" | "reset" 类型
 - aria-busy?: (boolean | "true" | "false") 标记正在更新
@@ -2306,6 +2307,9 @@ Anatomy
       <DrawerDescription />
     </DrawerHeader>
     <DrawerBody />
+    <DrawerFooter>
+      <DrawerClose />
+    </DrawerFooter>
   </DrawerContent>
 </Drawer>
 示例
@@ -2318,6 +2322,10 @@ import {
   DrawerTitle,
   DrawerDescription,
   DrawerBody,
+  DrawerFooter,
+  DrawerClose,
+  Progress,
+  Badge,
 } from "co-ui";
 export default function Example() {
   return (
@@ -2328,9 +2336,37 @@ export default function Example() {
       <DrawerContent closeLabel="关闭">
         <DrawerHeader>
           <DrawerTitle>任务详情</DrawerTitle>
-          <DrawerDescription>查看分配与进度</DrawerDescription>
+          <DrawerDescription>核对负责人和进度后，确认任务完成。</DrawerDescription>
         </DrawerHeader>
-        <DrawerBody>进度 60%</DrawerBody>
+        <DrawerBody>
+          <div className="grid gap-5">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="font-semibold">整理设计规范</h3>
+              <Badge variant="accent">进行中</Badge>
+            </div>
+            <div className="grid gap-2">
+              <div className="flex justify-between text-md text-fg-muted">
+                <span>完成进度</span>
+                <span>60%</span>
+              </div>
+              <Progress aria-label="完成进度" value={60} />
+            </div>
+            <dl className="grid grid-cols-2 gap-3 border-t border-line pt-4">
+              <dt className="text-fg-muted">负责人</dt>
+              <dd className="text-right">陈林</dd>
+              <dt className="text-fg-muted">截止日期</dt>
+              <dd className="text-right">12 月 24 日</dd>
+            </dl>
+          </div>
+        </DrawerBody>
+        <DrawerFooter>
+          <DrawerClose asChild>
+            <Button>取消</Button>
+          </DrawerClose>
+          <DrawerClose asChild>
+            <Button variant="primary">标记完成</Button>
+          </DrawerClose>
+        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   );
@@ -2459,7 +2495,7 @@ export default function Example() {
         <Button>筛选</Button>
       </PopoverTrigger>
       <PopoverContent aria-label="筛选条件">
-        <label>
+        <label className="inline-flex items-center gap-2">
           <Checkbox /> 仅看未读
         </label>
       </PopoverContent>

@@ -16,6 +16,12 @@ import {
   Drawer,
   DrawerTrigger,
   DrawerContent,
+  DrawerHeader,
+  DrawerBody,
+  DrawerFooter,
+  DrawerClose,
+  RadioGroup,
+  RadioGroupItem,
   DrawerTitle,
   DrawerDescription,
   DatePicker,
@@ -173,8 +179,28 @@ export const scenarios: Record<string, Record<string, () => React.ReactNode>> = 
           <Button>目录</Button>
         </DrawerTrigger>
         <DrawerContent side="left" backdrop="blur" closeLabel="关闭">
-          <DrawerTitle>目录</DrawerTitle>
-          <DrawerDescription>最近访问</DrawerDescription>
+          <DrawerHeader>
+            <DrawerTitle>最近访问</DrawerTitle>
+            <DrawerDescription>从目录中选择要打开的页面。</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody>
+            <RadioGroup aria-label="页面" defaultValue="设计规范" className="items-stretch gap-1">
+              {["设计规范", "发布计划", "会议记录", "项目归档"].map((page) => (
+                <label key={page} className="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 hover:bg-hover has-state-checked:bg-selected">
+                  <RadioGroupItem value={page} />
+                  {page}
+                </label>
+              ))}
+            </RadioGroup>
+          </DrawerBody>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button>取消</Button>
+            </DrawerClose>
+            <DrawerClose asChild>
+              <Button variant="primary">打开</Button>
+            </DrawerClose>
+          </DrawerFooter>
         </DrawerContent>
       </Drawer>
     ),
@@ -183,10 +209,24 @@ export const scenarios: Record<string, Record<string, () => React.ReactNode>> = 
         <DrawerTrigger asChild>
           <Button>编辑</Button>
         </DrawerTrigger>
-        <DrawerContent side="bottom" closeLabel="关闭">
-          <DrawerTitle>标题</DrawerTitle>
-          <DrawerDescription>输入标题</DrawerDescription>
-          <Input aria-label="标题" />
+        <DrawerContent side="bottom" closeLabel="关闭" className="mx-auto max-w-160">
+          <DrawerHeader>
+            <DrawerTitle>编辑标题</DrawerTitle>
+            <DrawerDescription>新标题将显示在目录和搜索结果中。</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody>
+            <Field label="页面标题">
+              {(control) => <Input {...control} className="w-full" defaultValue="设计规范" />}
+            </Field>
+          </DrawerBody>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button>取消</Button>
+            </DrawerClose>
+            <DrawerClose asChild>
+              <Button variant="primary">保存</Button>
+            </DrawerClose>
+          </DrawerFooter>
         </DrawerContent>
       </Drawer>
     ),
