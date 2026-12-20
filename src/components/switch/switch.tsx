@@ -13,7 +13,7 @@ export function Switch({ size = "md", className, ...props }: SwitchProps) {
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center rounded-full bg-fg-faint p-0.5",
+        "inline-flex shrink-0 cursor-pointer items-center rounded-full bg-fg-faint p-0.5 align-middle",
         { sm: "h-3.5 w-6", md: "h-4 w-7", lg: "h-5 w-9" }[size],
         "state-checked:bg-accent",
         focusRing,

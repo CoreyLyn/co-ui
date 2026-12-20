@@ -25,7 +25,7 @@ function Choice({ size = "md", className, type, ...props }: CheckboxProps & { ty
       data-slot={type}
       className={cn(
         { sm: "size-3.5", md: "size-4", lg: "size-5" }[size],
-        "shrink-0 cursor-pointer accent-accent disabled:cursor-default disabled:opacity-50",
+        "m-0 shrink-0 cursor-pointer align-middle accent-accent disabled:cursor-default disabled:opacity-50",
         focusRing,
         "focus-visible:outline-offset-2 aria-invalid:ring-1 aria-invalid:ring-danger",
         type === "radio" ? "rounded-full" : "rounded-xs",

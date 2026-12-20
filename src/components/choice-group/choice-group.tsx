@@ -46,7 +46,7 @@ export function CheckboxGroup({
 }
 
 export type RadioGroupProps = ComponentProps<typeof Primitive.Root>;
-export type RadioGroupItemProps = ComponentProps<typeof Primitive.Item>;
+export type RadioGroupItemProps = ComponentProps<typeof Primitive.Item> & { size?: "sm" | "md" | "lg" };
 
 export function RadioGroup({ orientation = "vertical", className, ...props }: RadioGroupProps) {
   return (
@@ -60,12 +60,13 @@ export function RadioGroup({ orientation = "vertical", className, ...props }: Ra
   );
 }
 
-export function RadioGroupItem({ className, ...props }: RadioGroupItemProps) {
+export function RadioGroupItem({ size = "md", className, ...props }: RadioGroupItemProps) {
   return (
     <Primitive.Item
       data-slot="radio-group-item"
       className={cn(
-        "inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-fg-muted bg-canvas state-checked:border-accent disabled:cursor-default disabled:opacity-50",
+        { sm: "size-3.5", md: "size-4", lg: "size-5" }[size],
+        "inline-flex shrink-0 align-middle cursor-pointer items-center justify-center rounded-full border border-fg-muted bg-canvas state-checked:border-accent disabled:cursor-default disabled:opacity-50",
         "group-aria-invalid/radio:ring-1 group-aria-invalid/radio:ring-danger",
         focusRing,
         "focus-visible:outline-offset-2",
@@ -73,7 +74,10 @@ export function RadioGroupItem({ className, ...props }: RadioGroupItemProps) {
       )}
       {...props}
     >
-      <Primitive.Indicator data-slot="radio-group-indicator" className="size-2.5 rounded-full bg-accent" />
+      <Primitive.Indicator
+        data-slot="radio-group-indicator"
+        className={cn("rounded-full bg-accent", { sm: "size-2", md: "size-2.5", lg: "size-3" }[size])}
+      />
     </Primitive.Item>
   );
 }

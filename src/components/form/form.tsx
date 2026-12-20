@@ -1,3 +1,4 @@
+import { cn } from "../../lib/cn";
 import { createContext, useContext, useState, useRef, type ComponentProps, type ReactNode } from "react";
 
 export type FormValidationErrors = Record<string, ReactNode | ReactNode[]>;
@@ -36,6 +37,7 @@ export function Form({
   onSubmit,
   onReset,
   noValidate,
+  className,
   children,
   ...props
 }: FormProps) {
@@ -60,6 +62,7 @@ export function Form({
       <form
         {...props}
         data-slot="form"
+        className={cn("grid gap-3", className)}
         data-validation-behavior={validationBehavior}
         noValidate={aria || noValidate}
         onInput={(e) => {

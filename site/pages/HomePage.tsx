@@ -86,7 +86,7 @@ function Desk() {
                 <DialogTitle>快速配置</DialogTitle>
                 <DialogDescription>设置构建完成后的发布行为。</DialogDescription>
               </DialogHeader>
-              <label>
+              <label className="inline-flex items-center gap-2">
                 自动发布 <Switch checked={auto} onCheckedChange={toggle} />
               </label>
               <DialogFooter>
@@ -145,7 +145,7 @@ function Desk() {
               copyLabel="复制命令"
               copiedLabel="已复制"
             />
-            <label className="flex justify-between">
+            <label className="flex items-center justify-between">
               自动发布
               <Switch checked={auto} onCheckedChange={toggle} />
             </label>

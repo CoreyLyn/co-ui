@@ -95,10 +95,10 @@ export function Tokens() {
               <SelectOption>每周</SelectOption>
               <SelectOption>每月</SelectOption>
             </Select>
-            <label>
+            <label className="inline-flex items-center gap-2">
               <Switch defaultChecked /> 同步
             </label>
-            <label>
+            <label className="inline-flex items-center gap-2">
               <Checkbox defaultChecked /> 通知
             </label>
           </div>

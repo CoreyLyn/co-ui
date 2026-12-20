@@ -159,6 +159,11 @@
 }
 
 @layer components {
+  /* 仅为直接包裹选择控件的无样式标签提供默认行布局。 */
+  :where(label:not([class]):has(> :is([data-slot="checkbox"], [data-slot="radio"], [data-slot="radio-group-item"], [data-slot="switch"]))) {
+    @apply inline-flex items-center gap-2;
+  }
+
   details[open] > [data-slot="disclosure-trigger"] > [data-slot="disclosure-icon"] {
     @apply rotate-90;
   }
@@ -397,6 +402,24 @@
         linear-gradient(to right, transparent, black var(--fade-left), black calc(100% - var(--fade-right)), transparent);
       -webkit-mask-composite: source-in;
       mask-composite: intersect;
+    }
+    /* 与 ScrollArea 一致，透明留白保留拖动区域。 */
+    &::-webkit-scrollbar {
+      @apply size-2 bg-transparent;
+    }
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-corner {
+      @apply border-0 bg-transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      @apply rounded-full border-2 border-solid border-transparent bg-fg-faint bg-clip-padding;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      @apply bg-fg-muted;
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-fg-faint) transparent;
     }
     &[data-hide-scrollbar] {
       scrollbar-width: none;

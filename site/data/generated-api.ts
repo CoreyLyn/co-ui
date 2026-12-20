@@ -33,8 +33,8 @@ export const demos:Record<string,Record<string,string>>={
     "透明遮罩 · 保留背景细节": "(\n      <Dialog>\n        <DialogTrigger asChild>\n          <Button>说明</Button>\n        </DialogTrigger>\n        <DialogContent closeLabel=\"关闭\" backdrop=\"transparent\">\n          <DialogTitle>快捷键</DialogTitle>\n          <DialogDescription>按 Esc 关闭。</DialogDescription>\n        </DialogContent>\n      </Dialog>\n    )"
   },
   "Drawer": {
-    "左侧 · 浏览目录": "(\n      <Drawer>\n        <DrawerTrigger asChild>\n          <Button>目录</Button>\n        </DrawerTrigger>\n        <DrawerContent side=\"left\" backdrop=\"blur\" closeLabel=\"关闭\">\n          <DrawerTitle>目录</DrawerTitle>\n          <DrawerDescription>最近访问</DrawerDescription>\n        </DrawerContent>\n      </Drawer>\n    )",
-    "底部 · 编辑标题": "(\n      <Drawer>\n        <DrawerTrigger asChild>\n          <Button>编辑</Button>\n        </DrawerTrigger>\n        <DrawerContent side=\"bottom\" closeLabel=\"关闭\">\n          <DrawerTitle>标题</DrawerTitle>\n          <DrawerDescription>输入标题</DrawerDescription>\n          <Input aria-label=\"标题\" />\n        </DrawerContent>\n      </Drawer>\n    )"
+    "左侧 · 浏览目录": "(\n      <Drawer>\n        <DrawerTrigger asChild>\n          <Button>目录</Button>\n        </DrawerTrigger>\n        <DrawerContent side=\"left\" backdrop=\"blur\" closeLabel=\"关闭\">\n          <DrawerHeader>\n            <DrawerTitle>最近访问</DrawerTitle>\n            <DrawerDescription>从目录中选择要打开的页面。</DrawerDescription>\n          </DrawerHeader>\n          <DrawerBody>\n            <RadioGroup aria-label=\"页面\" defaultValue=\"设计规范\" className=\"items-stretch gap-1\">\n              {[\"设计规范\", \"发布计划\", \"会议记录\", \"项目归档\"].map((page) => (\n                <label key={page} className=\"flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 hover:bg-hover has-state-checked:bg-selected\">\n                  <RadioGroupItem value={page} />\n                  {page}\n                </label>\n              ))}\n            </RadioGroup>\n          </DrawerBody>\n          <DrawerFooter>\n            <DrawerClose asChild>\n              <Button>取消</Button>\n            </DrawerClose>\n            <DrawerClose asChild>\n              <Button variant=\"primary\">打开</Button>\n            </DrawerClose>\n          </DrawerFooter>\n        </DrawerContent>\n      </Drawer>\n    )",
+    "底部 · 编辑标题": "(\n      <Drawer>\n        <DrawerTrigger asChild>\n          <Button>编辑</Button>\n        </DrawerTrigger>\n        <DrawerContent side=\"bottom\" closeLabel=\"关闭\" className=\"mx-auto max-w-160\">\n          <DrawerHeader>\n            <DrawerTitle>编辑标题</DrawerTitle>\n            <DrawerDescription>新标题将显示在目录和搜索结果中。</DrawerDescription>\n          </DrawerHeader>\n          <DrawerBody>\n            <Field label=\"页面标题\">\n              {(control) => <Input {...control} className=\"w-full\" defaultValue=\"设计规范\" />}\n            </Field>\n          </DrawerBody>\n          <DrawerFooter>\n            <DrawerClose asChild>\n              <Button>取消</Button>\n            </DrawerClose>\n            <DrawerClose asChild>\n              <Button variant=\"primary\">保存</Button>\n            </DrawerClose>\n          </DrawerFooter>\n        </DrawerContent>\n      </Drawer>\n    )"
   },
   "Tabs": {
     "下划线 · 内容分区": "(\n      <Tabs variant=\"underline\" defaultValue=\"a\">\n        <TabsList aria-label=\"分区\">\n          <TabsTrigger value=\"a\">摘要</TabsTrigger>\n          <TabsTrigger value=\"b\">历史</TabsTrigger>\n        </TabsList>\n        <TabsContent value=\"a\">本周</TabsContent>\n        <TabsContent value=\"b\">上周</TabsContent>\n      </Tabs>\n    )",
@@ -83,7 +83,7 @@ export const demos:Record<string,Record<string,string>>={
     "状态点 · 未读消息": "(\n      <BadgeAnchor dot badgeLabel=\"未读\">\n        <Button>通知</Button>\n      </BadgeAnchor>\n    )"
   },
   "ScrollShadow": {
-    "横向 · 保留溢出提示": "(\n      <ScrollShadow className=\"w-48 whitespace-nowrap\" orientation=\"horizontal\">\n        目录 收藏 任务 日历 归档 回收站\n      </ScrollShadow>\n    )"
+    "横向 · 保留溢出提示": "(\n      <ScrollShadow className=\"w-72 max-w-full\" orientation=\"horizontal\">\n        <div className=\"flex w-max gap-2 pb-2\">\n          {[\"目录\", \"收藏\", \"任务\", \"日历\", \"最近访问\", \"共享页面\", \"归档\", \"回收站\"].map((item) => (\n            <span key={item} className=\"rounded-md bg-selected px-3 py-1.5\">{item}</span>\n          ))}\n        </div>\n      </ScrollShadow>\n    )"
   },
   "CloseButton": {
     "小尺寸 · 关闭标签": "<CloseButton size=\"sm\" variant=\"default\" label=\"关闭标签\" />"
@@ -128,7 +128,7 @@ export const anatomy:Record<string,string>={
   "Pagination": "<Pagination>\n  <PaginationContent>\n    <PaginationItem>\n      <PaginationButton />\n    </PaginationItem>\n  </PaginationContent>\n</Pagination>",
   "Dialog": "<Dialog>\n  <DialogTrigger />\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle />\n      <DialogDescription />\n    </DialogHeader>\n    <DialogFooter>\n      <DialogClose />\n    </DialogFooter>\n  </DialogContent>\n</Dialog>",
   "AlertDialog": "<AlertDialog>\n  <AlertDialogTrigger />\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle />\n      <AlertDialogDescription />\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel />\n      <AlertDialogAction />\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>",
-  "Drawer": "<Drawer>\n  <DrawerTrigger />\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle />\n      <DrawerDescription />\n    </DrawerHeader>\n    <DrawerBody />\n  </DrawerContent>\n</Drawer>",
+  "Drawer": "<Drawer>\n  <DrawerTrigger />\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle />\n      <DrawerDescription />\n    </DrawerHeader>\n    <DrawerBody />\n    <DrawerFooter>\n      <DrawerClose />\n    </DrawerFooter>\n  </DrawerContent>\n</Drawer>",
   "Popover": "<Popover>\n  <PopoverTrigger />\n  <PopoverContent />\n</Popover>",
   "Tooltip": "<TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger />\n    <TooltipContent />\n  </Tooltip>\n</TooltipProvider>",
   "DropdownMenu": "<DropdownMenu>\n  <DropdownMenuTrigger />\n  <DropdownMenuContent>\n    <DropdownMenuItem />\n  </DropdownMenuContent>\n</DropdownMenu>",
@@ -3056,6 +3056,13 @@ export const api:Record<string,Part[]>={
           "required": true,
           "initial": "—",
           "doc": "受控值"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "initial": "\"md\"",
+          "doc": "尺寸"
         },
         {
           "name": "className",

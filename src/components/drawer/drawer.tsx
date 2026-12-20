@@ -80,7 +80,7 @@ export function DrawerContent({
             data-slot="drawer-close"
             aria-label={closeLabel}
             className={cn(
-              "absolute top-3 right-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-hover hover:text-fg",
+              "absolute top-4 right-4 inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-hover hover:text-fg",
               focusRing,
             )}
           >
@@ -135,7 +135,7 @@ export function DrawerFooter({ className, ...props }: DrawerFooterProps) {
   return (
     <div
       data-slot="drawer-footer"
-      className={cn("flex shrink-0 flex-wrap justify-end gap-2 border-t border-line p-4", className)}
+      className={cn("flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line px-5 py-4", className)}
       {...props}
     />
   );
