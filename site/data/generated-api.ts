@@ -131,8 +131,8 @@ export const anatomy:Record<string,string>={
   "Drawer": "<Drawer>\n  <DrawerTrigger />\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle />\n      <DrawerDescription />\n    </DrawerHeader>\n    <DrawerBody />\n    <DrawerFooter>\n      <DrawerClose />\n    </DrawerFooter>\n  </DrawerContent>\n</Drawer>",
   "Popover": "<Popover>\n  <PopoverTrigger />\n  <PopoverContent />\n</Popover>",
   "Tooltip": "<TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger />\n    <TooltipContent />\n  </Tooltip>\n</TooltipProvider>",
-  "DropdownMenu": "<DropdownMenu>\n  <DropdownMenuTrigger />\n  <DropdownMenuContent>\n    <DropdownMenuItem />\n  </DropdownMenuContent>\n</DropdownMenu>",
-  "ContextMenu": "<ContextMenu>\n  <ContextMenuTrigger />\n  <ContextMenuContent>\n    <ContextMenuItem />\n  </ContextMenuContent>\n</ContextMenu>",
+  "DropdownMenu": "<DropdownMenu>\n  <DropdownMenuTrigger />\n  <DropdownMenuContent>\n    <DropdownMenuItem />\n    <DropdownMenuSub>\n      <DropdownMenuSubTrigger />\n      <DropdownMenuSubContent>\n        <DropdownMenuItem />\n      </DropdownMenuSubContent>\n    </DropdownMenuSub>\n  </DropdownMenuContent>\n</DropdownMenu>",
+  "ContextMenu": "<ContextMenu>\n  <ContextMenuTrigger />\n  <ContextMenuContent>\n    <ContextMenuItem />\n    <ContextMenuSub>\n      <ContextMenuSubTrigger />\n      <ContextMenuSubContent>\n        <ContextMenuItem />\n      </ContextMenuSubContent>\n    </ContextMenuSub>\n  </ContextMenuContent>\n</ContextMenu>",
   "Command": "<Command>\n  <CommandInput />\n  <CommandList>\n    <CommandItem />\n  </CommandList>\n  <CommandEmpty />\n</Command>",
   "Toast": "<Toaster />",
   "Card": "<Card>\n  <CardHeader>\n    <CardTitle />\n    <CardDescription />\n  </CardHeader>\n</Card>",
@@ -164,6 +164,10 @@ export const anatomy:Record<string,string>={
   "Timeline": "<Timeline>\n  <TimelineItem>\n    <TimelineHeader>\n      <TimelineTitle />\n      <TimelineMeta />\n    </TimelineHeader>\n    <TimelineBody />\n  </TimelineItem>\n  <TimelineItem>\n    <TimelineHeader>\n      <TimelineTitle />\n    </TimelineHeader>\n  </TimelineItem>\n</Timeline>",
   "Reasoning": "<Reasoning>\n  <ReasoningTrigger />\n  <ReasoningContent />\n</Reasoning>",
   "StatCard": "<StatCard>\n  <StatCardLabel />\n  <StatCardValue>\n    <StatCardTrend />\n  </StatCardValue>\n  <StatCardDescription />\n</StatCard>",
+  "HoverCard": "<HoverCard>\n  <HoverCardTrigger />\n  <HoverCardContent />\n</HoverCard>",
+  "SegmentedControl": "<SegmentedControl>\n  <SegmentedControlItem />\n</SegmentedControl>",
+  "CodeBlock": "<CodeBlock />",
+  "ThinkingIndicator": "<ThinkingIndicator />",
   "TextDiff": "<TextDiff />",
   "TerminalStream": "<TerminalStream>\n  <TerminalStreamLine />\n</TerminalStream>",
   "Tree": "<Tree>\n  <TreeItem>\n    <TreeItem />\n  </TreeItem>\n  <TreeItem />\n</Tree>",
@@ -9195,6 +9199,282 @@ export const api:Record<string,Part[]>={
       ]
     },
     {
+      "name": "DropdownMenuSub",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "受控打开状态"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "初始打开状态"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": "打开状态变化回调"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "dropdown-menu-sub"
+      ]
+    },
+    {
+      "name": "DropdownMenuSubTrigger",
+      "props": [
+        {
+          "name": "textValue",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "禁用控件"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "将行为交给唯一子元素"
+        }
+      ],
+      "slots": [
+        "dropdown-menu-sub-trigger"
+      ]
+    },
+    {
+      "name": "DropdownMenuSubContent",
+      "props": [
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "onFocusOutside",
+          "type": "((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "Whether keyboard navigation should loop around"
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "align",
+          "type": "(\"end\" | \"start\")",
+          "required": false,
+          "initial": "—",
+          "doc": "Controls the direction the subcontent appears from its anchor menu item\nDefault: start"
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "arrowPadding",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "(Element | null) | null)[]",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "sticky",
+          "type": "(\"partial\" | \"always\")",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "hideWhenDetached",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "updatePositionStrategy",
+          "type": "(\"always\" | \"optimized\")",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "initial": "—",
+          "doc": "Used to force mounting when more control is needed. Useful when\ncontrolling animation with React animation libraries."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "将行为交给唯一子元素"
+        }
+      ],
+      "slots": [
+        "dropdown-menu-sub-content"
+      ]
+    },
+    {
       "name": "DropdownMenuTrigger",
       "props": [
         {
@@ -9896,6 +10176,282 @@ export const api:Record<string,Part[]>={
       ],
       "slots": [
         "context-menu"
+      ]
+    },
+    {
+      "name": "ContextMenuSub",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "受控打开状态"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "初始打开状态"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": "打开状态变化回调"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "context-menu-sub"
+      ]
+    },
+    {
+      "name": "ContextMenuSubTrigger",
+      "props": [
+        {
+          "name": "textValue",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "禁用控件"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "将行为交给唯一子元素"
+        }
+      ],
+      "slots": [
+        "context-menu-sub-trigger"
+      ]
+    },
+    {
+      "name": "ContextMenuSubContent",
+      "props": [
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "onFocusOutside",
+          "type": "((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "Whether keyboard navigation should loop around"
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "align",
+          "type": "(\"end\" | \"start\")",
+          "required": false,
+          "initial": "—",
+          "doc": "Controls the direction the subcontent appears from its anchor menu item\nDefault: start"
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "arrowPadding",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "(Element | null) | null)[]",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "sticky",
+          "type": "(\"partial\" | \"always\")",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "hideWhenDetached",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "updatePositionStrategy",
+          "type": "(\"always\" | \"optimized\")",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "initial": "—",
+          "doc": "Used to force mounting when more control is needed. Useful when\ncontrolling animation with React animation libraries."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "将行为交给唯一子元素"
+        }
+      ],
+      "slots": [
+        "context-menu-sub-content"
       ]
     },
     {
@@ -15753,6 +16309,678 @@ export const api:Record<string,Part[]>={
       ]
     }
   ],
+  "HoverCard": [
+    {
+      "name": "HoverCard",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "受控打开状态"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "初始打开状态"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": "打开状态变化回调"
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "hover-card"
+      ]
+    },
+    {
+      "name": "HoverCardTrigger",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "将行为交给唯一子元素"
+        }
+      ],
+      "slots": [
+        "hover-card-trigger"
+      ]
+    },
+    {
+      "name": "HoverCardContent",
+      "props": [
+        {
+          "name": "forceMount",
+          "type": "true",
+          "required": false,
+          "initial": "—",
+          "doc": "Used to force mounting when more control is needed. Useful when\ncontrolling animation with React animation libraries."
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "((event: KeyboardEvent) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": "Event handler called when the escape key is down.\nCan be prevented."
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "((event: CustomEvent<{ originalEvent: PointerEvent; }>) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": "Event handler called when the a `pointerdown` event happens outside of the `HoverCard`.\nCan be prevented."
+        },
+        {
+          "name": "onFocusOutside",
+          "type": "((event: CustomEvent<{ originalEvent: FocusEvent; }>) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": "Event handler called when the focus moves outside of the `HoverCard`.\nCan be prevented."
+        },
+        {
+          "name": "onInteractOutside",
+          "type": "((event: CustomEvent<{ originalEvent: PointerEvent; }> | CustomEvent<{ originalEvent: FocusEvent; }>) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": "Event handler called when an interaction happens outside the `HoverCard`.\nSpecifically, when a `pointerdown` event happens outside or focus moves outside of it.\nCan be prevented."
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "align",
+          "type": "\"end\" | \"center\" | \"start\"",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "arrowPadding",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "(Element | null) | null)[]",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "sticky",
+          "type": "(\"partial\" | \"always\")",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "hideWhenDetached",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "updatePositionStrategy",
+          "type": "(\"always\" | \"optimized\")",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "将行为交给唯一子元素"
+        }
+      ],
+      "slots": [
+        "hover-card-content"
+      ]
+    }
+  ],
+  "SegmentedControl": [
+    {
+      "name": "SegmentedControl",
+      "props": [
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "dir",
+          "type": "(\"rtl\" | \"ltr\")",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": "值变化回调"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "initial": "\"md\"",
+          "doc": "尺寸"
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "表单字段名"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "禁用控件"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "必填"
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false,
+          "initial": "—",
+          "doc": "受控值"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "初始值"
+        }
+      ],
+      "slots": [
+        "segmented-control",
+        "segmented-indicator"
+      ]
+    },
+    {
+      "name": "SegmentedControlItem",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "initial": "—",
+          "doc": "受控值"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "选中状态"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "禁用控件"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "必填"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "将行为交给唯一子元素"
+        }
+      ],
+      "slots": [
+        "segmented-control-item"
+      ]
+    }
+  ],
+  "CodeBlock": [
+    {
+      "name": "CodeBlock",
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "showLineNumbers",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "highlightLines",
+          "type": "readonly number[]",
+          "required": false,
+          "initial": "—",
+          "doc": "从 1 开始的高亮行号。"
+        },
+        {
+          "name": "copyLabel",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供复制按钮名称后显示复制操作。"
+        },
+        {
+          "name": "copiedLabel",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "onCopyError",
+          "type": "((error: unknown) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        }
+      ],
+      "slots": [
+        "code-block",
+        "code-block-header",
+        "code-block-pre",
+        "code-block-line"
+      ]
+    }
+  ],
+  "ThinkingIndicator": [
+    {
+      "name": "ThinkingIndicator",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"shimmer\" | \"bars\" | \"pulse\" | \"dots\"",
+          "required": false,
+          "initial": "\"shimmer\"",
+          "doc": "外观变体"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false,
+          "initial": "\"md\"",
+          "doc": "尺寸"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "thinking-indicator",
+        "thinking-pulse",
+        "thinking-text"
+      ]
+    }
+  ],
   "TextDiff": [
     {
       "name": "TextDiff",
@@ -15761,7 +16989,7 @@ export const api:Record<string,Part[]>={
           "name": "mode",
           "type": "\"inline\" | \"lines\"",
           "required": false,
-          "initial": "\"inline\"",
+          "initial": "—",
           "doc": ""
         },
         {
@@ -15769,7 +16997,14 @@ export const api:Record<string,Part[]>={
           "type": "readonly TextDiffSegment[]",
           "required": false,
           "initial": "—",
-          "doc": "按显示顺序提供片段，与 before、after 二选一。"
+          "doc": ""
+        },
+        {
+          "name": "interactive",
+          "type": "false | true",
+          "required": false,
+          "initial": "—",
+          "doc": ""
         },
         {
           "name": "before",
@@ -15780,6 +17015,55 @@ export const api:Record<string,Part[]>={
         },
         {
           "name": "after",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "hunks",
+          "type": "readonly TextDiffHunk[]",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "onAccept",
+          "type": "((id: string) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "onReject",
+          "type": "((id: string) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "acceptLabel",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "rejectLabel",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "acceptedLabel",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "rejectedLabel",
           "type": "string",
           "required": false,
           "initial": "—",
@@ -17048,6 +18332,11 @@ export const tokens:Record<string,string>={
   "--shadow-surface": "0 1px 4px var(--color-shadow)",
   "--shadow-dialog": "0 24px 72px var(--color-shadow)",
   "--blur-xs": "4px",
+  "--co-ease-spring": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "--co-ease-pop": "cubic-bezier(0.2, 0.9, 0.3, 1.08)",
+  "--ease-spring": "var(--co-ease-spring)",
+  "--ease-pop": "var(--co-ease-pop)",
+  "--duration-spring": "280ms",
   "--duration-fast": "100ms",
   "--duration-normal": "150ms",
   "--duration-slow": "220ms",

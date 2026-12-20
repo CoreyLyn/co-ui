@@ -159,6 +159,12 @@ export {
 export {
   DropdownMenu,
   type DropdownMenuProps,
+  DropdownMenuSub,
+  type DropdownMenuSubProps,
+  DropdownMenuSubTrigger,
+  type DropdownMenuSubTriggerProps,
+  DropdownMenuSubContent,
+  type DropdownMenuSubContentProps,
   DropdownMenuTrigger,
   type DropdownMenuTriggerProps,
   DropdownMenuContent,
@@ -264,6 +270,12 @@ export {
 export {
   ContextMenu,
   type ContextMenuProps,
+  ContextMenuSub,
+  type ContextMenuSubProps,
+  ContextMenuSubTrigger,
+  type ContextMenuSubTriggerProps,
+  ContextMenuSubContent,
+  type ContextMenuSubContentProps,
   ContextMenuTrigger,
   type ContextMenuTriggerProps,
   ContextMenuContent,
@@ -327,3 +339,7 @@ export * from "./components/composer/composer";
 export * from "./components/terminal-stream/terminal-stream";
 export * from "./components/text-diff/text-diff";
 export * from "./components/citation/citation";
+export * from "./components/hover-card/hover-card";
+export * from "./components/segmented-control/segmented-control";
+export * from "./components/code-block/code-block";
+export * from "./components/thinking-indicator/thinking-indicator";

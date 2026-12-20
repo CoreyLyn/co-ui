@@ -858,10 +858,42 @@ export const catalog = [
     props: [],
   },
   {
+    name: "HoverCard",
+    slug: "hover-card",
+    title: "悬停预览",
+    description: "悬停或聚焦链接时展示补充内容。",
+    group: "工作台",
+    props: [],
+  },
+  {
+    name: "SegmentedControl",
+    slug: "segmented-control",
+    title: "分段选择",
+    description: "在一组互斥选项间移动高亮。",
+    group: "工作台",
+    props: [],
+  },
+  {
+    name: "CodeBlock",
+    slug: "code-block",
+    title: "代码块",
+    description: "用行号和高亮行标示重点，传入复制文案启用复制。",
+    group: "工作台",
+    props: [],
+  },
+  {
+    name: "ThinkingIndicator",
+    slug: "thinking-indicator",
+    title: "思考指示",
+    description: "用文字和静态或动态标识展示处理状态。",
+    group: "工作台",
+    props: [],
+  },
+  {
     name: "TextDiff",
     slug: "text-diff",
     title: "文本差异",
-    description: "传入原文与改稿，或按顺序提供 equal、add、remove 片段。",
+    description: "传入原文与改稿或片段。开启 interactive 后按 hunks 逐段审批，提供 status 时由外部更新状态。",
     group: "工作台",
     props: [],
   },
@@ -940,7 +972,11 @@ export function keyboard(name: string): string[][] {
     ],
     StatusPill: [["无", "只读状态，使用文字区分含义"]],
     StatCard: [["无", "只读指标，注明计量单位"]],
-    TextDiff: [["无", "静态差异，由外部控件切换模式"]],
+    HoverCard: [["Tab","聚焦链接打开预览"]],
+    SegmentedControl: [["← → Home End","切换选项"]],
+    CodeBlock: [["Enter Space","复制代码"]],
+    ThinkingIndicator: [["无","只读状态"]],
+    TextDiff: [["Enter Space", "审批模式下接受或拒绝当前变化段"]],
     Timeline: [["Enter Space", "切换可折叠步骤"]],
     TerminalStream: [
       ["Tab", "聚焦日志"],
@@ -1017,7 +1053,7 @@ export function keyboard(name: string): string[][] {
       ["PageUp PageDown", "切换月份"],
       ["Enter Space", "选取日期"],
     ];
-  if (/^(Dialog|Drawer|AlertDialog|Popover|DropdownMenu|Command|DatePicker|DateRangePicker)$/.test(name))
+  if (/^(Dialog|Drawer|AlertDialog|Popover|Command|DatePicker|DateRangePicker)$/.test(name))
     return [
       ["Tab", "在可操作项之间移动"],
       ["Esc", "关闭浮层并恢复焦点"],
@@ -1063,9 +1099,17 @@ export function keyboard(name: string): string[][] {
       ["Tab", "聚焦触发器显示提示"],
       ["Esc", "关闭提示"],
     ];
+  if (name === "DropdownMenu")
+    return [
+      ["Enter Space", "打开菜单或激活当前操作"],
+      ["↑ ↓", "移动焦点"],
+      ["→ ←", "打开子菜单或返回上一级"],
+      ["Esc", "关闭菜单"],
+    ];
   if (name === "ContextMenu")
     return [
       ["Shift F10", "打开上下文菜单"],
+      ["→ ←", "打开子菜单或返回上一级"],
       ["Esc", "关闭菜单"],
     ];
   return [];

@@ -56,7 +56,9 @@ export function Reasoning({
           className="text-fg-muted motion-safe:transition-transform group-open/reason:rotate-90"
         />
       </summary>
-      {body}
+      <div className="co-fold" inert={!expanded}>
+        {body}
+      </div>
     </details>
   );
 }

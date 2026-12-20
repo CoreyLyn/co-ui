@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, type ComponentProps, type ReactNode } from "react";
+import { useCopy } from "../../lib/use-copy";
+import { type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { IconButton } from "../icon-button/icon-button";
 import { Icon } from "../icon/icon";
@@ -89,33 +90,7 @@ export function Snippet({
   className,
   ...props
 }: SnippetProps) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<number>(undefined);
-  const request = useRef(0);
-  useEffect(() => {
-    setCopied(false);
-    return () => {
-      request.current++;
-      window.clearTimeout(timer.current);
-    };
-  }, [code]);
-  async function copy() {
-    const id = ++request.current;
-    window.clearTimeout(timer.current);
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch (error) {
-      if (id === request.current) {
-        setCopied(false);
-        onCopyError?.(error);
-      }
-      return;
-    }
-    if (id !== request.current) return;
-    setCopied(true);
-    timer.current = window.setTimeout(() => setCopied(false), copiedDuration);
-    onCopy?.(code);
-  }
+  const { copied, copy } = useCopy(code, copiedDuration, onCopy, onCopyError);
   return (
     <div
       data-slot="snippet"

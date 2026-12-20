@@ -6,7 +6,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
-      duration: [{ duration: ["fast", "normal", "slow"] }],
+      duration: [{ duration: ["fast", "normal", "slow", "spring"] }],
       z: [{ z: ["dropdown", "overlay", "dialog", "toast"] }],
     },
   },
@@ -16,7 +16,7 @@ const twMerge = extendTailwindMerge({
       radius: ["xs", "sm", "md", "lg", "xl", "2xl", "full"],
       blur: ["xs"],
       shadow: ["surface", "overlay", "dialog"],
-      ease: ["out", "in-out"],
+      ease: ["out", "in-out", "spring", "pop"],
       leading: ["none", "snug", "normal"],
       "font-weight": ["normal", "medium", "semibold", "bold"],
       font: ["sans", "mono"],

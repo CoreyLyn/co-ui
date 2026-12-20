@@ -87,12 +87,16 @@ function checkTokens(scheme: 0 | 1) {
     const style = getComputedStyle(canvasElement);
     await expect(style.getPropertyValue("--font-mono").trim()).toContain("ui-monospace");
     for (const [key, value] of Object.entries({
-      "duration-fast": "100ms", "duration-normal": "150ms", "duration-slow": "220ms",
+      "duration-spring": "280ms", "duration-fast": "100ms", "duration-normal": "150ms", "duration-slow": "220ms",
       "z-overlay": "40", "z-dialog": "50", "z-dropdown": "60", "z-toast": "70",
       "density-compact": "3.5px", "density-comfortable": "4.5px",
       "blur-xs": "4px", "ease-out": "cubic-bezier(0, 0, 0.2, 1)", "ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
     })) {
       await expect(style.getPropertyValue("--" + key).trim(), key).toBe(value);
+    }
+    for (const curve of ["spring", "pop"]) {
+      const value = style.getPropertyValue("--co-ease-" + curve).trim();
+      await expect(value.startsWith(CSS.supports("transition-timing-function", "linear(0, 1)") ? "linear(" : "cubic-bezier(")).toBe(true);
     }
     for (const [level, offset] of Object.entries({ surface: "0 1px 4px", overlay: "0 16px 48px", dialog: "0 24px 72px" })) {
       await expect(style.getPropertyValue("--shadow-" + level).trim().startsWith(offset)).toBe(true);
