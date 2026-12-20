@@ -1,10 +1,11 @@
 import type { StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, within } from "storybook/test";
 import { ChevronDown, Plus, Minus } from "lucide-react";
 import { Button } from "../button/button";
 import { IconButton } from "../icon-button/icon-button";
 import { Icon } from "../icon/icon";
 import { ButtonGroup } from "./button-group";
+import { ToggleButton, ToggleButtonGroup } from "../toggle-button/toggle-button";
 import { expectFocusRing } from "../../../.storybook/test-helpers";
 
 function Grid() {
@@ -49,7 +50,7 @@ const play: Story["play"] = async ({ canvas, userEvent }) => {
   await expect(zoomIn.getBoundingClientRect().bottom - zoomOut.getBoundingClientRect().top).toBe(1);
   await userEvent.tab();
   await expectFocusRing(list);
-  await expect(getComputedStyle(list).zIndex).toBe("20");
+  await expect(Number(getComputedStyle(list).zIndex)).toBeGreaterThan(Number(getComputedStyle(grid).zIndex));
 };
 
 export default { title: "Components/ButtonGroup", component: ButtonGroup };
@@ -57,3 +58,45 @@ type Story = StoryObj;
 export const AllStates: Story = { render: () => <Grid /> };
 export const Dark: Story = { ...AllStates, globals: { theme: "dark" } };
 export const Behavior: Story = { ...AllStates, play };
+
+const views = ["List", "Grid", "Board"];
+export const SharedBorders: Story = {
+  render: () => (
+    <div className="flex flex-col items-start gap-4">
+      {(["horizontal", "vertical"] as const).map((orientation) => (
+        <div key={orientation} className="flex flex-wrap gap-4">
+          {views.map((view) => (
+            <ButtonGroup key={view} orientation={orientation} aria-label={orientation + view}>
+              {views.map((name) => <Button key={name} aria-pressed={name === view}>{name}</Button>)}
+            </ButtonGroup>
+          ))}
+          {views.map((view) => (
+            <ToggleButtonGroup key={view} orientation={orientation} aria-label={"Toggle " + orientation + view} defaultValue={view}>
+              {views.map((name) => <ToggleButton key={name} value={name}>{name}</ToggleButton>)}
+            </ToggleButtonGroup>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const layer = (button: HTMLElement) => Number(getComputedStyle(button).zIndex);
+    for (const group of canvas.getAllByRole("group")) {
+      const items = within(group);
+      const selected = items.getByRole("button", { pressed: true });
+      for (const other of items.getAllByRole("button", { pressed: false })) {
+        await expect(layer(selected)).toBeGreaterThan(layer(other));
+      }
+    }
+    for (const group of canvas.getAllByRole("group")) {
+      const items = within(group);
+      const selected = items.getByRole("button", { pressed: true });
+      for (const button of items.getAllByRole("button")) {
+        await userEvent.tab();
+        if (button === selected) continue;
+        await expectFocusRing(button);
+        await expect(layer(button)).toBeGreaterThan(layer(selected));
+      }
+    }
+  },
+};

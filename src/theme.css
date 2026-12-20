@@ -211,6 +211,21 @@
   50% { opacity: 0.55; }
 }
 
+@layer components {
+  /* 拼接处共用 1px 边框，按状态决定绘制顺序，横纵方向一致。 */
+  :where([data-slot="button-group"], [data-slot="toggle-button-group"][data-variant="default"]) > * {
+    @apply relative z-0;
+
+    &:where(
+      [aria-pressed="true"], [aria-current]:not([aria-current="false"]), [aria-selected="true"],
+      [data-state="on"], [data-selected="true"], [data-variant="primary"], [data-variant="danger"]
+    ) { @apply z-10; }
+
+    &:hover { @apply z-20; }
+    &:focus-visible { @apply z-30; }
+  }
+}
+
 @layer utilities {
   /* 混排时让图标按钮与文字按钮等高。 */
   [data-slot="button-group"][data-orientation="horizontal"]:has(> [data-slot="button"]) > [data-slot="icon-button"] {

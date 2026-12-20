@@ -38,14 +38,14 @@ const Group = createContext<
 
 export const toggleButtonVariants = cva(
   [
-    "inline-flex items-center justify-center rounded-md border font-medium disabled:opacity-50 focus-visible:z-20",
+    "inline-flex items-center justify-center rounded-md border font-medium disabled:opacity-50",
     focusRing,
   ],
   {
     variants: {
       size: { sm: "h-6.5 px-2 text-sm gap-1.5", md: "h-7.5 px-3 text-base gap-2", lg: "h-9 px-4 text-lg gap-2" },
       variant: { default: "", ghost: "border-transparent" },
-      pressed: { true: "z-10" },
+      pressed: { true: "" },
     },
     compoundVariants: [
       { variant: "default", pressed: false, class: "border-border bg-canvas text-fg enabled:hover:bg-surface" },
