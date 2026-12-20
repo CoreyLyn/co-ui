@@ -378,7 +378,56 @@
 @keyframes co-ui-exit { to { opacity: 0; } }
 @keyframes co-ui-slide-out { to { translate: var(--drawer-start, 100% 0); } }
 
+/* 8px 拖动区内保留 4px 滑块，与 ScrollArea 的自绘滚动条一致。 */
+@utility subtle-scrollbar {
+  &::-webkit-scrollbar {
+    @apply size-2;
+  }
+  &::-webkit-scrollbar,
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar-track-piece,
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  &::-webkit-scrollbar-button { display: none; }
+  &::-webkit-scrollbar-thumb {
+    @apply rounded-full border-2 border-solid border-transparent bg-fg-faint bg-clip-padding;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    @apply bg-fg-muted;
+  }
+  /* 支持两套语法的浏览器中，非 auto 的标准属性会覆盖伪元素。 */
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-fg-faint) transparent;
+  }
+}
+
 @layer components {
+  /* TerminalStream 的实际滚动视口为 ScrollShadow。 */
+  :where(
+    [data-slot="composer-input"],
+    [data-slot="textarea"],
+    [data-slot="terminal-stream"],
+    [data-slot="scroll-shadow"],
+    [data-slot="table-container"],
+    [data-slot="snippet-pre"],
+    [data-slot="combobox-list"],
+    [data-slot="command-list"],
+    [data-slot="list-box"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="drawer-content"],
+    [data-slot="drawer-body"],
+    [data-slot="popover-content"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="select"]
+  ) {
+    @apply subtle-scrollbar;
+  }
   [data-slot="table-container"] {
     &[data-density="compact"] > table > :is(thead, tbody, tfoot) > tr > :is(th, td) { @apply px-2.5 py-1 text-sm; }
     &[data-density="default"] > table > :is(thead, tbody, tfoot) > tr > :is(th, td) { @apply px-3 py-2; }
@@ -405,24 +454,6 @@
         linear-gradient(to right, transparent, black var(--fade-left), black calc(100% - var(--fade-right)), transparent);
       -webkit-mask-composite: source-in;
       mask-composite: intersect;
-    }
-    /* 与 ScrollArea 一致，透明留白保留拖动区域。 */
-    &::-webkit-scrollbar {
-      @apply size-2 bg-transparent;
-    }
-    &::-webkit-scrollbar-track,
-    &::-webkit-scrollbar-corner {
-      @apply border-0 bg-transparent;
-    }
-    &::-webkit-scrollbar-thumb {
-      @apply rounded-full border-2 border-solid border-transparent bg-fg-faint bg-clip-padding;
-    }
-    &::-webkit-scrollbar-thumb:hover {
-      @apply bg-fg-muted;
-    }
-    @supports not selector(::-webkit-scrollbar) {
-      scrollbar-width: thin;
-      scrollbar-color: var(--color-fg-faint) transparent;
     }
     &[data-hide-scrollbar] {
       scrollbar-width: none;
