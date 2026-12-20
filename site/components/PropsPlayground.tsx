@@ -1,6 +1,30 @@
 import { useState, createElement, type ComponentType } from "react";
 import { Star } from "lucide-react";
 import {
+  StatusPill,
+  Reasoning,
+  ReasoningTrigger,
+  ReasoningContent,
+  StatCard,
+  StatCardLabel,
+  StatCardValue,
+  StatCardTrend,
+  TextDiff,
+  TerminalStream,
+  TerminalStreamLine,
+  Composer,
+  ComposerInput,
+  ActionBar,
+  ToolRail,
+  TreeItem,
+  Timeline,
+  TimelineItem,
+  TimelineHeader,
+  TimelineTitle,
+  TimelineBody,
+  Citation,
+  SourceStack,
+  Tree as FileTree,
   Button,
   IconButton,
   Icon,
@@ -56,6 +80,22 @@ const metric = { size, tone, value: 64, indeterminate: false };
 const card = { tone: ["default", "muted", "info", "success", "warning", "danger"] };
 type Options = Record<string, string[] | boolean | number>;
 const configs: Record<string, Options> = {
+  StatusPill: { tone: [...tone, "default"], size: ["md", "sm"], pulse: true },
+  Timeline: {
+    status: ["active", "pending", "done", "warning", "error"],
+    collapsible: true,
+    defaultOpen: true,
+  },
+  Reasoning: { streaming: true, defaultOpen: true },
+  StatCard: { size, tone: ["success", "neutral", "warning", "danger"] },
+  TextDiff: { mode: ["inline", "lines"] },
+  TerminalStream: { level: ["info", "success", "warning", "danger", "muted", "default"] },
+  Composer: { disabled: false, readOnly: false, maxRows: 3 },
+  ActionBar: { variant: ["plain", "floating"], size: ["md", "sm"] },
+  ToolRail: { disabled: false },
+  Tree: { disabled: false },
+  Citation: { disabled: false },
+  SourceStack: { max: 2 },
   Button: { variant: ["default", "primary", "danger", "ghost"], size, loading: false, disabled: false },
   IconButton: { variant: ["ghost", "default", "primary", "danger"], size, disabled: false },
   ToggleButton: {
@@ -96,6 +136,30 @@ const configs: Record<string, Options> = {
   Snippet: { size, variant: ["default", "bordered", "surface"], hideCopyButton: false },
 };
 const components = {
+  StatusPill,
+  Reasoning,
+  ReasoningTrigger,
+  ReasoningContent,
+  StatCard,
+  StatCardLabel,
+  StatCardValue,
+  StatCardTrend,
+  TextDiff,
+  TerminalStream,
+  TerminalStreamLine,
+  Composer,
+  ComposerInput,
+  ActionBar,
+  ToolRail,
+  TreeItem,
+  Timeline,
+  TimelineItem,
+  TimelineHeader,
+  TimelineTitle,
+  TimelineBody,
+  Citation,
+  SourceStack,
+  Tree: FileTree,
   Button,
   IconButton,
   Icon,
@@ -157,7 +221,7 @@ function print(t: Tree | string, pad = ""): string {
   if (typeof t === "string") return pad + t;
   const attributes = Object.entries(t.props).map(([k, v]) => {
     if (v === true) return k;
-    if (typeof v === "string") return k + "=" + JSON.stringify(v);
+    if (typeof v === "string" && !v.includes("\n")) return k + "=" + JSON.stringify(v);
     const code =
       {
         icon: "Star",
@@ -190,6 +254,84 @@ function build(name: Name | "Table", values: Values) {
     };
   if (removable) Object.assign(props, { removeLabel: "移除", onRemove: () => console.log("移除") });
   switch (name) {
+    case "StatusPill":
+      return node(name, { ...props, meta: "1.2 s" }, "同步");
+    case "Timeline":
+      return node(
+        name,
+        {},
+        node(
+          "TimelineItem",
+          props,
+          node("TimelineHeader", {}, node("TimelineTitle", {}, "读取文档")),
+          node("TimelineBody", {}, "12 份记录"),
+        ),
+      );
+    case "Reasoning":
+      return node(
+        name,
+        { ...props, meta: "1.2 s" },
+        node("ReasoningTrigger", {}, "分析记录"),
+        node("ReasoningContent", {}, "正在核对时间顺序。"),
+      );
+    case "StatCard":
+      return node(
+        name,
+        {},
+        node("StatCardLabel", {}, "每分钟请求"),
+        node("StatCardValue", { size: values.size }, "128"),
+        node("StatCardTrend", { tone: values.tone }, "+12%"),
+      );
+    case "TextDiff":
+      return node(name, { ...props, before: "保留 7 天", after: "保留 30 天" });
+    case "TerminalStream":
+      return node(
+        name,
+        { header: "同步日志" },
+        node("TerminalStreamLine", props, "[" + values.level + "] cache.log"),
+      );
+    case "Composer":
+      return node(
+        name,
+        {},
+        node("ComposerInput", {
+          ...props,
+          "aria-label": "消息",
+          defaultValue: "第一行\n第二行\n第三行\n第四行",
+        }),
+      );
+    case "ActionBar":
+    case "ToolRail":
+      return node(
+        name,
+        { "aria-label": "文档操作", ...(name === "ActionBar" ? props : {}) },
+        node("Button", { size: "sm", variant: "ghost" }, "查看"),
+        node("Button", { size: "sm", variant: "ghost", ...(name === "ToolRail" ? props : {}) }, "编辑"),
+      );
+    case "Tree":
+      return node(
+        name,
+        { "aria-label": "目录", defaultExpandedKeys: ["docs"] },
+        node(
+          "TreeItem",
+          { value: "docs", label: "文档" },
+          node("TreeItem", { ...props, value: "draft", label: "草稿" }),
+        ),
+      );
+    case "Citation":
+      return node(name, {
+        ...props,
+        label: "[1]",
+        title: "HTML",
+        href: "https://developer.mozilla.org/",
+        excerpt: "查看元素参考。",
+      });
+    case "SourceStack":
+      return node(name, {
+        ...props,
+        label: "3 个来源",
+        items: [{ label: "文档" }, { label: "手册" }, { label: "指南" }],
+      });
     case "Table":
       return node("Tasks", props);
     case "Button":
@@ -243,7 +385,11 @@ function build(name: Name | "Table", values: Values) {
         node("DrawerTrigger", { asChild: true }, node("Button", {}, "打开面板")),
         node(
           "DrawerContent",
-          { ...props, closeLabel: "关闭", ...(props.side === "bottom" && { className: "mx-auto max-w-160" }) },
+          {
+            ...props,
+            closeLabel: "关闭",
+            ...(props.side === "bottom" && { className: "mx-auto max-w-160" }),
+          },
           node(
             "DrawerHeader",
             {},
@@ -256,7 +402,11 @@ function build(name: Name | "Table", values: Values) {
             node("FieldLabel", { htmlFor: "workspace-name" }, "工作区名称"),
             node("Input", { id: "workspace-name", defaultValue: "设计团队", className: "w-full" }),
             node("FieldLabel", { htmlFor: "workspace-description", className: "mt-2" }, "简介"),
-            node("Textarea", { id: "workspace-description", defaultValue: "共享设计资源与项目进度", className: "w-full" }),
+            node("Textarea", {
+              id: "workspace-description",
+              defaultValue: "共享设计资源与项目进度",
+              className: "w-full",
+            }),
           ),
           node(
             "DrawerFooter",
@@ -308,7 +458,11 @@ export function Playground({ name }: { name: string }) {
             key={JSON.stringify(values)}
             className="flex min-h-44 min-w-0 items-center justify-center overflow-auto p-4 md:col-span-2"
           >
-            <div className={["Table", "Progress", "Meter"].includes(name) ? "w-full min-w-0" : "max-w-full"}>
+            <div
+              className={
+                ["Table", "Progress", "Meter", "Composer"].includes(name) ? "w-full min-w-0" : "max-w-full"
+              }
+            >
               {draw(tree)}
             </div>
           </div>
@@ -336,6 +490,8 @@ export function Playground({ name }: { name: string }) {
                     <span>{values[key]}</span>
                     <Slider
                       aria-label={key}
+                      min={key === "maxRows" ? 1 : 0}
+                      max={key === "maxRows" ? 8 : key === "max" ? 3 : 100}
                       value={[Number(values[key])]}
                       onValueChange={(x) => change(key, x[0]!)}
                     />

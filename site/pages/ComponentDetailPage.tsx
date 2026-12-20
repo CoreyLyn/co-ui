@@ -1,3 +1,5 @@
+import { patterns } from "../data/patterns";
+import { Recipe } from "./PatternsPage";
 import type { ReactNode } from "react";
 import {
   PageTitle,
@@ -158,6 +160,14 @@ export function Detail({ item }: { item: Entry }) {
           <Render />
         </Scene>
       ))}
+      {item.group === "工作台" &&
+        patterns
+          .filter((p) => p.components.includes(name))
+          .map((item) => (
+            <div key={item.id} className="mb-4">
+              <Recipe item={item} />
+            </div>
+          ))}
       <h2>Anatomy · 结构</h2>
       <CodeBlock code={anatomy[name]!} />
       <h2>data-slot</h2>
@@ -175,7 +185,11 @@ export function Detail({ item }: { item: Entry }) {
         <Matrix
           headers={["按键", "行为"]}
           rows={keys.map(([k, v]) => [
-            <KbdGroup>{k!.split(" ").map((key) => <Kbd key={key}>{key}</Kbd>)}</KbdGroup>,
+            <KbdGroup>
+              {k!.split(" ").map((key) => (
+                <Kbd key={key}>{key}</Kbd>
+              ))}
+            </KbdGroup>,
             v,
           ])}
         />

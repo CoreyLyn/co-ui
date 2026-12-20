@@ -938,14 +938,38 @@ export function keyboard(name: string): string[][] {
       ["Home End", "首项或末项"],
       ["Enter Space", "选中"],
     ],
-    ActionBar: [["← →", "移动焦点"]],
-    ToolRail: [["↑ ↓", "移动焦点"]],
+    StatusPill: [["无", "只读状态，使用文字区分含义"]],
+    StatCard: [["无", "只读指标，注明计量单位"]],
+    TextDiff: [["无", "静态差异，由外部控件切换模式"]],
+    Timeline: [["Enter Space", "切换可折叠步骤"]],
+    TerminalStream: [
+      ["Tab", "聚焦日志"],
+      ["↑ ↓ ← →", "滚动查看输出"],
+    ],
+    SourceStack: [
+      ["Enter Space", "打开来源清单"],
+      ["Esc", "关闭清单"],
+    ],
+    ActionBar: [
+      ["← →", "移动焦点"],
+      ["Home End", "首项或末项"],
+      ["Enter Space", "激活操作"],
+    ],
+    ToolRail: [
+      ["↑ ↓", "移动焦点"],
+      ["Home End", "首项或末项"],
+      ["Enter Space", "激活工具"],
+    ],
     Reasoning: [["Enter Space", "展开或折叠"]],
     Citation: [
       ["Enter Space", "查看来源"],
       ["Esc", "关闭"],
     ],
-    Composer: [["Cmd/Ctrl Enter", "提交"]],
+    Composer: [
+      ["Cmd/Ctrl Enter", "提交"],
+      ["Shift Enter", "换行"],
+      ["Enter", "默认换行，开启 submitOnEnter 后提交"],
+    ],
     Tabs: [
       ["← →", "切换水平标签页"],
       ["Home End", "转到首项或末项"],

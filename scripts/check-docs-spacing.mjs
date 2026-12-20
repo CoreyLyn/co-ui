@@ -49,7 +49,7 @@ try {
   const nav = page.locator('nav[aria-label="文档导航"]');
   await nav.waitFor();
   const routes = await nav.locator("a").evaluateAll(links => links.map(a => a.hash));
-  for (const path of ["", "getting-started", "tokens", "ai", "components", ...catalog.map(c => "components/" + c.slug)]) {
+  for (const path of ["", "getting-started", "tokens", "ai", "components", "patterns", ...catalog.map(c => "components/" + c.slug)]) {
     if (!routes.includes("#/" + path)) throw Error("缺少文档路由 " + path);
   }
   for (const route of routes) {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  PanelsTopLeft,
   Blocks,
   Menu,
   Search,
@@ -42,13 +43,15 @@ import {
 import { catalog, byGroup } from "./data/catalog";
 import { version } from "../package.json";
 import { Theme, usePreferences, accents } from "./theme-state";
-import { CommandSearch } from "./components/CommandSearch";
+import { keywords, CommandSearch } from "./components/CommandSearch";
 import { Home } from "./pages/HomePage";
 import { Index } from "./pages/ComponentsIndexPage";
 import { Detail } from "./pages/ComponentDetailPage";
 import { Guide } from "./pages/GettingStartedPage";
 import { Tokens } from "./pages/TokensPage";
 import { Ai } from "./pages/AiPage";
+import { Patterns } from "./pages/PatternsPage";
+import { patterns } from "./data/patterns";
 import "./style.css";
 
 const intro = [
@@ -57,10 +60,23 @@ const intro = [
   { title: "Token 与主题定制", name: "Tokens", icon: SwatchBook, slug: "tokens" },
   { title: "AI 协作", name: "llms.txt", icon: Bot, slug: "ai" },
   { title: "全部组件", name: "Components", icon: LayoutGrid, slug: "components" },
+  { title: "AI Agent 范式", name: "Patterns", icon: PanelsTopLeft, slug: "patterns" },
 ].map((item) => ({ ...item, group: "入门", href: "#/" + item.slug }));
 const pages = [
   ...intro,
   ...catalog.map((item) => ({ ...item, href: "#/components/" + item.slug, icon: null })),
+];
+const searchPages = [
+  ...pages,
+  ...patterns.map((p) => ({
+    ...p,
+    group: "AI Agent 范式",
+    description: [p.group, p.description, p.keywords, ...p.components, ...p.components.map(keywords)].join(
+      " ",
+    ),
+    icon: PanelsTopLeft,
+    href: "#/patterns/" + p.id,
+  })),
 ];
 const groups = byGroup(pages);
 function Navigation({ hash, close }: { hash: string; close?: () => void }) {
@@ -76,7 +92,7 @@ function Navigation({ hash, close }: { hash: string; close?: () => void }) {
               aria-current={p.href === hash ? "page" : undefined}
               onClick={close}
               className={cn(
-                "flex h-8 items-center gap-2 rounded-md px-3 hover:bg-hover",
+                "flex h-8 whitespace-nowrap items-center gap-2 rounded-md px-3 hover:bg-hover",
                 p.href === hash && "bg-accent-soft font-medium text-accent-strong hover:bg-accent-soft",
               )}
             >
@@ -105,6 +121,7 @@ function focusTitle() {
 
 function App() {
   const [hash, navigate] = useState(location.hash || "#/");
+  const activeHash = hash.startsWith("#/patterns/") ? "#/patterns" : hash;
   const [menu, showMenu] = useState(false);
   const [search, showSearch] = useState(false);
   const prefs = usePreferences();
@@ -147,12 +164,12 @@ function App() {
       previousHash.current = hash;
       focusTitle();
     }
-    const page = pages.find((p) => p.href === hash);
+    const page = pages.find((p) => p.href === activeHash);
     document.title =
       page && page.slug ? (component?.name ?? page.title) + " · co-ui" : "co-ui · 桌面工作台 React 组件库";
     if (component) document.querySelector("aside a[aria-current]")?.scrollIntoView({ block: "nearest" });
     else document.querySelector("aside [data-slot=scroll-area-viewport]")?.scrollTo(0, 0);
-  }, [hash]);
+  }, [hash, activeHash]);
   const component = catalog.find((p) => hash === "#/components/" + p.slug);
   const themeLabel = dark ? "切换浅色" : "切换深色";
   return (
@@ -179,7 +196,10 @@ function App() {
             >
               <Icon icon={Search} />
               <span className="sr-only md:not-sr-only md:flex-1 md:text-left">搜索文档…</span>
-              <KbdGroup className="hidden md:inline-flex"><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+              <KbdGroup className="hidden md:inline-flex">
+                <Kbd>⌘</Kbd>
+                <Kbd>K</Kbd>
+              </KbdGroup>
             </Button>
             <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>
@@ -223,7 +243,7 @@ function App() {
         </header>
         <aside className="fixed bottom-0 left-0 top-14 hidden w-56 border-r border-line md:block">
           <ScrollArea className="h-full">
-            <Navigation hash={hash} />
+            <Navigation hash={activeHash} />
           </ScrollArea>
         </aside>
         <Drawer open={menu} onOpenChange={showMenu}>
@@ -234,7 +254,7 @@ function App() {
             </DrawerHeader>
             <DrawerBody>
               <Navigation
-                hash={hash}
+                hash={activeHash}
                 close={() => {
                   leavingDialog.current = true;
                   showMenu(false);
@@ -247,6 +267,8 @@ function App() {
           <div key={hash} className="mx-auto max-w-256 px-4 py-8 md:px-12">
             {component ? (
               <Detail item={component} />
+            ) : activeHash === "#/patterns" ? (
+              <Patterns id={hash.split("/")[2]} />
             ) : hash === "#/tokens" ? (
               <Tokens />
             ) : hash === "#/components" ? (
@@ -264,7 +286,7 @@ function App() {
         </main>
         {search && (
           <CommandSearch
-            pages={pages}
+            pages={searchPages}
             go={(href) => {
               leavingDialog.current = true;
               showSearch(false);

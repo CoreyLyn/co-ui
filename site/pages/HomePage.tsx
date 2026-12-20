@@ -177,6 +177,9 @@ export function Home() {
           <a href="#/tokens">主题定制器</a>
         </Button>
         <Button asChild variant="ghost">
+          <a href="#/patterns">AI Agent 范式</a>
+        </Button>
+        <Button asChild variant="ghost">
           <a href="#/ai">AI 协作</a>
         </Button>
       </div>

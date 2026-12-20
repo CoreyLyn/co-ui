@@ -15298,6 +15298,13 @@ export const api:Record<string,Part[]>={
       "name": "Reasoning",
       "props": [
         {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "受控打开状态"
+        },
+        {
           "name": "streaming",
           "type": "boolean",
           "required": false,
@@ -16210,6 +16217,13 @@ export const api:Record<string,Part[]>={
           "doc": "提供名称的元素 ID"
         },
         {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false,
+          "initial": "—",
+          "doc": "点击回调"
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "required": false,
@@ -16283,6 +16297,13 @@ export const api:Record<string,Part[]>={
           "doc": "提供名称的元素 ID"
         },
         {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false,
+          "initial": "—",
+          "doc": "点击回调"
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "required": false,
@@ -16306,6 +16327,20 @@ export const api:Record<string,Part[]>={
     {
       "name": "ComposerInput",
       "props": [
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLTextAreaElement>",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
         {
           "name": "maxRows",
           "type": "number",
@@ -16370,11 +16405,25 @@ export const api:Record<string,Part[]>={
           "doc": "子内容"
         },
         {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLTextAreaElement, HTMLTextAreaElement>",
+          "required": false,
+          "initial": "—",
+          "doc": "内容变化回调"
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "required": false,
           "initial": "—",
           "doc": "禁用控件"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
         },
         {
           "name": "readOnly",
@@ -16389,6 +16438,20 @@ export const api:Record<string,Part[]>={
           "required": false,
           "initial": "—",
           "doc": "必填"
+        },
+        {
+          "name": "value",
+          "type": "string | number | readonly string[]",
+          "required": false,
+          "initial": "—",
+          "doc": "受控值"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[]",
+          "required": false,
+          "initial": "—",
+          "doc": "初始值"
         },
         {
           "name": "onSubmit",

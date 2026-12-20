@@ -12,6 +12,14 @@ html[data-theme] 支持 light / dark，省略时跟随系统。data-density 为 
 默认密度下，导航 2px，KbdGroup / Badge 4px，Inline / Footer 8px，Stack / Form 12px，区块 16–24px。
 多个原子控件并排或堆叠时必须使用 KbdGroup、Stack、Inline、Form 或显式 gap-*。仅在刻意无缝拼接时使用零间距。
 Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 / 8 / 12 / 16 / 24px。
+
+## AI Agent 范式（6 大组合配方） · #/patterns
+- 流式回答与溯源 · Live Answer (#/patterns/LiveAnswer) 回放生成过程，悬停查看引用，或为回答提供反馈。 推荐组合 Reasoning + Citation + SourceStack + ActionBar + Tooltip + Switch + IconButton + Icon
+- 智能输入工作栏 · Agent Composer (#/patterns/AgentComposer) 整理附件、选择模型和工具，用 ⌘ / Ctrl + Enter 发送消息。 推荐组合 Composer + Chip + Select + Switch + Kbd + Button
+- 高风险权限审批 · Permission Gate & Decision Prompt (#/patterns/PermissionGate) 预览写入命令，选择备份策略并限定授权范围。 推荐组合 Banner + TerminalStream + RadioGroup + Button
+- 计划评审与修改对比 · Plan Review & Diff (#/patterns/PlanReview) 逐步检查计划，切换行内与逐行差异后批准或打回。 推荐组合 Timeline + StatusPill + TextDiff + Select + Button
+- 运行轨迹与上下文配额 · Run Trace & Context Meter (#/patterns/RunTrace) 展开步骤查看日志，切换用量观察上下文警戒区间。 推荐组合 Timeline + TerminalStream + StatCard + Meter + Button
+- 工作区文件树与工具轨 · Workspace Explorer (#/patterns/WorkspaceExplorer) 切换项目与最近记录，用方向键定位文件，按回车预览。 推荐组合 ToolRail + Tree + Code + TextDiff + TerminalStream + IconButton + Icon
 详见 co-ui/llms-full.txt 和 dist/index.d.ts。
 
 ## 按钮与链接

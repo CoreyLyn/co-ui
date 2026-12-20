@@ -13,6 +13,532 @@ html[data-theme] 支持 light / dark，省略时跟随系统。data-density 为 
 多个原子控件并排或堆叠时必须使用 KbdGroup、Stack、Inline、Form 或显式 gap-*。仅在刻意无缝拼接时使用零间距。
 Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 / 8 / 12 / 16 / 24px。
 
+## AI Agent 范式（6 大组合配方） · #/patterns
+- 流式回答与溯源 · Live Answer (#/patterns/LiveAnswer) 回放生成过程，悬停查看引用，或为回答提供反馈。 推荐组合 Reasoning + Citation + SourceStack + ActionBar + Tooltip + Switch + IconButton + Icon
+- 智能输入工作栏 · Agent Composer (#/patterns/AgentComposer) 整理附件、选择模型和工具，用 ⌘ / Ctrl + Enter 发送消息。 推荐组合 Composer + Chip + Select + Switch + Kbd + Button
+- 高风险权限审批 · Permission Gate & Decision Prompt (#/patterns/PermissionGate) 预览写入命令，选择备份策略并限定授权范围。 推荐组合 Banner + TerminalStream + RadioGroup + Button
+- 计划评审与修改对比 · Plan Review & Diff (#/patterns/PlanReview) 逐步检查计划，切换行内与逐行差异后批准或打回。 推荐组合 Timeline + StatusPill + TextDiff + Select + Button
+- 运行轨迹与上下文配额 · Run Trace & Context Meter (#/patterns/RunTrace) 展开步骤查看日志，切换用量观察上下文警戒区间。 推荐组合 Timeline + TerminalStream + StatCard + Meter + Button
+- 工作区文件树与工具轨 · Workspace Explorer (#/patterns/WorkspaceExplorer) 切换项目与最近记录，用方向键定位文件，按回车预览。 推荐组合 ToolRail + Tree + Code + TextDiff + TerminalStream + IconButton + Icon
+
+### Live Answer
+import { useEffect, useState } from "react";
+import { Check, Copy, RefreshCw, ThumbsUp, ThumbsDown } from "lucide-react";
+import {
+  Reasoning,
+  ReasoningContent,
+  ReasoningTrigger,
+  SourceStack,
+  Citation,
+  TooltipProvider,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  ActionBar,
+  IconButton,
+  Icon,
+  Switch,
+} from "co-ui";
+const sources = [
+  {
+    label: "MDN",
+    title: "文本编辑元素",
+    excerpt: "用 ins 和 del 表示新增与删除。",
+    href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ins",
+  },
+  {
+    label: "W3C",
+    title: "工具栏键盘导航",
+    excerpt: "Tab 进入工具栏，方向键切换操作。",
+    href: "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
+  },
+];
+const answer = "用 ins 和 del 标记修订，让读者能区分新增与删除。把相关操作放在同一工具栏，支持方向键导航。";
+export default function LiveAnswer() {
+  const [length, setLength] = useState(answer.length);
+  const [vote, setVote] = useState("");
+  const [copy, setCopy] = useState("");
+  const streaming = length < answer.length;
+  useEffect(() => {
+    if (!streaming) return;
+    const timer = setInterval(() => setLength((n) => Math.min(n + 1, answer.length)), 65);
+    return () => clearInterval(timer);
+  }, [streaming]);
+  useEffect(() => {
+    if (copy) {
+      const timer = setTimeout(() => setCopy(""), 1800);
+      return () => clearTimeout(timer);
+    }
+  }, [copy]);
+  function replay() {
+    setLength(0);
+    setVote("");
+    setCopy("");
+  }
+  return (
+    <div className="grid gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <Reasoning defaultOpen streaming={streaming} meta={(length * 0.065).toFixed(1) + " s"}>
+          <ReasoningTrigger>{streaming ? "正在核对资料" : "已核对 2 个来源"}</ReasoningTrigger>
+          <ReasoningContent>先确认修订语义，再核对键盘操作。</ReasoningContent>
+        </Reasoning>
+        <label className="flex items-center gap-2 text-sm">
+          <Switch
+            size="sm"
+            checked={streaming}
+            onCheckedChange={(v) => (v ? replay() : setLength(answer.length))}
+          />
+          流式
+        </label>
+      </div>
+      <TooltipProvider>
+        <p className="leading-7">
+          {answer.slice(0, length)}{" "}
+          {!streaming &&
+            sources.map(({ title, excerpt, href }, i) => (
+              <Tooltip key={title}>
+                <TooltipTrigger asChild>
+                  <Citation label={"[" + (i + 1) + "]"} {...{ title, excerpt, href }} className="mx-0.5" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <strong>{title}</strong>
+                  <p>{excerpt}</p>
+                </TooltipContent>
+              </Tooltip>
+            ))}
+        </p>
+      </TooltipProvider>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <SourceStack label="2 个来源" items={sources} />
+        <ActionBar aria-label="回答操作">
+          <IconButton
+            label={copy || "复制回答"}
+            disabled={streaming}
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(answer);
+                setCopy("已复制");
+              } catch {
+                setCopy("请手动复制");
+              }
+            }}
+          >
+            <Icon icon={copy === "已复制" ? Check : Copy} />
+          </IconButton>
+          <IconButton label="重新生成" onClick={replay}>
+            <Icon icon={RefreshCw} />
+          </IconButton>
+          {["赞", "踩"].map((v) => (
+            <IconButton
+              key={v}
+              label={v}
+              aria-pressed={vote === v}
+              variant={vote === v ? "primary" : "ghost"}
+              onClick={() => setVote(vote === v ? "" : v)}
+            >
+              <Icon icon={v === "赞" ? ThumbsUp : ThumbsDown} />
+            </IconButton>
+          ))}
+        </ActionBar>
+      </div>
+    </div>
+  );
+}
+
+
+### Agent Composer
+import { useState } from "react";
+import {
+  Composer,
+  ComposerAttachments,
+  ComposerInput,
+  ComposerFooter,
+  Chip,
+  Select,
+  SelectOption,
+  Switch,
+  Button,
+  KbdGroup,
+  Kbd,
+} from "co-ui";
+const files = ["notes.md", "plan.txt"];
+export default function AgentComposer() {
+  const [attachments, setFiles] = useState(files);
+  const [draft, setDraft] = useState("对比两份记录，列出下周需要确认的事项。");
+  const [model, setModel] = useState("标准");
+  const [tools, setTools] = useState(true);
+  const [sent, setSent] = useState("");
+  function send(value: string) {
+    if (!value.trim()) return;
+    setSent([model, tools ? "工具已启用" : "仅文本", ...attachments, value].join(" · "));
+    setDraft("");
+    setFiles([]);
+  }
+  return (
+    <div className="grid gap-3">
+      {sent && (
+        <p role="status" className="justify-self-end rounded-xl bg-accent-soft p-3 wrap-anywhere">
+          已发送 · {sent}
+        </p>
+      )}
+      <Composer>
+        <ComposerAttachments>
+          {attachments.map((file) => (
+            <Chip
+              key={file}
+              removeLabel={"移除 " + file}
+              onRemove={() => setFiles(attachments.filter((f) => f !== file))}
+            >
+              {file}
+            </Chip>
+          ))}
+          {attachments.length < files.length && (
+            <Button size="sm" variant="ghost" onClick={() => setFiles(files)}>
+              恢复附件
+            </Button>
+          )}
+        </ComposerAttachments>
+        <ComposerInput
+          aria-label="提问"
+          placeholder="输入后继续对话…"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onSubmit={send}
+        />
+        <ComposerFooter className="flex-wrap">
+          <div className="flex items-center gap-3">
+            <Select
+              wrapperClassName="w-24 max-md:w-24"
+              size="sm"
+              aria-label="模型"
+              value={model}
+              onChange={(e) => setModel(e.target.value)}
+            >
+              {["标准", "快速", "推理"].map((m) => (
+                <SelectOption key={m} value={m}>
+                  {m}
+                </SelectOption>
+              ))}
+            </Select>
+            <label className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm">
+              <Switch size="sm" checked={tools} onCheckedChange={setTools} />
+              工具
+            </label>
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+            <KbdGroup>
+              <Kbd>⌘</Kbd>
+              <Kbd>↵</Kbd>
+            </KbdGroup>
+            <Button variant="primary" size="sm" disabled={!draft.trim()} onClick={() => send(draft)}>
+              发送
+            </Button>
+          </div>
+        </ComposerFooter>
+      </Composer>
+    </div>
+  );
+}
+
+
+### Permission Gate & Decision Prompt
+import { useState } from "react";
+import { Banner, TerminalStream, TerminalStreamLine, RadioGroup, RadioGroupItem, Button } from "co-ui";
+export default function PermissionGate() {
+  const [policy, setPolicy] = useState("先备份");
+  const [decision, setDecision] = useState("");
+  if (decision)
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <div role="status">
+          <Banner
+            tone={decision === "拒绝" ? "info" : "success"}
+            title={decision === "拒绝" ? "已拒绝" : decision + " · " + policy}
+            description="仅模拟审批，未执行命令或保存权限。"
+          />
+        </div>
+        <Button
+          onClick={() => {
+            setDecision("");
+            setPolicy("先备份");
+          }}
+        >
+          重置
+        </Button>
+      </div>
+    );
+  return (
+    <div className="grid gap-3">
+      <Banner
+        tone="warning"
+        title="将覆盖现有配置"
+        description="请核对目标文件。始终允许仅适用于当前工作区的同一命令。"
+      />
+      <TerminalStream header="待执行 · 本地模拟">
+        <TerminalStreamLine className="w-full whitespace-pre-wrap">
+          $ {policy === "先备份" && "cp config.json config.bak && "}cp draft.json config.json
+        </TerminalStreamLine>
+      </TerminalStream>
+      <RadioGroup
+        aria-label="写入策略"
+        value={policy}
+        onValueChange={setPolicy}
+        className="flex flex-wrap gap-4"
+      >
+        {["先备份", "直接覆盖"].map((p) => (
+          <label key={p} className="inline-flex items-center gap-2">
+            <RadioGroupItem value={p} />
+            {p}
+          </label>
+        ))}
+      </RadioGroup>
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {["拒绝", "始终允许", "允许本次"].map((d) => (
+          <Button
+            key={d}
+            size="sm"
+            variant={d === "拒绝" ? "ghost" : d === "允许本次" ? "primary" : "default"}
+            onClick={() => setDecision(d)}
+          >
+            {d}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+### Plan Review & Diff
+import { useState } from "react";
+import {
+  Timeline,
+  TimelineItem,
+  TimelineHeader,
+  TimelineTitle,
+  StatusPill,
+  TextDiff,
+  Button,
+  Select,
+  SelectOption,
+} from "co-ui";
+export default function PlanReview() {
+  const [lines, setLines] = useState(false);
+  const [status, setStatus] = useState("待评审");
+  return (
+    <div className="grid gap-4">
+      <Timeline>
+        <TimelineItem status="done">
+          <TimelineHeader>
+            <TimelineTitle>核对同步频率</TimelineTitle>
+            <StatusPill size="sm" tone="success">
+              已完成
+            </StatusPill>
+          </TimelineHeader>
+        </TimelineItem>
+        <TimelineItem status={status === "已批准" ? "done" : status === "已打回" ? "warning" : "active"}>
+          <TimelineHeader>
+            <TimelineTitle>调整自动同步计划</TimelineTitle>
+            <StatusPill
+              size="sm"
+              tone={status === "已批准" ? "success" : status === "已打回" ? "warning" : "accent"}
+            >
+              {status}
+            </StatusPill>
+          </TimelineHeader>
+        </TimelineItem>
+      </Timeline>
+      <div className="flex items-center justify-between gap-2 border-t border-line pt-3">
+        <span className="font-mono text-sm">schedule.md</span>
+        <Select
+          wrapperClassName="w-32 max-md:w-32"
+          size="sm"
+          aria-label="对比模式"
+          value={lines ? "lines" : "inline"}
+          onChange={(e) => setLines(e.target.value === "lines")}
+        >
+          <SelectOption value="inline">行内 inline</SelectOption>
+          <SelectOption value="lines">逐行 lines</SelectOption>
+        </Select>
+      </div>
+      <TextDiff
+        mode={lines ? "lines" : "inline"}
+        before="每天同步一次，保留 7 天历史。"
+        after="每小时同步一次，保留 30 天历史。"
+      />
+      <div className="flex justify-end gap-2">
+        {status === "待评审" ? (
+          <>
+            <Button size="sm" onClick={() => setStatus("已打回")}>
+              打回
+            </Button>
+            <Button size="sm" variant="primary" onClick={() => setStatus("已批准")}>
+              批准
+            </Button>
+          </>
+        ) : (
+          <Button size="sm" onClick={() => setStatus("待评审")}>
+            重新评审
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
+### Run Trace & Context Meter
+import { useState } from "react";
+import {
+  Timeline,
+  TimelineItem,
+  TimelineHeader,
+  TimelineTitle,
+  TimelineMeta,
+  TimelineBody,
+  TerminalStream,
+  TerminalStreamLine,
+  StatCard,
+  StatCardLabel,
+  StatCardValue,
+  Meter,
+  Button,
+} from "co-ui";
+export default function RunTrace() {
+  const [usage, setUsage] = useState(76);
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      <Timeline>
+        {["读取索引", "校验引用", "生成摘要"].map((step, i) => (
+          <TimelineItem key={step} status={i === 2 ? "active" : "done"} collapsible defaultOpen={i === 0}>
+            <TimelineHeader>
+              <TimelineTitle>{step}</TimelineTitle>
+              <TimelineMeta>{["0.6 s", "1.2 s", "运行中"][i]}</TimelineMeta>
+            </TimelineHeader>
+            <TimelineBody>
+              <TerminalStream>
+                <TerminalStreamLine level={i === 2 ? "info" : "success"}>
+                  {["✓ 12 files indexed", "✓ 24 links checked", "Writing summary…"][i]}
+                </TerminalStreamLine>
+              </TerminalStream>
+            </TimelineBody>
+          </TimelineItem>
+        ))}
+      </Timeline>
+      <div className="grid content-start gap-3">
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            ["总耗时", "3.8 s"],
+            ["Token", usage + "k"],
+            ["步骤", "3 / 3"],
+          ].map(([label, value]) => (
+            <StatCard key={label} className="p-2">
+              <StatCardLabel>{label}</StatCardLabel>
+              <StatCardValue size="sm">{value}</StatCardValue>
+            </StatCard>
+          ))}
+        </div>
+        <div className="flex items-center justify-between gap-2 text-sm">
+          <span>上下文 · 100k</span>
+          <span>
+            {usage >= 90 ? "即将耗尽" : usage >= 70 ? "偏高" : "充足"} · {usage}%
+          </span>
+        </div>
+        <Meter aria-label="上下文占用" value={usage} />
+        <div className="flex gap-2">
+          {[42, 76, 92].map((n) => (
+            <Button
+              size="sm"
+              key={n}
+              aria-pressed={usage === n}
+              variant={usage === n ? "primary" : "default"}
+              onClick={() => setUsage(n)}
+            >
+              {n}%
+            </Button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+### Workspace Explorer
+import { useState } from "react";
+import { Files, History, Folder, FileText } from "lucide-react";
+import {
+  ToolRail,
+  IconButton,
+  Icon,
+  Tree,
+  TreeItem,
+  Code,
+  TextDiff,
+  TerminalStream,
+  TerminalStreamLine,
+} from "co-ui";
+const previews: Record<string, React.ReactNode> = {
+  "config.ts": <Code>export const limit = 32</Code>,
+  "notes.md": <TextDiff mode="lines" before="试运行" after="正式启用" />,
+  "build.log": (
+    <TerminalStream>
+      <TerminalStreamLine>$ npm run build</TerminalStreamLine>
+      <TerminalStreamLine level="success">✓ 12 modules built</TerminalStreamLine>
+    </TerminalStream>
+  ),
+};
+export default function WorkspaceExplorer() {
+  const [recent, setRecent] = useState(false);
+  const [file, setFile] = useState("config.ts");
+  const group = recent ? "最近打开" : "项目文件";
+  const names = recent ? ["build.log", "notes.md"] : Object.keys(previews);
+  return (
+    <div className="flex items-start gap-3">
+      <ToolRail aria-label="工作区面板">
+        {[Files, History].map((icon, i) => (
+          <IconButton
+            key={i}
+            label={i ? "最近打开" : "项目文件"}
+            aria-pressed={recent === !!i}
+            variant={recent === !!i ? "primary" : "ghost"}
+            onClick={() => {
+              setRecent(!!i);
+              setFile(i ? "build.log" : "config.ts");
+            }}
+          >
+            <Icon icon={icon} />
+          </IconButton>
+        ))}
+      </ToolRail>
+      <div className="grid min-w-0 flex-1 gap-3 md:grid-cols-3">
+        <Tree
+          key={group}
+          aria-label={group}
+          selectedKey={file}
+          onSelect={(key) => {
+            if (key in previews) setFile(key);
+          }}
+          defaultExpandedKeys={["root"]}
+        >
+          <TreeItem value="root" label={group} icon={<Icon icon={Folder} />}>
+            {names.map((name) => (
+              <TreeItem key={name} value={name} label={name} icon={<Icon icon={FileText} />} />
+            ))}
+          </TreeItem>
+        </Tree>
+        <div className="min-w-0 overflow-hidden rounded-lg border border-line bg-canvas md:col-span-2">
+          <div className="border-b border-line bg-surface px-3 py-2 font-mono text-sm">{file}</div>
+          <div className="min-h-28 overflow-auto p-3 wrap-anywhere" aria-live="polite">
+            {previews[file]}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
 ## 设计令牌
 --color-warning: light-dark(#795313, #efca82)
 --color-surface-secondary: light-dark(#f1f0ed, #292927)
@@ -4445,7 +4971,7 @@ export default function Example() {
   );
 }
 
-使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
 
 #### StatusPill · data-slot: status-pill
 - size?: "sm" | "md" | null = "md" 尺寸
@@ -4459,6 +4985,7 @@ export default function Example() {
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
+无 → 只读状态，使用文字区分含义
 
 ### Timeline · 时间线
 按顺序展示步骤。可折叠项以 TimelineHeader 作为第一个子元素。
@@ -4515,7 +5042,7 @@ export default function Example() {
   );
 }
 
-使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
 
 #### TimelineItem · data-slot: timeline-item
 - status?: "done" | "warning" | "pending" | "active" | "error" = "pending"
@@ -4568,6 +5095,7 @@ export default function Example() {
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
+Enter Space → 切换可折叠步骤
 
 ### Reasoning · 折叠说明
 按需展示处理过程，触发文字置于内容之前。
@@ -4592,6 +5120,7 @@ export default function Example() {
 使用建议 · 提供可访问名称，不要移除键盘焦点环。
 
 #### Reasoning · data-slot: reasoning
+- open?: boolean 受控打开状态
 - streaming?: boolean 展示处理中的脉动指示。
 - meta?: ReactNode 显示在触发文字和箭头之间的补充信息。
 - defaultOpen?: boolean = false 初始打开状态
@@ -4656,7 +5185,7 @@ export default function Example() {
   );
 }
 
-使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
 
 #### StatCard · data-slot: stat-card
 - className?: string 追加样式
@@ -4699,6 +5228,7 @@ export default function Example() {
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
+无 → 只读指标，注明计量单位
 
 ### TextDiff · 文本差异
 传入原文与改稿，或按顺序提供 equal、add、remove 片段。
@@ -4728,7 +5258,7 @@ export default function Example() {
   );
 }
 
-使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
 
 #### TextDiff · data-slot: text-diff
 - mode?: "inline" | "lines" = "inline"
@@ -4740,6 +5270,7 @@ export default function Example() {
 - aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
+无 → 静态差异，由外部控件切换模式
 
 ### TerminalStream · 终端输出
 逐行追加日志，使用可辨认的文字说明级别。
@@ -4786,7 +5317,7 @@ export default function Example() {
   );
 }
 
-使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
 
 #### TerminalStream · data-slot: terminal-stream
 - header?: ReactNode
@@ -4807,6 +5338,8 @@ export default function Example() {
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
+Tab → 聚焦日志
+↑ ↓ ← → → 滚动查看输出
 
 ### Tree · 树形视图
 为每项提供唯一 value 和可读标签，按层级嵌套子项。
@@ -4914,6 +5447,7 @@ export default function Example() {
 - aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
+- onClick?: MouseEventHandler<HTMLButtonElement> 点击回调
 - disabled?: boolean 禁用控件
 Enter Space → 查看来源
 Esc → 关闭
@@ -4940,7 +5474,7 @@ export default function Example() {
   );
 }
 
-使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
 
 #### SourceStack · data-slot: source-stack
 - items: readonly SourceStackItem[] 按顺序提供来源名称、可选图标和链接。
@@ -4951,8 +5485,11 @@ export default function Example() {
 - aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
+- onClick?: MouseEventHandler<HTMLButtonElement> 点击回调
 - disabled?: boolean 禁用控件
 - max?: number = 3 最多叠放的来源数量，弹层仍展示全部来源。
+Enter Space → 打开来源清单
+Esc → 关闭清单
 
 ### Composer · 多行输入
 输入区自动增高。传入 onSubmit 启用快捷提交，Shift + Enter 保留换行。
@@ -5007,6 +5544,8 @@ export default function Example() {
 使用建议 · 提供可访问名称，不要移除键盘焦点环。
 
 #### ComposerInput · data-slot: composer-input
+- onKeyDown?: KeyboardEventHandler<HTMLTextAreaElement>
+- rows?: number
 - maxRows?: number = 8 达到行数上限后改为内部滚动。
 - submitOnEnter?: boolean = false 允许单独按 Enter 提交，Shift + Enter 换行。
 - className?: string 追加样式
@@ -5016,9 +5555,13 @@ export default function Example() {
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
+- onChange?: ChangeEventHandler<HTMLTextAreaElement, HTMLTextAreaElement> 内容变化回调
 - disabled?: boolean 禁用控件
+- placeholder?: string
 - readOnly?: boolean 只读
 - required?: boolean 必填
+- value?: string | number | readonly string[] 受控值
+- defaultValue?: string | number | readonly string[] 初始值
 - onSubmit?: ((value: string) => void) 收到输入文本，提交后由调用方决定是否清空。
 
 #### Composer · data-slot: composer
@@ -5053,6 +5596,8 @@ export default function Example() {
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
 Cmd/Ctrl Enter → 提交
+Shift Enter → 换行
+Enter → 默认换行，开启 submitOnEnter 后提交
 
 ### ActionBar · 操作条
 为相关操作提供单一 Tab 入口，支持普通和悬浮外观。
@@ -5093,6 +5638,8 @@ export default function Example() {
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
 ← → → 移动焦点
+Home End → 首项或末项
+Enter Space → 激活操作
 
 ### ToolRail · 工具轨
 在侧边竖向排列工具，为每个按钮提供名称。
@@ -5129,3 +5676,5 @@ export default function Example() {
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
 ↑ ↓ → 移动焦点
+Home End → 首项或末项
+Enter Space → 激活工具
