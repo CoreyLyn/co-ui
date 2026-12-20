@@ -27,6 +27,14 @@ export const AllStates: StoryObj = {
     await expect(send).toHaveBeenCalledWith("hello");
     await userEvent.keyboard("{Enter}{Enter}{Enter}");
     await expect(input.scrollHeight).toBeGreaterThan(input.clientHeight);
+    if (CSS.supports("selector(::-webkit-scrollbar)")) {
+      const track = getComputedStyle(input, "::-webkit-scrollbar-track");
+      await expect(track.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+      await expect(track.borderWidth).toBe("0px");
+      await expect(track.boxShadow).toBe("none");
+      await expect(getComputedStyle(input, "::-webkit-scrollbar-button").display).toBe("none");
+      await expect(getComputedStyle(input, "::-webkit-scrollbar-thumb").backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    }
   },
 };
 export const AllStatesDark: StoryObj = { ...AllStates, globals: { theme: "dark" } };

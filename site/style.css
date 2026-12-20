@@ -39,3 +39,8 @@ main [data-slot="tabs-content"][data-state="inactive"] {
     @apply rounded-none border-b-2 border-transparent aria-selected:border-accent aria-selected:bg-transparent;
   }
 }
+
+/* 桌面侧栏使用 ScrollArea 自绘滚动条，移动侧栏由 DrawerBody 处理。 */
+:root, main pre, main .overflow-auto {
+  @apply subtle-scrollbar;
+}
