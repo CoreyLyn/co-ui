@@ -1,5 +1,7 @@
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
+  Icon,
   PageTitle,
   Card,
   Badge,
@@ -48,7 +50,7 @@ export function Ai() {
               <CopyButton text value={file} label="复制全文" />
               <CopyButton text value={new URL("./" + names[i], location.href).href} label="复制直链" />
               <Button size="sm" asChild variant="ghost">
-                <a href={"./" + names[i]}>打开原始文件 ↗</a>
+                <a href={"./" + names[i]}>打开原始文件 <Icon icon={ArrowUpRight} /></a>
               </Button>
             </div>
           </Card>

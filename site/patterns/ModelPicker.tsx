@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import {
   Popover,
@@ -5,6 +6,7 @@ import {
   PopoverContent,
   SegmentedControl,
   SegmentedControlItem,
+  Icon,
   Badge,
   Button,
 } from "../../src";
@@ -21,7 +23,10 @@ export default function ModelPicker() {
     <div className="flex flex-wrap items-center gap-3">
       <Popover open={open} onOpenChange={show}>
         <PopoverTrigger asChild>
-          <Button>模型 · {model.name} ⌄</Button>
+          <Button>
+            <span>模型 · {model.name}</span>
+            <Icon icon={ChevronDown} />
+          </Button>
         </PopoverTrigger>
         <PopoverContent align="start" aria-label="选择模型" className="grid gap-3">
           <SegmentedControl fullWidth aria-label="任务类型" value={kind} onValueChange={filter}>

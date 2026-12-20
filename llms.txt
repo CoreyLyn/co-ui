@@ -15,7 +15,7 @@ Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 
 
 ## AI Agent 范式（12 大组合配方） · #/patterns
 - 流式回答与溯源 · Live Answer (#/patterns/LiveAnswer) 回放生成过程，悬停查看引用，或为回答提供反馈。 推荐组合 Button + Reasoning + Chip + ThinkingIndicator + SourceStack + ActionBar + HoverCard + Switch + IconButton + Icon
-- 智能输入工作栏 · Agent Composer (#/patterns/AgentComposer) 整理附件、选择模型和工具，用 ⌘ / Ctrl + Enter 发送消息。 推荐组合 Composer + FileDropzone + ThinkingIndicator + Select + Switch + Kbd + Button
+- 智能输入工作栏 · Agent Composer (#/patterns/AgentComposer) 整理附件、选择模型和工具，用 ⌘ / Ctrl + Enter 发送消息。 推荐组合 Composer + FileDropzone + ThinkingIndicator + Select + Switch + Kbd + Button + IconButton
 - 高风险权限审批 · Permission Gate (#/patterns/PermissionGate) 预览写入命令，选择备份策略并限定授权范围。 推荐组合 Banner + TerminalStream + RadioGroup + Button
 - 结构化决策提示 · Decision Prompt (#/patterns/DecisionPrompt) 选择交付格式，或写下自定义要求。 推荐组合 RadioGroup + Input + Button
 - 计划评审与逐段对比 · Plan Review & Diff (#/patterns/PlanReview) 逐步检查计划，切换行内与逐行差异后批准或打回。 推荐组合 SegmentedControl + StatusPill + TextDiff + Button

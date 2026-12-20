@@ -26,7 +26,7 @@ export const patterns = [
     group: "对话与输入",
     description: "整理附件、选择模型和工具，用 ⌘ / Ctrl + Enter 发送消息。",
     keywords: "多行 提问 快捷键",
-    components: ["Composer", "FileDropzone", "ThinkingIndicator", "Select", "Switch", "Kbd", "Button"],
+    components: ["Composer", "FileDropzone", "ThinkingIndicator", "Select", "Switch", "Kbd", "Button", "IconButton"],
   },
   {
     id: "PermissionGate",

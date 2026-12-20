@@ -15,7 +15,7 @@ Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 
 
 ## AI Agent 范式（12 大组合配方） · #/patterns
 - 流式回答与溯源 · Live Answer (#/patterns/LiveAnswer) 回放生成过程，悬停查看引用，或为回答提供反馈。 推荐组合 Button + Reasoning + Chip + ThinkingIndicator + SourceStack + ActionBar + HoverCard + Switch + IconButton + Icon
-- 智能输入工作栏 · Agent Composer (#/patterns/AgentComposer) 整理附件、选择模型和工具，用 ⌘ / Ctrl + Enter 发送消息。 推荐组合 Composer + FileDropzone + ThinkingIndicator + Select + Switch + Kbd + Button
+- 智能输入工作栏 · Agent Composer (#/patterns/AgentComposer) 整理附件、选择模型和工具，用 ⌘ / Ctrl + Enter 发送消息。 推荐组合 Composer + FileDropzone + ThinkingIndicator + Select + Switch + Kbd + Button + IconButton
 - 高风险权限审批 · Permission Gate (#/patterns/PermissionGate) 预览写入命令，选择备份策略并限定授权范围。 推荐组合 Banner + TerminalStream + RadioGroup + Button
 - 结构化决策提示 · Decision Prompt (#/patterns/DecisionPrompt) 选择交付格式，或写下自定义要求。 推荐组合 RadioGroup + Input + Button
 - 计划评审与逐段对比 · Plan Review & Diff (#/patterns/PlanReview) 逐步检查计划，切换行内与逐行差异后批准或打回。 推荐组合 SegmentedControl + StatusPill + TextDiff + Button
@@ -29,7 +29,7 @@ Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 
 
 ### Live Answer
 import { useEffect, useState } from "react";
-import { Check, Copy, RefreshCw, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Copy, RefreshCw, ThumbsUp, ThumbsDown } from "lucide-react";
 import {
   Reasoning,
   ReasoningContent,
@@ -76,7 +76,7 @@ function ResponseVersions({ index, onChange }: { index: number; onChange: (i: nu
         disabled={!index}
         onClick={() => onChange(index - 1)}
       >
-        ‹
+        <Icon icon={ChevronLeft} />
       </Button>
       {index + 1} / {answers.length}
       <Button
@@ -86,7 +86,7 @@ function ResponseVersions({ index, onChange }: { index: number; onChange: (i: nu
         disabled={index === answers.length - 1}
         onClick={() => onChange(index + 1)}
       >
-        ›
+        <Icon icon={ChevronRight} />
       </Button>
     </div>
   );
@@ -237,6 +237,7 @@ export default function LiveAnswer() {
 
 
 ### Agent Composer
+import { ArrowUp, Square } from "lucide-react";
 import { useState } from "react";
 import {
   Composer,
@@ -251,6 +252,8 @@ import {
   SelectOption,
   Switch,
   Button,
+  Icon,
+  IconButton,
   KbdGroup,
   Kbd,
 } from "co-ui";
@@ -340,15 +343,14 @@ export default function AgentComposer() {
               <Kbd>⌘</Kbd>
               <Kbd>↵</Kbd>
             </KbdGroup>
-            {running ? (
-              <Button size="sm" onClick={() => run(false)}>
-                停止生成
-              </Button>
-            ) : (
-              <Button variant="primary" size="sm" disabled={!draft.trim()} onClick={() => send(draft)}>
-                发送
-              </Button>
-            )}
+            <IconButton
+              label={running ? "停止生成" : "发送"}
+              variant="primary"
+              disabled={!running && !draft.trim()}
+              onClick={() => (running ? run(false) : send(draft))}
+            >
+              <Icon icon={running ? Square : ArrowUp} />
+            </IconButton>
           </div>
         </ComposerFooter>
       </Composer>
@@ -733,6 +735,7 @@ export default function WorkspaceExplorer() {
 
 
 ### Model Picker
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import {
   Popover,
@@ -740,6 +743,7 @@ import {
   PopoverContent,
   SegmentedControl,
   SegmentedControlItem,
+  Icon,
   Badge,
   Button,
 } from "co-ui";
@@ -756,7 +760,10 @@ export default function ModelPicker() {
     <div className="flex flex-wrap items-center gap-3">
       <Popover open={open} onOpenChange={show}>
         <PopoverTrigger asChild>
-          <Button>模型 · {model.name} ⌄</Button>
+          <Button>
+            <span>模型 · {model.name}</span>
+            <Icon icon={ChevronDown} />
+          </Button>
         </PopoverTrigger>
         <PopoverContent align="start" aria-label="选择模型" className="grid gap-3">
           <SegmentedControl fullWidth aria-label="任务类型" value={kind} onValueChange={filter}>

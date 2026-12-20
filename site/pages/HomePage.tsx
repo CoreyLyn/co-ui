@@ -214,7 +214,7 @@ export function Home() {
         )}
       />
       <Button asChild className="mt-4">
-        <a href="#/components">探索全部 {catalog.length} 个组件 →</a>
+        <a href="#/components">探索全部 {catalog.length} 个组件 <Icon icon={ArrowRight} /></a>
       </Button>
     </>
   );
