@@ -33,14 +33,15 @@ main [data-slot="tabs-content"][data-state="inactive"] {
 }
 
 /* 工具栏和横向滚动视口会在 Tabs 与列表之间多包一层。 */
-[data-slot="tabs"][data-variant="underline"] > div:not([data-slot="tabs-content"]) > [data-slot="tabs-list"] {
+[data-scrollable-tabs] > [data-slot="tabs-list"] {
   @apply rounded-none border-b border-line bg-transparent p-0;
   & [data-slot="tabs-trigger"] {
-    @apply rounded-none border-b-2 border-transparent aria-selected:border-accent aria-selected:bg-transparent;
+    scroll-margin-inline: var(--scroll-shadow-size);
+    @apply focus-visible:-outline-offset-2 rounded-none border-b-2 border-transparent aria-selected:border-accent aria-selected:bg-transparent;
   }
 }
 
 /* 桌面侧栏使用 ScrollArea 自绘滚动条，移动侧栏由 DrawerBody 处理。 */
-:root, main pre, main .overflow-auto {
+:root, main pre, main :is(.overflow-auto, .overflow-x-auto, .overflow-y-auto) {
   @apply subtle-scrollbar;
 }

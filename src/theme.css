@@ -417,6 +417,7 @@
 @layer components {
   /* TerminalStream 的实际滚动视口为 ScrollShadow。 */
   :where(
+    [data-slot="tabs-list"],
     [data-slot="composer-input"],
     [data-slot="textarea"],
     [data-slot="terminal-stream"],

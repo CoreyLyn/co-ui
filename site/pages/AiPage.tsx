@@ -1,3 +1,4 @@
+import { ScrollableTabsList } from "../components/ScrollableTabsList";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
@@ -7,7 +8,6 @@ import {
   Badge,
   Button,
   Tabs,
-  TabsList,
   TabsTrigger,
   TabsContent,
   Accordion,
@@ -75,13 +75,13 @@ export function Ai() {
       </div>
       <h2>目录预览</h2>
       <Tabs variant="underline" defaultValue={names[0]}>
-        <TabsList aria-label="文档">
+        <ScrollableTabsList aria-label="文档">
           {names.map((n) => (
             <TabsTrigger key={n} value={n}>
               {n}
             </TabsTrigger>
           ))}
-        </TabsList>
+        </ScrollableTabsList>
         {files.map((file, i) => (
           <TabsContent key={i} value={names[i]!}>
             <Accordion type="single" collapsible>
