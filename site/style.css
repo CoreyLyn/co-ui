@@ -45,3 +45,13 @@ main [data-slot="tabs-content"][data-state="inactive"] {
 :root, main pre, main :is(.overflow-auto, .overflow-x-auto, .overflow-y-auto) {
   @apply subtle-scrollbar;
 }
+
+[data-home-hero] h1 {
+  font-size: clamp(var(--text-2xl), 3vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+[data-home-hero] p {
+  max-width: 672px;
+  line-height: 1.7;
+}
