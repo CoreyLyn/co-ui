@@ -1,3 +1,4 @@
+import { ArrowUp, Square } from "lucide-react";
 import { useState } from "react";
 import {
   Composer,
@@ -12,6 +13,8 @@ import {
   SelectOption,
   Switch,
   Button,
+  Icon,
+  IconButton,
   KbdGroup,
   Kbd,
 } from "../../src";
@@ -101,15 +104,14 @@ export default function AgentComposer() {
               <Kbd>⌘</Kbd>
               <Kbd>↵</Kbd>
             </KbdGroup>
-            {running ? (
-              <Button size="sm" onClick={() => run(false)}>
-                停止生成
-              </Button>
-            ) : (
-              <Button variant="primary" size="sm" disabled={!draft.trim()} onClick={() => send(draft)}>
-                发送
-              </Button>
-            )}
+            <IconButton
+              label={running ? "停止生成" : "发送"}
+              variant="primary"
+              disabled={!running && !draft.trim()}
+              onClick={() => (running ? run(false) : send(draft))}
+            >
+              <Icon icon={running ? Square : ArrowUp} />
+            </IconButton>
           </div>
         </ComposerFooter>
       </Composer>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, Copy, RefreshCw, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Copy, RefreshCw, ThumbsUp, ThumbsDown } from "lucide-react";
 import {
   Reasoning,
   ReasoningContent,
@@ -46,7 +46,7 @@ function ResponseVersions({ index, onChange }: { index: number; onChange: (i: nu
         disabled={!index}
         onClick={() => onChange(index - 1)}
       >
-        ‹
+        <Icon icon={ChevronLeft} />
       </Button>
       {index + 1} / {answers.length}
       <Button
@@ -56,7 +56,7 @@ function ResponseVersions({ index, onChange }: { index: number; onChange: (i: nu
         disabled={index === answers.length - 1}
         onClick={() => onChange(index + 1)}
       >
-        ›
+        <Icon icon={ChevronRight} />
       </Button>
     </div>
   );

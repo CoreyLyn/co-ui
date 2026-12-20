@@ -1,7 +1,9 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { patterns } from "../data/patterns";
 import { Recipe } from "./PatternsPage";
 import type { ReactNode } from "react";
 import {
+  Icon,
   PageTitle,
   Link,
   Badge,
@@ -201,10 +203,10 @@ export function Detail({ item }: { item: Entry }) {
         {[-1, 1].map((n) => {
           const p = catalog[index + n];
           return p ? (
-            <Link key={n} href={"#/components/" + p.slug}>
-              {n < 0 ? "← " : ""}
+            <Link className="inline-flex items-center gap-1" key={n} href={"#/components/" + p.slug}>
+              {n < 0 && <Icon icon={ArrowLeft} />}
               {p.name}
-              {n > 0 ? " →" : ""}
+              {n > 0 && <Icon icon={ArrowRight} />}
             </Link>
           ) : (
             <span key={n} />
