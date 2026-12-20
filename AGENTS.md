@@ -1,4 +1,4 @@
-# co-ui
+# coui
 
 React 组件库：Tailwind v4 设计值 + 以 shadcn 源码为起点改造的基础组件，供多个个人应用共用。
 
@@ -8,7 +8,7 @@ React 组件库：Tailwind v4 设计值 + 以 shadcn 源码为起点改造的基
 
 ## 边界
 
-- co-ui 是通用组件库，对任何使用它的应用一无所知。代码、注释、story 和文档只用通用概念（应用、页面、列表），不出现任何具体应用的名称，也不出现插件等应用侧的名词。
+- coui 是通用组件库，对任何使用它的应用一无所知。代码、注释、story 和文档只用通用概念（应用、页面、列表），不出现任何具体应用的名称，也不出现插件等应用侧的名词。
 - 组件里的所有界面文字（按钮文字、`aria-label`、占位符、读屏文字、空状态）都由 props 传入；组件源码只写结构和样式。
 - 组件支持外部追加 `className`，合并时外部类名生效。
 
@@ -19,7 +19,7 @@ React 组件库：Tailwind v4 设计值 + 以 shadcn 源码为起点改造的基
 - 应用可以覆盖的只有强调色系列（必要时加字体），其余设计值锁定。
 - 深浅色默认跟随 `prefers-color-scheme`，`<html data-theme="light|dark">` 优先。
 - 样式只用设计值生成的工具类，Tailwind 任意值（`[...]`）由 lint 拦截。
-- 图标统一用 lucide，经 co-ui 规定的尺寸和线宽渲染。
+- 图标统一用 lucide，经 coui 规定的尺寸和线宽渲染。
 - 改动设计值（增删改名或数值）时，三处一起改：`src/theme.css`；`src/lib/cn.ts` 里给 tailwind-merge 的名单（漏了会把 `text-md` 当成颜色类合并掉）；`src/theme.stories.tsx` 里的期望值。
 - `theme.css` 用 `@theme static`：没有工具类用到的设计值也要输出成 CSS 变量，供应用自己的 CSS 引用。
 

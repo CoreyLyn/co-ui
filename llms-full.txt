@@ -1,9 +1,9 @@
-# co-ui v0.7.0
+# coui v0.7.0
 npm install "github:CoreyLyn/co-ui#v0.7.0"
 React 19 + lucide-react + Tailwind v4，无需全局 Provider。
 @import "tailwindcss";
-@import "co-ui/theme.css";
-@source "../node_modules/co-ui/dist";
+@import "coui/theme.css";
+@source "../node_modules/coui/dist";
 按入口调整路径。仅覆盖强调色与必要字体。使用设计值工具类，ESLint 禁止任意值。
 html[data-theme] 支持 light / dark，省略时跟随系统。data-density 为 compact / comfortable，默认 4px。
 传入可访问名称与文案，不用颜色单独表达状态。复合控件按示例嵌套，受控值应配合变更回调。
@@ -45,7 +45,7 @@ import {
   IconButton,
   Icon,
   Switch,
-} from "co-ui";
+} from "coui";
 const sources = [
   {
     label: "MDN",
@@ -256,7 +256,7 @@ import {
   IconButton,
   KbdGroup,
   Kbd,
-} from "co-ui";
+} from "coui";
 const files = ["notes.md", "plan.txt"];
 export default function AgentComposer() {
   const [attachments, setFiles] = useState(files);
@@ -361,7 +361,7 @@ export default function AgentComposer() {
 
 ### Permission Gate
 import { useState } from "react";
-import { Banner, TerminalStream, TerminalStreamLine, RadioGroup, RadioGroupItem, Button } from "co-ui";
+import { Banner, TerminalStream, TerminalStreamLine, RadioGroup, RadioGroupItem, Button } from "coui";
 export default function PermissionGate() {
   const [policy, setPolicy] = useState("先备份");
   const [decision, setDecision] = useState("");
@@ -429,7 +429,7 @@ export default function PermissionGate() {
 
 ### Decision Prompt
 import { useState } from "react";
-import { RadioGroup, RadioGroupItem, Input, Button } from "co-ui";
+import { RadioGroup, RadioGroupItem, Input, Button } from "coui";
 export default function DecisionPrompt() {
   const [format, choose] = useState("要点摘要");
   const [draft, set] = useState("");
@@ -484,7 +484,7 @@ import {
   TextDiff,
   Button,
   type TextDiffHunk,
-} from "co-ui";
+} from "coui";
 const changes = [
   { id: "同步频率", before: "每天同步一次", after: "每小时同步一次" },
   { id: "归档规则", before: "保留 7 天历史", after: "保留 30 天历史" },
@@ -562,7 +562,7 @@ import {
   Meter,
   SpanWaterfall,
   Button,
-} from "co-ui";
+} from "coui";
 export default function RunTrace() {
   const [usage, setUsage] = useState(76);
   const [row, select] = useState(1);
@@ -664,7 +664,7 @@ import {
   TextDiff,
   TerminalStream,
   TerminalStreamLine,
-} from "co-ui";
+} from "coui";
 const previews: Record<string, React.ReactNode> = {
   "config.ts": (
     <CodeBlock
@@ -746,7 +746,7 @@ import {
   Icon,
   Badge,
   Button,
-} from "co-ui";
+} from "coui";
 const models = [
   { name: "Atlas", kind: "通用", speed: 96, context: 128 },
   { name: "Swift", kind: "通用", speed: 180, context: 64 },
@@ -808,7 +808,7 @@ export default function ModelPicker() {
 
 ### Tool Call & Artifact Card
 import { useState, useEffect } from "react";
-import { Disclosure, DisclosureTrigger, DisclosureContent, StatusPill, CodeBlock, Button } from "co-ui";
+import { Disclosure, DisclosureTrigger, DisclosureContent, StatusPill, CodeBlock, Button } from "coui";
 export default function ToolArtifact() {
   const [running, run] = useState(false);
   const [preview, show] = useState(false);
@@ -859,7 +859,7 @@ export default function ToolArtifact() {
 
 ### Approval Queue
 import { useState } from "react";
-import { Disclosure, DisclosureTrigger, DisclosureContent, CodeBlock, TextDiff, Button } from "co-ui";
+import { Disclosure, DisclosureTrigger, DisclosureContent, CodeBlock, TextDiff, Button } from "coui";
 const tasks = [
   ["重试次数", "retries", 2, 4],
   ["缓存时间", "ttl", 60, 120],
@@ -931,7 +931,7 @@ export default function ApprovalQueue() {
 
 ### Delegation Tree & Parallel Agents
 import { useState, useEffect } from "react";
-import { Tree, TreeItem, StatusPill, Progress, ThinkingIndicator, Button } from "co-ui";
+import { Tree, TreeItem, StatusPill, Progress, ThinkingIndicator, Button } from "coui";
 const agents = [
   { name: "研究员", job: "收集参考资料" },
   { name: "审查员", job: "检查引用完整性" },
@@ -998,7 +998,7 @@ export default function DelegationTree() {
 
 ### Run Cost, Set Limit & Web Search
 import { useState } from "react";
-import { StatCard, StatCardLabel, StatCardValue, Sparkline, Slider, SourceStack, Button } from "co-ui";
+import { StatCard, StatCardLabel, StatCardValue, Sparkline, Slider, SourceStack, Button } from "coui";
 const queries = [
   {
     q: "表单验证",
@@ -1158,11 +1158,11 @@ export default function RunCost() {
 
 ### Button · 按钮
 触发即时操作。用主按钮突出最重要的动作，危险操作使用独立的警示色。
-import { Button } from "co-ui";
+import { Button } from "coui";
 Anatomy
 <Button />
 示例
-import { Button } from "co-ui";
+import { Button } from "coui";
 export default function Example() {
   return (
     <div className="flex flex-wrap gap-2">
@@ -1200,11 +1200,11 @@ Enter Space → 激活聚焦的按钮
 
 ### IconButton · 图标按钮
 在紧凑工具栏中用图标执行操作，并提供读屏名称。
-import { IconButton } from "co-ui";
+import { IconButton } from "coui";
 Anatomy
 <IconButton />
 示例
-import { IconButton, Icon, toast } from "co-ui";
+import { IconButton, Icon, toast } from "coui";
 import { useState } from "react";
 import { Archive, Plus, Star, Trash2, Pin } from "lucide-react";
 export default function Example() {
@@ -1256,11 +1256,11 @@ Enter Space → 激活聚焦的按钮
 
 ### ButtonGroup · 按钮组
 将相关操作拼成一个连续的控件。
-import { ButtonGroup } from "co-ui";
+import { ButtonGroup } from "coui";
 Anatomy
 <ButtonGroup />
 示例
-import { ButtonGroup, Button } from "co-ui";
+import { ButtonGroup, Button } from "coui";
 import { useState } from "react";
 export default function Example() {
   const [view, set] = useState("列表");
@@ -1294,11 +1294,11 @@ Enter Space → 激活聚焦的按钮
 
 ### CloseButton · 关闭按钮
 关闭浮层、提示或标签页。
-import { CloseButton } from "co-ui";
+import { CloseButton } from "coui";
 Anatomy
 <CloseButton />
 示例
-import { CloseButton } from "co-ui";
+import { CloseButton } from "coui";
 export default function Example() {
   return <CloseButton label="关闭通知" />;
 }
@@ -1328,13 +1328,13 @@ Enter Space → 激活聚焦的按钮
 
 ### ToggleButton · 切换按钮
 切换工具状态或组合为单选、多选工具栏。
-import { ToggleButton, ToggleButtonGroup } from "co-ui";
+import { ToggleButton, ToggleButtonGroup } from "coui";
 Anatomy
 <ToggleButtonGroup>
   <ToggleButton />
 </ToggleButtonGroup>
 示例
-import { ToggleButton, ToggleButtonGroup } from "co-ui";
+import { ToggleButton, ToggleButtonGroup } from "coui";
 export default function Example() {
   return (
     <ToggleButtonGroup aria-label="视图" defaultValue="list">
@@ -1392,11 +1392,11 @@ Home End → 聚焦首项或末项
 
 ### Link · 链接
 跳转到页面或文档中的指定位置。
-import { Link } from "co-ui";
+import { Link } from "coui";
 Anatomy
 <Link />
 示例
-import { Link } from "co-ui";
+import { Link } from "coui";
 export default function Example() {
   return (
     <Link href="#/tokens" variant="accent">
@@ -1430,11 +1430,11 @@ Enter → 打开聚焦的链接
 
 ### Input · 输入框
 录入单行文本，支持原生表单属性。
-import { Input } from "co-ui";
+import { Input } from "coui";
 Anatomy
 <Input />
 示例
-import { Input } from "co-ui";
+import { Input } from "coui";
 export default function Example() {
   return (
     <div className="grid gap-3 text-md md:grid-cols-2">
@@ -1490,11 +1490,11 @@ Tab → 依次聚焦可编辑字段
 
 ### Form · 表单
 通过原生校验提交数据并显示字段错误。
-import { Form } from "co-ui";
+import { Form } from "coui";
 Anatomy
 <Form />
 示例
-import { Button, Form, Input } from "co-ui";
+import { Button, Form, Input } from "coui";
 export default function Example() {
   return (
     <Form onSubmit={(e) => e.preventDefault()} className="flex gap-2">
@@ -1529,14 +1529,14 @@ Enter Space → 激活聚焦的按钮
 
 ### InputGroup · 输入框组
 将前后缀、单位与输入区域组合在一起。
-import { InputGroup, InputGroupAddon, InputGroupInput } from "co-ui";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "coui";
 Anatomy
 <InputGroup>
   <InputGroupAddon />
   <InputGroupInput />
 </InputGroup>
 示例
-import { InputGroup, InputGroupAddon, InputGroupInput } from "co-ui";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "coui";
 export default function Example() {
   return (
     <InputGroup>
@@ -1601,11 +1601,11 @@ Tab → 依次聚焦可编辑字段
 
 ### Textarea · 多行文本
 编辑可换行的说明或备注。
-import { Textarea } from "co-ui";
+import { Textarea } from "coui";
 Anatomy
 <Textarea />
 示例
-import { Textarea } from "co-ui";
+import { Textarea } from "coui";
 export default function Example() {
   return (
     <div className="grid gap-3 text-md md:grid-cols-2">
@@ -1653,11 +1653,11 @@ Tab → 依次聚焦可编辑字段
 
 ### SearchField · 搜索框
 输入关键词并一键清空查询。
-import { SearchField } from "co-ui";
+import { SearchField } from "coui";
 Anatomy
 <SearchField />
 示例
-import { SearchField } from "co-ui";
+import { SearchField } from "coui";
 export default function Example() {
   return <SearchField aria-label="搜索" clearLabel="清空" placeholder="搜索文档" defaultValue="设计" />;
 }
@@ -1693,11 +1693,11 @@ Tab → 依次聚焦可编辑字段
 
 ### NumberField · 数字输入
 按指定步长精确增减数值。
-import { NumberField } from "co-ui";
+import { NumberField } from "coui";
 Anatomy
 <NumberField />
 示例
-import { NumberField } from "co-ui";
+import { NumberField } from "coui";
 export default function Example() {
   return (
     <NumberField aria-label="数量" incrementLabel="增加" decrementLabel="减少" min={0} defaultValue={3} />
@@ -1736,13 +1736,13 @@ Tab → 进入或离开控件
 
 ### Select · 下拉选择
 从少量固定选项中选择一项。
-import { Select, SelectOption, SelectOptGroup } from "co-ui";
+import { Select, SelectOption, SelectOptGroup } from "coui";
 Anatomy
 <Select>
   <SelectOption />
 </Select>
 示例
-import { Select, SelectOption } from "co-ui";
+import { Select, SelectOption } from "coui";
 export default function Example() {
   return (
     <Select aria-label="频率">
@@ -1805,11 +1805,11 @@ Tab → 进入或离开控件
 
 ### Checkbox · 复选框
 独立切换一个选项的选中状态。
-import { Checkbox } from "co-ui";
+import { Checkbox } from "coui";
 Anatomy
 <Checkbox />
 示例
-import { Checkbox } from "co-ui";
+import { Checkbox } from "coui";
 export default function Example() {
   return (
     <label className="inline-flex items-center gap-2">
@@ -1849,11 +1849,11 @@ Space → 切换选中状态
 
 ### Radio · 单选框
 为同组单选框设置相同的名称，实现互斥选择。
-import { Radio } from "co-ui";
+import { Radio } from "coui";
 Anatomy
 <Radio />
 示例
-import { Radio } from "co-ui";
+import { Radio } from "coui";
 export default function Example() {
   return (
     <div className="flex gap-4">
@@ -1898,11 +1898,11 @@ Tab → 进入或离开控件
 
 ### CheckboxGroup · 复选框组
 用字符串数组管理多个选项。
-import { CheckboxGroup } from "co-ui";
+import { CheckboxGroup } from "coui";
 Anatomy
 <CheckboxGroup />
 示例
-import { CheckboxGroup, Checkbox } from "co-ui";
+import { CheckboxGroup, Checkbox } from "coui";
 export default function Example() {
   return (
     <CheckboxGroup aria-label="渠道" defaultValue={["email"]}>
@@ -1938,13 +1938,13 @@ Space → 切换选中状态
 
 ### RadioGroup · 单选组
 用方向键切换一组互斥选项。
-import { RadioGroup, RadioGroupItem } from "co-ui";
+import { RadioGroup, RadioGroupItem } from "coui";
 Anatomy
 <RadioGroup>
   <RadioGroupItem />
 </RadioGroup>
 示例
-import { RadioGroup, RadioGroupItem } from "co-ui";
+import { RadioGroup, RadioGroupItem } from "coui";
 export default function Example() {
   return (
     <RadioGroup aria-label="主题" defaultValue="auto">
@@ -2005,11 +2005,11 @@ Tab → 进入或离开控件
 
 ### Switch · 开关
 即时开启或关闭一个设置。
-import { Switch } from "co-ui";
+import { Switch } from "coui";
 Anatomy
 <Switch />
 示例
-import { Switch } from "co-ui";
+import { Switch } from "coui";
 export default function Example() {
   return (
     <label className="flex items-center gap-2">
@@ -2046,11 +2046,11 @@ Space → 切换选中状态
 
 ### Slider · 滑块
 拖动滑块或用方向键调整数值。
-import { Slider } from "co-ui";
+import { Slider } from "coui";
 Anatomy
 <Slider />
 示例
-import { Slider } from "co-ui";
+import { Slider } from "coui";
 export default function Example() {
   return (
     <div className="grid w-64 max-w-full gap-2 text-md">
@@ -2097,11 +2097,11 @@ Tab → 进入或离开控件
 
 ### Field · 表单字段
 自动关联标签、控件、说明与错误信息。
-import { Field, FieldLabel, FieldDescription, FieldError } from "co-ui";
+import { Field, FieldLabel, FieldDescription, FieldError } from "coui";
 Anatomy
 <Field />
 示例
-import { Field, Input } from "co-ui";
+import { Field, Input } from "coui";
 export default function Example() {
   return (
     <div className="grid gap-4 md:grid-cols-2">
@@ -2165,14 +2165,14 @@ Tab → 依次聚焦可编辑字段
 
 ### Fieldset · 字段组
 用图例为一组相关字段命名。
-import { Fieldset, FieldsetLegend, FieldsetContent, FieldsetDescription } from "co-ui";
+import { Fieldset, FieldsetLegend, FieldsetContent, FieldsetDescription } from "coui";
 Anatomy
 <Fieldset>
   <FieldsetLegend />
   <FieldsetContent />
 </Fieldset>
 示例
-import { Fieldset, FieldsetLegend, FieldsetContent, Field, Input } from "co-ui";
+import { Fieldset, FieldsetLegend, FieldsetContent, Field, Input } from "coui";
 export default function Example() {
   return (
     <div className="grid gap-3 md:grid-cols-2">
@@ -2237,11 +2237,11 @@ Tab → 依次聚焦可编辑字段
 
 ### InputOTP · 验证码输入
 按位录入数字字符串，保留前导零。
-import { InputOTP } from "co-ui";
+import { InputOTP } from "coui";
 Anatomy
 <InputOTP />
 示例
-import { InputOTP } from "co-ui";
+import { InputOTP } from "coui";
 export default function Example() {
   return <InputOTP aria-label="验证码" defaultValue="03" />;
 }
@@ -2268,13 +2268,13 @@ Tab → 依次聚焦可编辑字段
 
 ### ListBox · 选项列表
 常驻显示一组可用键盘选择的选项。
-import { ListBox, ListBoxOption, ListBoxGroup, ListBoxLabel, ListBoxEmpty } from "co-ui";
+import { ListBox, ListBoxOption, ListBoxGroup, ListBoxLabel, ListBoxEmpty } from "coui";
 Anatomy
 <ListBox>
   <ListBoxOption />
 </ListBox>
 示例
-import { ListBox, ListBoxOption } from "co-ui";
+import { ListBox, ListBoxOption } from "coui";
 export default function Example() {
   return (
     <div className="flex flex-wrap justify-center gap-4">
@@ -2353,11 +2353,11 @@ Enter Space → 选择当前项
 
 ### Combobox · 组合框
 输入关键词过滤选项，再选择并保存结果。
-import { Combobox } from "co-ui";
+import { Combobox } from "coui";
 Anatomy
 <Combobox />
 示例
-import { Combobox } from "co-ui";
+import { Combobox } from "coui";
 export default function Example() {
   return (
     <Combobox
@@ -2396,11 +2396,11 @@ Esc → 收起候选列表
 
 ### Calendar · 日历
 在常驻月视图中选择单日，日期使用 YYYY-MM-DD 格式。
-import { Calendar } from "co-ui";
+import { Calendar } from "coui";
 Anatomy
 <Calendar />
 示例
-import { Calendar } from "co-ui";
+import { Calendar } from "coui";
 export default function Example() {
   return (
     <Calendar
@@ -2437,11 +2437,11 @@ Enter Space → 选取日期
 
 ### DateField · 日期输入
 分段录入年、月、日并限制日期范围。
-import { DateField } from "co-ui";
+import { DateField } from "coui";
 Anatomy
 <DateField />
 示例
-import { DateField } from "co-ui";
+import { DateField } from "coui";
 export default function Example() {
   return <DateField locale="zh-CN" yearLabel="年" monthLabel="月" dayLabel="日" defaultValue="2026-06-18" />;
 }
@@ -2469,11 +2469,11 @@ export default function Example() {
 
 ### RangeCalendar · 范围日历
 依次点选起止日期，在月视图中突出整个区间。
-import { RangeCalendar } from "co-ui";
+import { RangeCalendar } from "coui";
 Anatomy
 <RangeCalendar />
 示例
-import { RangeCalendar } from "co-ui";
+import { RangeCalendar } from "coui";
 export default function Example() {
   return (
     <RangeCalendar
@@ -2509,11 +2509,11 @@ Enter Space → 选取日期
 
 ### DatePicker · 日期选择器
 点击字段展开日历，选定日期后收起。
-import { DatePicker } from "co-ui";
+import { DatePicker } from "coui";
 Anatomy
 <DatePicker />
 示例
-import { DatePicker } from "co-ui";
+import { DatePicker } from "coui";
 export default function Example() {
   return (
     <DatePicker
@@ -2561,11 +2561,11 @@ Enter → 激活当前操作
 
 ### DateRangePicker · 范围日期选择器
 在弹出日历中依次指定开始和结束日期。
-import { DateRangePicker } from "co-ui";
+import { DateRangePicker } from "coui";
 Anatomy
 <DateRangePicker />
 示例
-import { DateRangePicker } from "co-ui";
+import { DateRangePicker } from "coui";
 export default function Example() {
   return (
     <DateRangePicker
@@ -2613,11 +2613,11 @@ Enter → 激活当前操作
 
 ### TimeField · 时间输入
 分段编辑小时与分钟，输出 HH:mm 字符串。
-import { TimeField } from "co-ui";
+import { TimeField } from "coui";
 Anatomy
 <TimeField />
 示例
-import { TimeField } from "co-ui";
+import { TimeField } from "coui";
 export default function Example() {
   return <TimeField hourLabel="小时" minuteLabel="分钟" defaultValue="09:30" />;
 }
@@ -2643,13 +2643,13 @@ Tab → 进入或离开控件
 
 ### PageHeader · 页头
 组合页面标题与上级导航。
-import { PageHeader, PageTitle } from "co-ui";
+import { PageHeader, PageTitle } from "coui";
 Anatomy
 <PageHeader>
   <PageTitle />
 </PageHeader>
 示例
-import { PageHeader, Link, PageTitle } from "co-ui";
+import { PageHeader, Link, PageTitle } from "coui";
 export default function Example() {
   return (
     <PageHeader>
@@ -2682,7 +2682,7 @@ export default function Example() {
 
 ### Breadcrumb · 面包屑
 展示当前位置并提供上级入口。
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "co-ui";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "coui";
 Anatomy
 <Breadcrumb>
   <BreadcrumbItem>
@@ -2694,7 +2694,7 @@ Anatomy
   </BreadcrumbItem>
 </Breadcrumb>
 示例
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "co-ui";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "coui";
 export default function Example() {
   return (
     <Breadcrumb aria-label="示例路径">
@@ -2756,7 +2756,7 @@ Enter → 打开聚焦的链接
 
 ### Tabs · 选项卡
 在同一空间切换关联内容。
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "co-ui";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "coui";
 Anatomy
 <Tabs>
   <TabsList>
@@ -2765,7 +2765,7 @@ Anatomy
   <TabsContent />
 </Tabs>
 示例
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "co-ui";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "coui";
 export default function Example() {
   return (
     <Tabs defaultValue="a">
@@ -2838,7 +2838,7 @@ Tab → 进入当前面板
 
 ### Accordion · 手风琴
 组织多个可折叠的内容区块。
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "co-ui";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "coui";
 Anatomy
 <Accordion>
   <AccordionItem>
@@ -2847,7 +2847,7 @@ Anatomy
   </AccordionItem>
 </Accordion>
 示例
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent, Link } from "co-ui";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent, Link } from "coui";
 export default function Example() {
   return (
     <Accordion type="single" collapsible>
@@ -2920,14 +2920,14 @@ Enter Space → 激活聚焦的按钮
 
 ### Disclosure · 折叠面板
 按需展开一段补充说明。
-import { Disclosure, DisclosureTrigger, DisclosureContent } from "co-ui";
+import { Disclosure, DisclosureTrigger, DisclosureContent } from "coui";
 Anatomy
 <Disclosure>
   <DisclosureTrigger />
   <DisclosureContent />
 </Disclosure>
 示例
-import { Disclosure, DisclosureTrigger, DisclosureContent } from "co-ui";
+import { Disclosure, DisclosureTrigger, DisclosureContent } from "coui";
 export default function Example() {
   return (
     <Disclosure>
@@ -2968,7 +2968,7 @@ Enter Space → 激活聚焦的按钮
 
 ### Pagination · 分页
 在多页数据中定位当前页并跳转。
-import { Pagination, PaginationContent, PaginationItem, PaginationButton, PaginationEllipsis } from "co-ui";
+import { Pagination, PaginationContent, PaginationItem, PaginationButton, PaginationEllipsis } from "coui";
 Anatomy
 <Pagination>
   <PaginationContent>
@@ -2978,7 +2978,7 @@ Anatomy
   </PaginationContent>
 </Pagination>
 示例
-import { Pagination, PaginationContent, PaginationItem, PaginationButton } from "co-ui";
+import { Pagination, PaginationContent, PaginationItem, PaginationButton } from "coui";
 import { useState } from "react";
 export default function Example() {
   const [page, set] = useState(1);
@@ -3048,7 +3048,7 @@ Enter Space → 激活聚焦的按钮
 
 ### Dialog · 对话框
 在当前任务上方展示需要集中处理的内容。
-import { Dialog, DialogTrigger, DialogClose, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "co-ui";
+import { Dialog, DialogTrigger, DialogClose, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "coui";
 Anatomy
 <Dialog>
   <DialogTrigger />
@@ -3074,7 +3074,7 @@ import {
   Input,
   DialogFooter,
   DialogClose,
-} from "co-ui";
+} from "coui";
 export default function Example() {
   return (
     <Dialog>
@@ -3207,7 +3207,7 @@ Enter → 激活当前操作
 
 ### AlertDialog · 确认对话框
 在执行高风险操作前明确告知后果。
-import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "co-ui";
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "coui";
 Anatomy
 <AlertDialog>
   <AlertDialogTrigger />
@@ -3235,7 +3235,7 @@ import {
   AlertDialogCancel,
   AlertDialogAction,
   toast,
-} from "co-ui";
+} from "coui";
 export default function Example() {
   return (
     <AlertDialog>
@@ -3365,7 +3365,7 @@ Enter → 激活当前操作
 
 ### Drawer · 抽屉
 从页面边缘展开详情或辅助操作。
-import { Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerBody } from "co-ui";
+import { Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerBody } from "coui";
 Anatomy
 <Drawer>
   <DrawerTrigger />
@@ -3394,7 +3394,7 @@ import {
   DrawerClose,
   Progress,
   Badge,
-} from "co-ui";
+} from "coui";
 export default function Example() {
   return (
     <Drawer>
@@ -3548,14 +3548,14 @@ Enter → 激活当前操作
 
 ### Popover · 弹出面板
 在触发控件旁呈现短小操作。
-import { Popover, PopoverTrigger, PopoverClose, PopoverContent } from "co-ui";
+import { Popover, PopoverTrigger, PopoverClose, PopoverContent } from "coui";
 Anatomy
 <Popover>
   <PopoverTrigger />
   <PopoverContent />
 </Popover>
 示例
-import { Popover, PopoverTrigger, Button, PopoverContent, Checkbox } from "co-ui";
+import { Popover, PopoverTrigger, Button, PopoverContent, Checkbox } from "coui";
 export default function Example() {
   return (
     <Popover>
@@ -3645,7 +3645,7 @@ Enter → 激活当前操作
 
 ### Tooltip · 工具提示
 悬停或聚焦控件时补充简短说明。
-import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "co-ui";
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "coui";
 Anatomy
 <TooltipProvider>
   <Tooltip>
@@ -3654,7 +3654,7 @@ Anatomy
   </Tooltip>
 </TooltipProvider>
 示例
-import { TooltipProvider, Tooltip, TooltipTrigger, IconButton, Icon, TooltipContent, toast } from "co-ui";
+import { TooltipProvider, Tooltip, TooltipTrigger, IconButton, Icon, TooltipContent, toast } from "coui";
 import { Star } from "lucide-react";
 export default function Example() {
   return (
@@ -3729,7 +3729,7 @@ Esc → 关闭提示
 
 ### DropdownMenuSub · 下拉子菜单
 点击打开菜单，在操作项上按右方向键进入下一层。
-import { DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent } from "co-ui";
+import { DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent } from "coui";
 Anatomy
 <DropdownMenuSub>
   <DropdownMenuSubTrigger />
@@ -3746,7 +3746,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
   Button,
-} from "co-ui";
+} from "coui";
 export default function Example() {
   const [format, set] = useState("");
   return (
@@ -3822,7 +3822,7 @@ Esc → 关闭菜单
 
 ### DropdownMenu · 下拉菜单
 从触发按钮展开操作列表。
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuShortcut } from "co-ui";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuShortcut } from "coui";
 Anatomy
 <DropdownMenu>
   <DropdownMenuTrigger />
@@ -3841,7 +3841,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
   toast,
-} from "co-ui";
+} from "coui";
 export default function Example() {
   return (
     <DropdownMenu modal={false}>
@@ -3983,7 +3983,7 @@ Esc → 关闭菜单
 
 ### ContextMenuSub · 右键子菜单
 右键打开菜单，在操作项上按右方向键进入下一层。
-import { ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent } from "co-ui";
+import { ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent } from "coui";
 Anatomy
 <ContextMenuSub>
   <ContextMenuSubTrigger />
@@ -4000,7 +4000,7 @@ import {
   ContextMenuSubTrigger,
   ContextMenuSubContent,
   Button,
-} from "co-ui";
+} from "coui";
 export default function Example() {
   const [format, set] = useState("");
   return (
@@ -4075,7 +4075,7 @@ Esc → 关闭菜单
 
 ### ContextMenu · 右键菜单
 右键或长按目标打开关联操作。
-import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuSeparator, ContextMenuShortcut } from "co-ui";
+import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuSeparator, ContextMenuShortcut } from "coui";
 Anatomy
 <ContextMenu>
   <ContextMenuTrigger />
@@ -4094,7 +4094,7 @@ import {
   ContextMenuSubTrigger,
   ContextMenuSubContent,
   toast,
-} from "co-ui";
+} from "coui";
 export default function Example() {
   return (
     <ContextMenu modal={false}>
@@ -4231,7 +4231,7 @@ Esc → 关闭菜单
 
 ### Command · 命令面板
 搜索命令并通过方向键和回车执行。
-import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandItem, CommandItemTitle, CommandItemDescription, CommandShortcut } from "co-ui";
+import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandItem, CommandItemTitle, CommandItemDescription, CommandShortcut } from "coui";
 Anatomy
 <Command>
   <CommandInput />
@@ -4241,7 +4241,7 @@ Anatomy
   <CommandEmpty />
 </Command>
 示例
-import { Command, CommandInput, CommandList, CommandEmpty, CommandItem, toast } from "co-ui";
+import { Command, CommandInput, CommandList, CommandEmpty, CommandItem, toast } from "coui";
 export default function Example() {
   return (
     <Command label="快捷操作" className="w-64">
@@ -4394,11 +4394,11 @@ Esc → 关闭命令对话框
 
 ### Toast · 消息提示
 在应用根部挂载一次 Toaster，调用 toast 显示短暂反馈。
-import { Toaster, toast } from "co-ui";
+import { Toaster, toast } from "coui";
 Anatomy
 <Toaster />
 示例
-import { Button, toast } from "co-ui";
+import { Button, toast } from "coui";
 export default function Example() {
   return <Button onClick={() => toast("更改已保存")}>显示提示</Button>;
 }
@@ -4430,7 +4430,7 @@ export default function Example() {
 
 ### Card · 卡片
 把相关内容和操作收纳在同一容器中。
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "co-ui";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "coui";
 Anatomy
 <Card>
   <CardHeader>
@@ -4439,7 +4439,7 @@ Anatomy
   </CardHeader>
 </Card>
 示例
-import { Card, CardHeader, CardTitle, CardDescription } from "co-ui";
+import { Card, CardHeader, CardTitle, CardDescription } from "coui";
 export default function Example() {
   return (
     <div className="grid gap-3 md:grid-cols-2">
@@ -4515,11 +4515,11 @@ export default function Example() {
 
 ### Surface · 表面
 用背景层级区分内容与嵌套操作区。
-import { Surface } from "co-ui";
+import { Surface } from "coui";
 Anatomy
 <Surface />
 示例
-import { Surface } from "co-ui";
+import { Surface } from "coui";
 export default function Example() {
   return (
     <Surface bordered elevated className="p-4">
@@ -4544,7 +4544,7 @@ export default function Example() {
 
 ### List · 列表
 按行组织标题、摘要与操作。
-import { List, ListRow, ListRowMain, ListRowTitle, ListRowDescription, ListRowActions } from "co-ui";
+import { List, ListRow, ListRowMain, ListRowTitle, ListRowDescription, ListRowActions } from "coui";
 Anatomy
 <List>
   <ListRow>
@@ -4564,7 +4564,7 @@ import {
   ListRowDescription,
   ListRowActions,
   Switch,
-} from "co-ui";
+} from "coui";
 export default function Example() {
   return (
     <List>
@@ -4634,7 +4634,7 @@ export default function Example() {
 
 ### Table · 表格
 用列标题组织可横向比较的数据。
-import { Table, TableRow, TableHead, TableSelectAllCell, TableSelectionCell, TableEmpty, TableLoadingRows, TableHeader, TableBody, TableFooter, TableCell, TableCaption } from "co-ui";
+import { Table, TableRow, TableHead, TableSelectAllCell, TableSelectionCell, TableEmpty, TableLoadingRows, TableHeader, TableBody, TableFooter, TableCell, TableCaption } from "coui";
 Anatomy
 <Table>
   <TableHeader>
@@ -4678,7 +4678,7 @@ import {
   EmptyState,
   type TableProps,
   type TableSortDescriptor,
-} from "co-ui";
+} from "coui";
 import { Ellipsis } from "lucide-react";
 export const tasks = [
   "生成类型声明",
@@ -4977,14 +4977,14 @@ Space → 切换勾选状态
 
 ### Avatar · 头像
 展示成员图片，缺少图片时使用备用文字。
-import { Avatar, AvatarGroup } from "co-ui";
+import { Avatar, AvatarGroup } from "coui";
 Anatomy
 <Avatar />
 <AvatarGroup>
   <Avatar />
 </AvatarGroup>
 示例
-import { Avatar, AvatarGroup } from "co-ui";
+import { Avatar, AvatarGroup } from "coui";
 export default function Example() {
   return (
     <div className="flex flex-wrap items-center gap-4">
@@ -5023,11 +5023,11 @@ export default function Example() {
 
 ### Badge · 徽标
 突出只读计数或状态。
-import { Badge } from "co-ui";
+import { Badge } from "coui";
 Anatomy
 <Badge />
 示例
-import { Badge } from "co-ui";
+import { Badge } from "coui";
 export default function Example() {
   return (
     <div className="flex flex-wrap gap-2">
@@ -5056,11 +5056,11 @@ export default function Example() {
 
 ### BadgeAnchor · 角标
 为通知入口附加未读数或状态点。
-import { BadgeAnchor } from "co-ui";
+import { BadgeAnchor } from "coui";
 Anatomy
 <BadgeAnchor />
 示例
-import { BadgeAnchor, Button } from "co-ui";
+import { BadgeAnchor, Button } from "coui";
 export default function Example() {
   return (
     <BadgeAnchor content={3}>
@@ -5089,13 +5089,13 @@ export default function Example() {
 
 ### Chip · 标签
 展示可移除的筛选条件。
-import { Chip, TagGroup } from "co-ui";
+import { Chip, TagGroup } from "coui";
 Anatomy
 <TagGroup>
   <Chip />
 </TagGroup>
 示例
-import { TagGroup, Chip, Button } from "co-ui";
+import { TagGroup, Chip, Button } from "coui";
 import { useState } from "react";
 export default function Example() {
   const [visible, set] = useState(true);
@@ -5142,14 +5142,14 @@ Enter Space → 激活移除按钮（如有）
 
 ### Kbd · 快捷键
 用 Kbd 标记单键，用 KbdGroup 将多个按键间隔 4px 排列。
-import { Kbd, KbdGroup } from "co-ui";
+import { Kbd, KbdGroup } from "coui";
 Anatomy
 <Kbd />
 <KbdGroup>
   <Kbd />
 </KbdGroup>
 示例
-import { Inline, Kbd, KbdGroup } from "co-ui";
+import { Inline, Kbd, KbdGroup } from "coui";
 export default function Example() {
   return (
     <Inline gap="lg">
@@ -5180,11 +5180,11 @@ export default function Example() {
 
 ### Snippet · 命令片段
 展示可一键复制的命令或配置。
-import { Snippet } from "co-ui";
+import { Snippet } from "coui";
 Anatomy
 <Snippet />
 示例
-import { Snippet } from "co-ui";
+import { Snippet } from "coui";
 export default function Example() {
   return <Snippet code="npm run build" copyLabel="复制" copiedLabel="已复制" />;
 }
@@ -5213,11 +5213,11 @@ Enter Space → 激活聚焦的按钮
 
 ### Code · 行内代码
 在说明中标记属性名和命令。
-import { Code } from "co-ui";
+import { Code } from "coui";
 Anatomy
 <Code />
 示例
-import { Code } from "co-ui";
+import { Code } from "coui";
 export default function Example() {
   return <Code variant="accent">data-theme</Code>;
 }
@@ -5236,11 +5236,11 @@ export default function Example() {
 
 ### Icon · 图标
 使用统一尺寸与线宽渲染图标。
-import { Icon } from "co-ui";
+import { Icon } from "coui";
 Anatomy
 <Icon />
 示例
-import { Icon } from "co-ui";
+import { Icon } from "coui";
 import { Star } from "lucide-react";
 export default function Example() {
   return <Icon icon={Star} className="text-accent" />;
@@ -5262,11 +5262,11 @@ export default function Example() {
 
 ### SectionTitle · 分区标题
 为内容区块提供简短标题。
-import { SectionTitle } from "co-ui";
+import { SectionTitle } from "coui";
 Anatomy
 <SectionTitle />
 示例
-import { SectionTitle } from "co-ui";
+import { SectionTitle } from "coui";
 export default function Example() {
   return <SectionTitle>近期活动</SectionTitle>;
 }
@@ -5284,11 +5284,11 @@ export default function Example() {
 
 ### Separator · 分隔线
 用水平或垂直细线分隔内容。
-import { Separator } from "co-ui";
+import { Separator } from "coui";
 Anatomy
 <Separator />
 示例
-import { Separator } from "co-ui";
+import { Separator } from "coui";
 export default function Example() {
   return (
     <div className="flex gap-3">
@@ -5315,11 +5315,11 @@ are updated so that the rendered element is removed from the accessibility tree.
 
 ### ScrollArea · 滚动区域
 限制内容高度并保留键盘滚动能力。
-import { ScrollArea, ScrollBar } from "co-ui";
+import { ScrollArea, ScrollBar } from "coui";
 Anatomy
 <ScrollArea />
 示例
-import { ScrollArea } from "co-ui";
+import { ScrollArea } from "coui";
 export default function Example() {
   return (
     <ScrollArea className="h-24 w-48 rounded-lg border border-line">
@@ -5361,11 +5361,11 @@ Tab → 聚焦滚动区域
 
 ### ScrollShadow · 滚动阴影
 用边缘渐隐提示列表还有更多内容。
-import { ScrollShadow } from "co-ui";
+import { ScrollShadow } from "coui";
 Anatomy
 <ScrollShadow />
 示例
-import { ScrollShadow } from "co-ui";
+import { ScrollShadow } from "coui";
 export default function Example() {
   return (
     <ScrollShadow className="h-40 w-72 max-w-full">
@@ -5401,11 +5401,11 @@ Tab → 聚焦滚动区域
 
 ### Stack · 纵向布局
 纵向排列内容，默认间距 12px。用 Inline 组织每行内的操作。
-import { Stack } from "co-ui";
+import { Stack } from "coui";
 Anatomy
 <Stack />
 示例
-import { Inline, Stack } from "co-ui";
+import { Inline, Stack } from "coui";
 export default function Example() {
   return (
     <Stack className="w-full max-w-96">
@@ -5443,11 +5443,11 @@ export default function Example() {
 
 ### Inline · 横向布局
 横向排列控件，默认间距 8px，空间不足时自动换行。
-import { Inline } from "co-ui";
+import { Inline } from "coui";
 Anatomy
 <Inline />
 示例
-import { Button, Inline } from "co-ui";
+import { Button, Inline } from "coui";
 export default function Example() {
   return (
     <Inline justify="end">
@@ -5476,11 +5476,11 @@ export default function Example() {
 
 ### Banner · 横幅
 在内容区持续显示重要提醒。
-import { Banner } from "co-ui";
+import { Banner } from "coui";
 Anatomy
 <Banner />
 示例
-import { Banner } from "co-ui";
+import { Banner } from "coui";
 export default function Example() {
   return (
     <div className="grid gap-3 md:grid-cols-2">
@@ -5507,11 +5507,11 @@ export default function Example() {
 
 ### EmptyState · 空状态
 解释列表为空的原因并给出下一步。
-import { EmptyState } from "co-ui";
+import { EmptyState } from "coui";
 Anatomy
 <EmptyState />
 示例
-import { EmptyState, Button } from "co-ui";
+import { EmptyState, Button } from "coui";
 export default function Example() {
   return (
     <EmptyState
@@ -5541,11 +5541,11 @@ export default function Example() {
 
 ### Spinner · 加载指示器
 提示操作正在进行。
-import { Spinner } from "co-ui";
+import { Spinner } from "coui";
 Anatomy
 <Spinner />
 示例
-import { Spinner } from "co-ui";
+import { Spinner } from "coui";
 export default function Example() {
   return <Spinner label="加载中" />;
 }
@@ -5564,11 +5564,11 @@ export default function Example() {
 
 ### Progress · 进度条
 展示完成比例，省略数值表示进度未知。
-import { Progress } from "co-ui";
+import { Progress } from "coui";
 Anatomy
 <Progress />
 示例
-import { Progress } from "co-ui";
+import { Progress } from "coui";
 export default function Example() {
   return (
     <div className="grid w-72 max-w-full gap-3 text-md">
@@ -5607,11 +5607,11 @@ export default function Example() {
 
 ### ProgressCircle · 环形进度
 在紧凑区域显示任务完成比例。
-import { ProgressCircle } from "co-ui";
+import { ProgressCircle } from "coui";
 Anatomy
 <ProgressCircle />
 示例
-import { ProgressCircle } from "co-ui";
+import { ProgressCircle } from "coui";
 export default function Example() {
   return (
     <ProgressCircle size="lg" value={64} aria-label="同步">
@@ -5636,11 +5636,11 @@ export default function Example() {
 
 ### Meter · 用量计
 展示存储配额与用量警戒区间。
-import { Meter } from "co-ui";
+import { Meter } from "coui";
 Anatomy
 <Meter />
 示例
-import { Meter } from "co-ui";
+import { Meter } from "coui";
 export default function Example() {
   return <Meter aria-label="存储" value={78} low={50} high={80} optimum={20} className="w-48 max-w-full" />;
 }
@@ -5666,11 +5666,11 @@ export default function Example() {
 
 ### Skeleton · 骨架屏
 在数据加载时保留内容占位。
-import { Skeleton } from "co-ui";
+import { Skeleton } from "coui";
 Anatomy
 <Skeleton />
 示例
-import { Skeleton } from "co-ui";
+import { Skeleton } from "coui";
 export default function Example() {
   return (
     <div className="grid gap-2">
@@ -5694,11 +5694,11 @@ export default function Example() {
 
 ### StatusPill · 状态胶囊
 用短标签区分过程状态，右侧可补充耗时或计数。
-import { StatusPill } from "co-ui";
+import { StatusPill } from "coui";
 Anatomy
 <StatusPill />
 示例
-import { StatusPill, Icon } from "co-ui";
+import { StatusPill, Icon } from "coui";
 import { Check } from "lucide-react";
 export default function Example() {
   return (
@@ -5737,7 +5737,7 @@ export default function Example() {
 
 ### Timeline · 时间线
 按顺序展示步骤。可折叠项以 TimelineHeader 作为第一个子元素。
-import { TimelineItem, Timeline, TimelineHeader, TimelineTitle, TimelineMeta, TimelineBody } from "co-ui";
+import { TimelineItem, Timeline, TimelineHeader, TimelineTitle, TimelineMeta, TimelineBody } from "coui";
 Anatomy
 <Timeline>
   <TimelineItem>
@@ -5762,7 +5762,7 @@ import {
   TimelineTitle,
   TimelineMeta,
   TimelineBody,
-} from "co-ui";
+} from "coui";
 import { CircleCheck } from "lucide-react";
 export default function Example() {
   return (
@@ -5847,14 +5847,14 @@ Enter Space → 切换可折叠步骤
 
 ### Reasoning · 折叠说明
 按需展示处理过程，触发文字置于内容之前。
-import { Reasoning, ReasoningTrigger, ReasoningContent } from "co-ui";
+import { Reasoning, ReasoningTrigger, ReasoningContent } from "coui";
 Anatomy
 <Reasoning>
   <ReasoningTrigger />
   <ReasoningContent />
 </Reasoning>
 示例
-import { Reasoning, ReasoningTrigger, ReasoningContent } from "co-ui";
+import { Reasoning, ReasoningTrigger, ReasoningContent } from "coui";
 
 export default function Example() {
   return (
@@ -5900,7 +5900,7 @@ Enter Space → 展开或折叠
 
 ### StatCard · 指标卡
 用等宽数字展示数值，注明比较区间。
-import { StatCard, StatCardValue, StatCardTrend, StatCardLabel, StatCardDescription } from "co-ui";
+import { StatCard, StatCardValue, StatCardTrend, StatCardLabel, StatCardDescription } from "coui";
 Anatomy
 <StatCard>
   <StatCardLabel />
@@ -5910,7 +5910,7 @@ Anatomy
   <StatCardDescription />
 </StatCard>
 示例
-import { StatCard, StatCardLabel, StatCardValue, StatCardTrend, StatCardDescription } from "co-ui";
+import { StatCard, StatCardLabel, StatCardValue, StatCardTrend, StatCardDescription } from "coui";
 
 export default function Example() {
   return (
@@ -5980,14 +5980,14 @@ export default function Example() {
 
 ### HoverCard · 悬停预览
 悬停或聚焦链接时展示补充内容。
-import { HoverCard, HoverCardTrigger, HoverCardContent } from "co-ui";
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "coui";
 Anatomy
 <HoverCard>
   <HoverCardTrigger />
   <HoverCardContent />
 </HoverCard>
 示例
-import { HoverCard, HoverCardTrigger, HoverCardContent } from "co-ui";
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "coui";
 export default function Example() {
   return (
     <HoverCard>
@@ -6057,13 +6057,13 @@ Tab → 聚焦链接打开预览
 
 ### SegmentedControl · 分段选择
 在一组互斥选项间移动高亮。
-import { SegmentedControl, SegmentedControlItem } from "co-ui";
+import { SegmentedControl, SegmentedControlItem } from "coui";
 Anatomy
 <SegmentedControl>
   <SegmentedControlItem />
 </SegmentedControl>
 示例
-import { SegmentedControl, SegmentedControlItem } from "co-ui";
+import { SegmentedControl, SegmentedControlItem } from "coui";
 export default function Example() {
   return (
     <div className="flex flex-col items-start gap-4">
@@ -6121,11 +6121,11 @@ export default function Example() {
 
 ### Sparkline · 迷你趋势图
 比较短期变化。用 label 描述趋势，开启 fill 添加渐变面积。
-import { Sparkline } from "co-ui";
+import { Sparkline } from "coui";
 Anatomy
 <Sparkline />
 示例
-import { StatCard, StatCardLabel, StatCardValue, Sparkline } from "co-ui";
+import { StatCard, StatCardLabel, StatCardValue, Sparkline } from "coui";
 export default function Example() {
   return (
     <StatCard className="w-60 max-w-full">
@@ -6155,12 +6155,12 @@ export default function Example() {
 
 ### SpanWaterfall · 耗时瀑布图
 以同一时间尺度比较并行任务，选择一行查看耗时。
-import { SpanWaterfall, SpanWaterfallRow } from "co-ui";
+import { SpanWaterfall, SpanWaterfallRow } from "coui";
 Anatomy
 <SpanWaterfall />
 示例
 import { useState } from "react";
-import { SpanWaterfall } from "co-ui";
+import { SpanWaterfall } from "coui";
 const items = [
   { label: "执行", start: 0, duration: 900, meta: "900 ms" },
   { label: "检索", depth: 1, start: 60, duration: 380, meta: "380 ms", tone: "info" },
@@ -6207,7 +6207,7 @@ Enter Space → 选择可交互的行
 
 ### FileDropzone · 文件投放与附件
 拖入或选择文件，用 AttachmentList 和 AttachmentItem 管理附件。
-import { FileDropzone, AttachmentList, AttachmentItem } from "co-ui";
+import { FileDropzone, AttachmentList, AttachmentItem } from "coui";
 Anatomy
 <FileDropzone />
 <AttachmentList>
@@ -6215,7 +6215,7 @@ Anatomy
 </AttachmentList>
 示例
 import { useState } from "react";
-import { FileDropzone, AttachmentItem, AttachmentList } from "co-ui";
+import { FileDropzone, AttachmentItem, AttachmentList } from "coui";
 export default function Example() {
   const [files, set] = useState([{ name: "summary.md", size: 2048 }]);
   return (
@@ -6270,11 +6270,11 @@ Enter Space → 选择文件或移除附件
 
 ### CodeBlock · 代码块
 用行号和高亮行标示重点，传入复制文案启用复制。
-import { CodeBlock } from "co-ui";
+import { CodeBlock } from "coui";
 Anatomy
 <CodeBlock />
 示例
-import { CodeBlock } from "co-ui";
+import { CodeBlock } from "coui";
 export default function Example() {
   return (
     <CodeBlock
@@ -6313,11 +6313,11 @@ Enter Space → 复制代码
 
 ### ThinkingIndicator · 思考指示
 用文字和静态或动态标识展示处理状态。
-import { ThinkingIndicator } from "co-ui";
+import { ThinkingIndicator } from "coui";
 Anatomy
 <ThinkingIndicator />
 示例
-import { ThinkingIndicator } from "co-ui";
+import { ThinkingIndicator } from "coui";
 export default function Example() {
   return (
     <div className="flex flex-col gap-4">
@@ -6346,11 +6346,11 @@ export default function Example() {
 
 ### TextDiff · 文本差异
 传入原文与改稿或片段。开启 interactive 后按 hunks 逐段审批，提供 status 时由外部更新状态。
-import { TextDiff } from "co-ui";
+import { TextDiff } from "coui";
 Anatomy
 <TextDiff />
 示例
-import { TextDiff } from "co-ui";
+import { TextDiff } from "coui";
 
 export default function Example() {
   return (
@@ -6409,13 +6409,13 @@ Enter Space → 审批模式下接受或拒绝当前变化段
 
 ### TerminalStream · 终端输出
 逐行追加日志，使用可辨认的文字说明级别。
-import { TerminalStream, TerminalStreamLine } from "co-ui";
+import { TerminalStream, TerminalStreamLine } from "coui";
 Anatomy
 <TerminalStream>
   <TerminalStreamLine />
 </TerminalStream>
 示例
-import { TerminalStream, Icon, TerminalStreamLine } from "co-ui";
+import { TerminalStream, Icon, TerminalStreamLine } from "coui";
 import { Terminal } from "lucide-react";
 export default function Example() {
   return (
@@ -6478,7 +6478,7 @@ Tab → 聚焦日志
 
 ### Tree · 树形视图
 为每项提供唯一 value 和可读标签，按层级嵌套子项。
-import { TreeItem, Tree } from "co-ui";
+import { TreeItem, Tree } from "coui";
 Anatomy
 <Tree>
   <TreeItem>
@@ -6487,7 +6487,7 @@ Anatomy
   <TreeItem />
 </Tree>
 示例
-import { Tree, TreeItem, Icon } from "co-ui";
+import { Tree, TreeItem, Icon } from "coui";
 import { Folder, FileText, Lock } from "lucide-react";
 export default function Example() {
   return (
@@ -6539,11 +6539,11 @@ Enter Space → 选中
 
 ### Citation · 行内引用
 打开引用查看摘要和原始链接。
-import { Citation } from "co-ui";
+import { Citation } from "coui";
 Anatomy
 <Citation />
 示例
-import { Citation } from "co-ui";
+import { Citation } from "coui";
 
 export default function Example() {
   return (
@@ -6589,11 +6589,11 @@ Esc → 关闭
 
 ### SourceStack · 来源堆叠
 默认打开来源清单，传入 onClick 可自行处理。
-import { SourceStack } from "co-ui";
+import { SourceStack } from "coui";
 Anatomy
 <SourceStack />
 示例
-import { SourceStack } from "co-ui";
+import { SourceStack } from "coui";
 
 export default function Example() {
   return (
@@ -6628,7 +6628,7 @@ Esc → 关闭清单
 
 ### Composer · 多行输入
 输入区自动增高。传入 onSubmit 启用快捷提交，Shift + Enter 保留换行。
-import { ComposerInput, Composer, ComposerAttachments, ComposerFooter, ComposerActions } from "co-ui";
+import { ComposerInput, Composer, ComposerAttachments, ComposerFooter, ComposerActions } from "coui";
 Anatomy
 <Composer>
   <ComposerAttachments />
@@ -6648,7 +6648,7 @@ import {
   IconButton,
   Icon,
   Button,
-} from "co-ui";
+} from "coui";
 import { Paperclip, ChevronDown, ArrowUp } from "lucide-react";
 export default function Example() {
   return (
@@ -6736,11 +6736,11 @@ Enter → 默认换行，开启 submitOnEnter 后提交
 
 ### ActionBar · 操作条
 为相关操作提供单一 Tab 入口，支持普通和悬浮外观。
-import { ActionBar } from "co-ui";
+import { ActionBar } from "coui";
 Anatomy
 <ActionBar />
 示例
-import { ActionBar, IconButton, Icon } from "co-ui";
+import { ActionBar, IconButton, Icon } from "coui";
 import { Copy, RefreshCw, Bookmark, Ellipsis } from "lucide-react";
 export default function Example() {
   return (
@@ -6778,11 +6778,11 @@ Enter Space → 激活操作
 
 ### ToolRail · 工具轨
 在侧边竖向排列工具，为每个按钮提供名称。
-import { ToolRail } from "co-ui";
+import { ToolRail } from "coui";
 Anatomy
 <ToolRail />
 示例
-import { ToolRail, IconButton, Icon } from "co-ui";
+import { ToolRail, IconButton, Icon } from "coui";
 import { Files, Search, History } from "lucide-react";
 export default function Example() {
   return (

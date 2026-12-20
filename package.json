@@ -1,5 +1,5 @@
 {
-  "name": "co-ui",
+  "name": "coui",
   "version": "0.7.0",
   "private": true,
   "description": "Shared React component library: Tailwind v4 design tokens and base components.",

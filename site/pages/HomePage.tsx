@@ -139,7 +139,7 @@ function Desk() {
               </div>
             ))}
             <Snippet
-              code="npx co-ui-check --strict"
+              code="npm run check"
               size="sm"
               variant="bordered"
               copyLabel="复制命令"

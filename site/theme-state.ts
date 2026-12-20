@@ -19,7 +19,7 @@ export const valid = (s: string) => /^#[\da-f]{6}$/i.test(s);
 function initial() {
   const s = { ...defaults };
   try {
-    for (const k of Object.keys(s) as (keyof State)[]) s[k] = localStorage.getItem("co-ui." + k) || s[k];
+    for (const k of Object.keys(s) as (keyof State)[]) s[k] = localStorage.getItem("coui." + k) || s[k];
   } catch {
     return defaults;
   }
@@ -75,7 +75,7 @@ export function usePreferences() {
     const root = document.documentElement;
     for (const [k, v] of Object.entries(state)) {
       try {
-        localStorage.setItem("co-ui." + k, v);
+        localStorage.setItem("coui." + k, v);
       } catch {
         /* private session */
       }

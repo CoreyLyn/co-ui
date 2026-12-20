@@ -46,7 +46,7 @@ export function Recipe({ item }: { item: (typeof patterns)[number] }) {
           <CodeBlock
             collapsible={false}
             filename={item.id + ".tsx"}
-            code={sources[path]!.replaceAll("../../src", "co-ui")}
+            code={sources[path]!.replaceAll("../../src", "coui")}
           />
         </DisclosureContent>
       </Disclosure>

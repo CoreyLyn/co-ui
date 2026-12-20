@@ -166,7 +166,7 @@ function App() {
     }
     const page = pages.find((p) => p.href === activeHash);
     document.title =
-      page && page.slug ? (component?.name ?? page.title) + " · co-ui" : "co-ui · 桌面工作台 React 组件库";
+      page && page.slug ? (component?.name ?? page.title) + " · coui" : "coui · 桌面工作台 React 组件库";
     if (component) document.querySelector("aside a[aria-current]")?.scrollIntoView({ block: "nearest" });
     else document.querySelector("aside [data-slot=scroll-area-viewport]")?.scrollTo(0, 0);
   }, [hash, activeHash]);

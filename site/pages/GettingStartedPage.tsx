@@ -31,12 +31,12 @@ export function Guide() {
       <p>按样式文件位置调整 @source 路径。</p>
       <CodeBlock
         language="css"
-        code={'@import "tailwindcss";\n@import "co-ui/theme.css";\n@source "../node_modules/co-ui/dist";'}
+        code={'@import "tailwindcss";\n@import "coui/theme.css";\n@source "../node_modules/coui/dist";'}
       />
       <h2>3 · 使用组件</h2>
       <CodeBlock
         code={
-          'import { Button } from "co-ui";\nexport function Save() {\n  return <Button variant="primary">保存</Button>;\n}'
+          'import { Button } from "coui";\nexport function Save() {\n  return <Button variant="primary">保存</Button>;\n}'
         }
       />
       <h2>4 · 切换主题</h2>
