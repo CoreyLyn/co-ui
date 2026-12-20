@@ -1,3 +1,4 @@
+import { ScrollableTabsList } from "../components/ScrollableTabsList";
 import { useState } from "react";
 import { Bell, PanelsTopLeft, Layers, SlidersHorizontal, Keyboard, Bot, ArrowRight } from "lucide-react";
 import {
@@ -15,7 +16,6 @@ import {
   ToggleButtonGroup,
   ToggleButton,
   Tabs,
-  TabsList,
   TabsTrigger,
   TabsContent,
   Dialog,
@@ -62,10 +62,10 @@ function Desk() {
               <p>文档索引已更新</p>
             </PopoverContent>
           </Popover>
-          <TabsList aria-label="工作台视图">
+          <ScrollableTabsList aria-label="工作台视图">
             <TabsTrigger value="tasks">任务看板</TabsTrigger>
             <TabsTrigger value="quota">环境配额</TabsTrigger>
-          </TabsList>
+          </ScrollableTabsList>
           <ToggleButtonGroup
             className="md:ml-auto"
             size="sm"

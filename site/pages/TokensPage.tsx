@@ -1,3 +1,4 @@
+import { ScrollableTabsList } from "../components/ScrollableTabsList";
 import {
   PageTitle,
   Surface,
@@ -17,7 +18,6 @@ import {
   Snippet,
   Card,
   Tabs,
-  TabsList,
   TabsTrigger,
   TabsContent,
 } from "../../src";
@@ -103,10 +103,10 @@ export function Tokens() {
             </label>
           </div>
           <Tabs variant="underline" defaultValue="badge">
-            <TabsList aria-label="标签预览">
+            <ScrollableTabsList aria-label="标签预览">
               <TabsTrigger value="badge">徽标</TabsTrigger>
               <TabsTrigger value="chip">标签</TabsTrigger>
-            </TabsList>
+            </ScrollableTabsList>
             {(["badge", "chip"] as const).map((t) => {
               const Tag = t === "badge" ? Badge : Chip;
               return (

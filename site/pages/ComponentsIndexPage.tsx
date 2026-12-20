@@ -1,3 +1,4 @@
+import { ScrollableTabsList } from "../components/ScrollableTabsList";
 import { mini } from "../data/mini-previews";
 import { useState, type ComponentType } from "react";
 import {
@@ -5,10 +6,8 @@ import {
   Badge,
   SearchField,
   Tabs,
-  TabsList,
   TabsTrigger,
   TabsContent,
-  ScrollShadow,
   EmptyState,
   Button,
   Icon,
@@ -85,15 +84,13 @@ export function Index() {
         </div>
       </div>
       <Tabs variant="underline" className="mt-4" value={group} onValueChange={change}>
-        <ScrollShadow orientation="horizontal" className="border-b border-line">
-          <TabsList aria-label="分类" className="whitespace-nowrap">
-            {Object.entries(groups).map(([g, list]) => (
-              <TabsTrigger key={g} value={g}>
-                {g} · {list.length}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </ScrollShadow>
+        <ScrollableTabsList aria-label="分类">
+          {Object.entries(groups).map(([g, list]) => (
+            <TabsTrigger key={g} value={g}>
+              {g} · {list.length}
+            </TabsTrigger>
+          ))}
+        </ScrollableTabsList>
         {Object.keys(groups).map((g) => (
           <TabsContent key={g} value={g} className="mt-5">
             {items.length ? (
