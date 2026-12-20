@@ -7,12 +7,12 @@
     <script>
       try {
         for (const key of ["theme", "density"]) {
-          const value = localStorage.getItem("co-ui." + key);
+          const value = localStorage.getItem("coui." + key);
           if (value && !["system", "default"].includes(value)) document.documentElement.dataset[key] = value;
         }
       } catch {}
     </script>
-    <title>co-ui</title>
+    <title>coui</title>
   </head>
   <body>
     <div id="root"></div>

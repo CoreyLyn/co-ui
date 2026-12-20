@@ -634,7 +634,7 @@ export function Playground({ name }: { name: string }) {
   return ${print(tree)};
 }
 
-${tableSource.replace("../../src", "co-ui").replace("export default function Example", "function Tasks")}`
+${tableSource.replace("../../src", "coui").replace("export default function Example", "function Tasks")}`
               : (name === "IconButton" ? 'import { Star } from "lucide-react";\n' : "") + print(tree)
           }
         />

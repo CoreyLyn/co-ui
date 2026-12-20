@@ -1,7 +1,7 @@
 /*
- * co-ui 设计值。
+ * coui 设计值。
  *
- * 用法：在应用的 Tailwind 入口里，先 @import "tailwindcss"，再 @import "co-ui/theme.css"。
+ * 用法：在应用的 Tailwind 入口里，先 @import "tailwindcss"，再 @import "coui/theme.css"。
  * 这里的 `--*: initial` 会清掉 Tailwind 自带的调色板和尺寸，只留下面这些设计值。
  *
  * 深浅色：每个颜色用 light-dark(浅色, 深色) 写在一处，按元素的 color-scheme 取值。
@@ -191,23 +191,23 @@
 
   @media (prefers-reduced-motion: no-preference) {
     :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"])[data-state="open"] {
-      animation: co-ui-enter var(--default-transition-duration) ease-out;
+      animation: coui-enter var(--default-transition-duration) ease-out;
     }
 
     [data-slot="skeleton"],
     [data-slot="status-pill"] > [data-pulse],
     [data-slot="timeline-item"] > span > [data-pulse],
     [data-slot="reasoning"] > summary > [data-pulse] {
-      animation: co-ui-pulse 1.6s ease-in-out infinite;
+      animation: coui-pulse 1.6s ease-in-out infinite;
     }
   }
 }
 
-@keyframes co-ui-enter {
+@keyframes coui-enter {
   from { opacity: 0; }
 }
 
-@keyframes co-ui-pulse {
+@keyframes coui-pulse {
   50% { opacity: 0.55; }
 }
 
@@ -241,42 +241,42 @@
 
   @media (prefers-reduced-motion: no-preference) {
     [data-slot="avatar-image"], [data-slot="avatar-fallback"] {
-      animation: co-ui-enter var(--default-transition-duration) ease-out;
+      animation: coui-enter var(--default-transition-duration) ease-out;
     }
 
     [data-slot="spinner"] {
-      animation: co-ui-spin 900ms linear infinite;
+      animation: coui-spin 900ms linear infinite;
     }
 
     [data-slot="progress"]:not([aria-valuenow]) > [data-slot="progress-indicator"] {
-      animation: co-ui-travel 1.4s ease-in-out infinite alternate;
+      animation: coui-travel 1.4s ease-in-out infinite alternate;
     }
 
     [data-slot="accordion-content"][data-state="open"] {
-      animation: co-ui-expand var(--duration-spring) var(--co-ease-spring);
+      animation: coui-expand var(--duration-spring) var(--co-ease-spring);
     }
 
     [data-slot="accordion-content"][data-state="closed"] {
-      animation: co-ui-collapse var(--default-transition-duration) ease-in;
+      animation: coui-collapse var(--default-transition-duration) ease-in;
     }
   }
 }
 
-@keyframes co-ui-spin {
+@keyframes coui-spin {
   to { transform: rotate(1turn); }
 }
 
-@keyframes co-ui-travel {
+@keyframes coui-travel {
   from { transform: translateX(-100%); }
   to { transform: translateX(100%); }
 }
 
-@keyframes co-ui-expand {
+@keyframes coui-expand {
   from { grid-template-rows: 0fr; }
   to { grid-template-rows: 1fr; }
 }
 
-@keyframes co-ui-collapse {
+@keyframes coui-collapse {
   from { grid-template-rows: 1fr; }
   to { grid-template-rows: 0fr; }
 }
@@ -310,11 +310,11 @@
 
   @media (prefers-reduced-motion: no-preference) {
     [data-slot="drawer-overlay"][data-state="open"] {
-      animation: co-ui-enter var(--default-transition-duration) ease-out;
+      animation: coui-enter var(--default-transition-duration) ease-out;
     }
 
     [data-slot="drawer-content"][data-state="open"] {
-      animation: co-ui-slide var(--duration-slow) var(--ease-out);
+      animation: coui-slide var(--duration-slow) var(--ease-out);
     }
 
     [data-slot="drawer-content"][data-side="left"] { --drawer-start: -100% 0; }
@@ -322,7 +322,7 @@
   }
 }
 
-@keyframes co-ui-slide {
+@keyframes coui-slide {
   from { translate: var(--drawer-start, 100% 0); }
 }
 
@@ -377,15 +377,15 @@
     }
 
     :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="drawer-overlay"])[data-state="closed"] {
-      animation: co-ui-exit var(--duration-fast) var(--ease-out);
+      animation: coui-exit var(--duration-fast) var(--ease-out);
     }
     [data-slot="drawer-content"][data-state="closed"] {
-      animation: co-ui-slide-out var(--duration-normal) var(--ease-in-out);
+      animation: coui-slide-out var(--duration-normal) var(--ease-in-out);
     }
   }
 }
-@keyframes co-ui-exit { to { opacity: 0; } }
-@keyframes co-ui-slide-out { to { translate: var(--drawer-start, 100% 0); } }
+@keyframes coui-exit { to { opacity: 0; } }
+@keyframes coui-slide-out { to { translate: var(--drawer-start, 100% 0); } }
 
 /* 8px 拖动区内保留 4px 滑块，与 ScrollArea 的自绘滚动条一致。 */
 @utility subtle-scrollbar {
@@ -475,7 +475,7 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    [data-slot="progress-circle"][data-indeterminate] > svg { animation: co-ui-spin 900ms linear infinite; }
+    [data-slot="progress-circle"][data-indeterminate] > svg { animation: coui-spin 900ms linear infinite; }
     [data-slot="progress-circle-indicator"] { transition: stroke-dashoffset var(--duration-normal) var(--ease-out); }
   }
   [data-slot="badge-anchor"][data-shape="circle"] {

@@ -1,4 +1,4 @@
-# co-ui
+# coui
 
 React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用共用同一套外观。
 
@@ -31,7 +31,7 @@ React 组件库：Tailwind v4 设计值和一组基础组件，供多个应用�
 
 ### 1. 安装
 
-用 git tag 固定版本。下例仅示范安装命令，使用新增组件前先确认目标 tag 已导出所需 API。
+用 git tag 固定版本。下例用旧版本示范安装命令。使用本文的 `coui` 导入路径时，请将示例 tag 换成包名已改为 `coui` 的版本。
 
 ```sh
 npm install "github:CoreyLyn/co-ui#v0.2.0"
@@ -39,7 +39,7 @@ npm install "github:CoreyLyn/co-ui#v0.2.0"
 
 同时需要安装 peer 依赖：`react`、`react-dom`（19 及以上）和 `lucide-react`（1 及以上）。
 
-升级就是改 tag 再重新安装。本地联调时，在 co-ui 里运行 `npm run build`，再在应用里运行 `npm link co-ui`。
+升级就是改 tag 再重新安装。本地联调时，在 coui 里运行 `npm run build`，再在应用里运行 `npm link coui`。
 
 ### 2. Tailwind 入口
 
@@ -47,16 +47,16 @@ npm install "github:CoreyLyn/co-ui#v0.2.0"
 
 ```css
 @import "tailwindcss";
-@import "co-ui/theme.css";
+@import "coui/theme.css";
 
-/* 扫描 co-ui 的产物，组件用到的类才会生成样式。路径相对于这个 CSS 文件。 */
-@source "../node_modules/co-ui/dist";
+/* 扫描 coui 的产物，组件用到的类才会生成样式。路径相对于这个 CSS 文件。 */
+@source "../node_modules/coui/dist";
 ```
 
 两点说明：
 
 - `theme.css` 必须放在 `tailwindcss` 之后导入。它会关掉 Tailwind 自带的调色板和尺寸，之后只能使用这里定义的设计值。比如 `bg-red-500`、`text-3xl` 都不再存在。
-- 不要使用任意值，比如 `bg-[#fff]`、`p-[13px]`、`p-(--x)`。设计值不够用时，应该在 co-ui 里补充。
+- 不要使用任意值，比如 `bg-[#fff]`、`p-[13px]`、`p-(--x)`。设计值不够用时，应该在 coui 里补充。
 
 ### 3. 深浅色
 
@@ -113,7 +113,7 @@ npm install "github:CoreyLyn/co-ui#v0.2.0"
 
 ```tsx
 import { Search } from "lucide-react";
-import { Icon } from "co-ui";
+import { Icon } from "coui";
 
 <Icon icon={Search} />                    // 装饰性图标，对读屏隐藏
 <Icon icon={Search} aria-label={label} /> // 有含义的图标，读屏会读出 label

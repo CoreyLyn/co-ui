@@ -37,7 +37,7 @@ export function Ai() {
     <>
       <PageTitle>AI 协作</PageTitle>
       <p className="my-4 text-fg-muted">先用精简索引定位组件，再按需读取当前版本的属性、示例和设计令牌。</p>
-      {error && <Banner tone="danger" title="无法读取参考文件" />}
+      {error && <Banner className="mb-3" tone="danger" title="无法读取参考文件" />}
       <div className="grid gap-4 md:grid-cols-2">
         {files.map((file, i) => (
           <Card key={i} className="p-5">
@@ -59,7 +59,7 @@ export function Ai() {
       <h2>快速接入</h2>
       <div className="grid gap-3 md:grid-cols-3">
         {Object.entries({
-          Cursor: ".cursor/rules/co-ui.mdc",
+          Cursor: ".cursor/rules/coui.mdc",
           "Claude Code": "CLAUDE.md",
           "Windsurf / 通用 Agent": "AGENTS.md",
         }).map(([title, path], i) => (
@@ -68,7 +68,7 @@ export function Ai() {
             <CodeBlock
               filename={path}
               language="text"
-              code={`编写界面前请先阅读\nnode_modules/co-ui/${names[i === 0 ? 1 : 0]}\n使用 co-ui 组件和设计令牌。\n禁止任意值工具类。`}
+              code={`编写界面前请先阅读\nnode_modules/coui/${names[i === 0 ? 1 : 0]}\n使用 coui 组件和设计令牌。\n禁止任意值工具类。`}
             />
           </Card>
         ))}

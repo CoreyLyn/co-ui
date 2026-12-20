@@ -41,11 +41,11 @@ function demoCode(jsx: string) {
   return ${jsx.replace(/^<\w+/, "<Example")};
 }
 
-${sources["../examples/" + alias + ".tsx"]!.replaceAll("../../src", "co-ui").replace("export default function", "function")}`;
+${sources["../examples/" + alias + ".tsx"]!.replaceAll("../../src", "coui").replace("export default function", "function")}`;
   const tags = [...new Set(Array.from(jsx.matchAll(/<([A-Z]\w*)/g), (m) => m[1]))];
   return (
     (jsx.includes("icon={Plus}") ? 'import { Plus } from "lucide-react";\n' : "") +
-    `import { ${tags.join(", ")} } from "co-ui";\n\n` +
+    `import { ${tags.join(", ")} } from "coui";\n\n` +
     jsx
   );
 }
@@ -143,8 +143,10 @@ export function Detail({ item }: { item: Entry }) {
         <Badge variant="muted">{item.title}</Badge>
       </div>
       <p className="mb-4 text-fg-muted">{item.description}</p>
-      <CodeBlock filename="导入" code={`import { ${imports.join(", ")} } from "co-ui";`} />
-      {name === "Toast" && <Banner tone="info" title={'在应用根部挂载一次 <Toaster label="通知" />'} />}
+      <div className="grid gap-3">
+        <CodeBlock filename="导入" code={`import { ${imports.join(", ")} } from "coui";`} />
+        {name === "Toast" && <Banner tone="info" title={'在应用根部挂载一次 <Toaster label="通知" />'} />}
+      </div>
       <Playground name={name} />
       <h2>使用场景</h2>
       <Scene
@@ -153,7 +155,7 @@ export function Detail({ item }: { item: Entry }) {
           " · " +
           item.description
         }
-        code={sources[path]!.replaceAll("../../src", "co-ui")}
+        code={sources[path]!.replaceAll("../../src", "coui")}
       >
         <Preview />
       </Scene>

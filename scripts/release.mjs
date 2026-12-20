@@ -4,7 +4,7 @@
 // 2. 在这个提交之上另做一个只给 tag 用的发布提交，里面带上构建好的 dist/。
 // 3. 给发布提交打 vX.Y.Z 标签，然后回到 main。main 上永远不提交 dist/。
 //
-// 应用通过 git 依赖引用这个 tag，安装时不需要构建（也就不会装 co-ui 的开发依赖）。
+// 应用通过 git 依赖引用这个 tag，安装时不需要构建（也就不会装 coui 的开发依赖）。
 // 脚本不推送，最后会打印推送命令。
 
 import { execFileSync } from "node:child_process";

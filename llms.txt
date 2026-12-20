@@ -1,9 +1,9 @@
-# co-ui v0.7.0
+# coui v0.7.0
 npm install "github:CoreyLyn/co-ui#v0.7.0"
 React 19 + lucide-react + Tailwind v4，无需全局 Provider。
 @import "tailwindcss";
-@import "co-ui/theme.css";
-@source "../node_modules/co-ui/dist";
+@import "coui/theme.css";
+@source "../node_modules/coui/dist";
 按入口调整路径。仅覆盖强调色与必要字体。使用设计值工具类，ESLint 禁止任意值。
 html[data-theme] 支持 light / dark，省略时跟随系统。data-density 为 compact / comfortable，默认 4px。
 传入可访问名称与文案，不用颜色单独表达状态。复合控件按示例嵌套，受控值应配合变更回调。
@@ -26,7 +26,7 @@ Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 
 - 批量审批队列 · Approval Queue (#/patterns/ApprovalQueue) 展开每条命令和差异，逐项处理或一次通过剩余任务。 推荐组合 Disclosure + CodeBlock + TextDiff + Button
 - 多 Agent 委派树与并行状态 · Delegation Tree & Parallel Agents (#/patterns/DelegationTree) 选择子任务查看职责，暂停或继续并行工作。 推荐组合 Tree + StatusPill + Progress + ThinkingIndicator + Button
 - 运行成本、配额上限与联网检索 · Run Cost, Set Limit & Web Search (#/patterns/RunCost) 设置预算上限，切换查询词查看对应的来源。 推荐组合 StatCard + Sparkline + Slider + SourceStack + Button
-详见 co-ui/llms-full.txt 和 dist/index.d.ts。
+详见 coui/llms-full.txt 和 dist/index.d.ts。
 
 ## 按钮与链接
 - Button · 按钮

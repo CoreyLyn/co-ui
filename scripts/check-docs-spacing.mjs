@@ -9,7 +9,8 @@ function scan() {
   const describe = el => el.localName + (el.dataset.slot ? "[" + el.dataset.slot + "]" : "." + el.classList.value);
   const label = el => describe(el) + " " + (el.getAttribute("aria-label") || el.textContent.trim()).slice(0, 45);
   const errors = [];
-  const parents = new Set([...globalThis.document.querySelectorAll(controls)].map(el => el.parentElement));
+  const banner = slots("banner");
+  const parents = new Set([...globalThis.document.querySelectorAll(controls + "," + banner)].map(el => el.parentElement));
   for (const parent of parents) {
     if (parent.closest(joined)) continue;
     let previous;
@@ -18,16 +19,14 @@ function scan() {
           ["absolute", "fixed"].includes(globalThis.getComputedStyle(el).position)) continue;
       const b = el.getBoundingClientRect();
       if (!b.width || !b.height) continue;
-      if (!el.matches(controls)) {
-        previous = undefined;
-        continue;
-      }
       if (previous) {
         const a = previous.rect;
         const dx = Math.max(a.left - b.right, b.left - a.right);
         const dy = Math.max(a.top - b.bottom, b.top - a.bottom);
         // 副轴必须有交集，两轴都相交时为重叠。
-        const gap = dy < 0 ? dx : dx < 0 ? dy : Infinity;
+        const adjacentBanner = el.matches(banner) || previous.el.matches(banner);
+        const bothControls = el.matches(controls) && previous.el.matches(controls);
+        const gap = dy < 0 && bothControls ? dx : dx < 0 && (bothControls || adjacentBanner) ? dy : Infinity;
         if (gap >= 0 && gap < 2)
           errors.push(`${describe(parent)} | ${label(previous.el)} → ${label(el)} (${dy < 0 ? "横" : "纵"}向 ${gap}px)`);
       }
