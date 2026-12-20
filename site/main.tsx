@@ -184,7 +184,7 @@ function App() {
               <span className="flex size-7 items-center justify-center rounded-lg bg-accent text-accent-fg">
                 <Icon icon={Blocks} />
               </span>
-              co-ui
+              coui
             </a>
             <Badge variant="muted">v{version}</Badge>
           </div>
@@ -249,7 +249,7 @@ function App() {
         <Drawer open={menu} onOpenChange={showMenu}>
           <DrawerContent onCloseAutoFocus={onCloseAutoFocus} side="left" closeLabel="关闭导航">
             <DrawerHeader>
-              <DrawerTitle>co-ui</DrawerTitle>
+              <DrawerTitle>coui</DrawerTitle>
               <DrawerDescription>文档导航</DrawerDescription>
             </DrawerHeader>
             <DrawerBody>
