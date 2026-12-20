@@ -143,7 +143,9 @@ export const anatomy:Record<string,string>={
   "Badge": "<Badge />",
   "BadgeAnchor": "<BadgeAnchor />",
   "Chip": "<TagGroup>\n  <Chip />\n</TagGroup>",
-  "Kbd": "<Kbd />",
+  "Stack": "<Stack />",
+  "Inline": "<Inline />",
+  "Kbd": "<Kbd />\n<KbdGroup>\n  <Kbd />\n</KbdGroup>",
   "Snippet": "<Snippet />",
   "Code": "<Code />",
   "Icon": "<Icon />",
@@ -13399,6 +13401,173 @@ export const api:Record<string,Part[]>={
       ]
     }
   ],
+  "Stack": [
+    {
+      "name": "Stack",
+      "props": [
+        {
+          "name": "gap",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"xs\" | \"xl\"",
+          "required": false,
+          "initial": "\"md\"",
+          "doc": "相邻子项间距"
+        },
+        {
+          "name": "align",
+          "type": "\"end\" | \"center\" | \"start\" | \"stretch\" | \"baseline\"",
+          "required": false,
+          "initial": "\"stretch\"",
+          "doc": "交叉轴对齐"
+        },
+        {
+          "name": "justify",
+          "type": "\"end\" | \"center\" | \"start\" | \"between\"",
+          "required": false,
+          "initial": "\"start\"",
+          "doc": "主轴分布"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "initial": "false",
+          "doc": "将行为交给唯一子元素"
+        }
+      ],
+      "slots": [
+        "stack"
+      ]
+    }
+  ],
+  "Inline": [
+    {
+      "name": "Inline",
+      "props": [
+        {
+          "name": "gap",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"xs\" | \"xl\"",
+          "required": false,
+          "initial": "\"sm\"",
+          "doc": "相邻子项间距"
+        },
+        {
+          "name": "align",
+          "type": "\"end\" | \"center\" | \"start\" | \"stretch\" | \"baseline\"",
+          "required": false,
+          "initial": "\"center\"",
+          "doc": "交叉轴对齐"
+        },
+        {
+          "name": "justify",
+          "type": "\"end\" | \"center\" | \"start\" | \"between\"",
+          "required": false,
+          "initial": "\"start\"",
+          "doc": "主轴分布"
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "required": false,
+          "initial": "true",
+          "doc": "空间不足时允许换行"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "initial": "false",
+          "doc": "将行为交给唯一子元素"
+        }
+      ],
+      "slots": [
+        "inline"
+      ]
+    }
+  ],
   "Kbd": [
     {
       "name": "Kbd",
@@ -13448,6 +13617,56 @@ export const api:Record<string,Part[]>={
       ],
       "slots": [
         "kbd"
+      ]
+    },
+    {
+      "name": "KbdGroup",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "kbd-group"
       ]
     }
   ],

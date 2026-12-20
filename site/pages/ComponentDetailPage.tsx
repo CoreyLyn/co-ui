@@ -12,6 +12,7 @@ import {
   TableHead,
   TableCell,
   Kbd,
+  KbdGroup,
   Disclosure,
   DisclosureTrigger,
   DisclosureContent,
@@ -173,7 +174,10 @@ export function Detail({ item }: { item: Entry }) {
       {keys.length > 0 && (
         <Matrix
           headers={["按键", "行为"]}
-          rows={keys.map(([k, v]) => [k!.split(" ").map((key) => <Kbd key={key}>{key}</Kbd>), v])}
+          rows={keys.map(([k, v]) => [
+            <KbdGroup>{k!.split(" ").map((key) => <Kbd key={key}>{key}</Kbd>)}</KbdGroup>,
+            v,
+          ])}
         />
       )}
       <p className="my-4 text-md text-fg-muted">

@@ -197,5 +197,5 @@ export type CommandShortcutProps = KbdProps;
 
 /** 条目末尾的快捷键。 */
 export function CommandShortcut({ className, ...props }: CommandShortcutProps) {
-  return <Kbd data-slot="command-shortcut" className={cn("ml-auto", className)} {...props} />;
+  return <Kbd data-slot="command-shortcut" className={cn("ml-auto inline-flex flex-wrap items-center gap-1", className)} {...props} />;
 }

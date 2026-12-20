@@ -8,6 +8,11 @@ React 19 + lucide-react + Tailwind v4，无需全局 Provider。
 html[data-theme] 支持 light / dark，省略时跟随系统。data-density 为 compact / comfortable，默认 4px。
 传入可访问名称与文案，不用颜色单独表达状态。复合控件按示例嵌套，受控值应配合变更回调。
 
+## 间距阶梯与布局原语契约
+默认密度下，导航 2px，KbdGroup / Badge 4px，Inline / Footer 8px，Stack / Form 12px，区块 16–24px。
+多个原子控件并排或堆叠时必须使用 KbdGroup、Stack、Inline、Form 或显式 gap-*。仅在刻意无缝拼接时使用零间距。
+Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 / 8 / 12 / 16 / 24px。
+
 ## 设计令牌
 --color-warning: light-dark(#795313, #efca82)
 --color-surface-secondary: light-dark(#f1f0ed, #292927)
@@ -3864,14 +3869,23 @@ export default function Example() {
 Enter Space → 激活移除按钮（如有）
 
 ### Kbd · 快捷键
-标记键盘按键和组合键。
-import { Kbd } from "co-ui";
+用 Kbd 标记单键，用 KbdGroup 将多个按键间隔 4px 排列。
+import { Kbd, KbdGroup } from "co-ui";
 Anatomy
 <Kbd />
+<KbdGroup>
+  <Kbd />
+</KbdGroup>
 示例
-import { Kbd } from "co-ui";
+import { Inline, Kbd, KbdGroup } from "co-ui";
 export default function Example() {
-  return <Kbd>⌘ K</Kbd>;
+  return (
+    <Inline gap="lg">
+      <Kbd>Esc</Kbd>
+      <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+      <KbdGroup><Kbd>←</Kbd><Kbd>→</Kbd><Kbd>↑</Kbd><Kbd>↓</Kbd></KbdGroup>
+    </Inline>
+  );
 }
 
 使用建议 · 避免硬编码颜色与间距，使用语义令牌。
@@ -3883,6 +3897,14 @@ export default function Example() {
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 按键文字
+
+#### KbdGroup · data-slot: kbd-group
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
 
 ### Snippet · 命令片段
 展示可一键复制的命令或配置。
@@ -4102,6 +4124,81 @@ export default function Example() {
 - children?: ReactNode 子内容
 Tab → 聚焦滚动区域
 ↑ ↓ ← → → 沿可滚动方向浏览
+
+## 布局
+
+### Stack · 纵向布局
+纵向排列内容，默认间距 12px。用 Inline 组织每行内的操作。
+import { Stack } from "co-ui";
+Anatomy
+<Stack />
+示例
+import { Inline, Stack } from "co-ui";
+export default function Example() {
+  return (
+    <Stack className="w-full max-w-96">
+      <Inline justify="between" className="font-semibold">
+        <span>Stack · 纵向 12px</span>
+        <span>Inline · 横向 8px</span>
+      </Inline>
+      {([["none", 0], ["xs", 4], ["sm", 8], ["md", 12], ["lg", 16], ["xl", 24]] as const).map(([gap, px]) => (
+        <Inline key={gap}>
+          <code className="w-12 text-fg-muted">{gap}</code>
+          <Inline gap={gap} aria-hidden>
+            <span className="h-5 w-16 rounded-sm bg-accent" />
+            <span className="h-5 w-16 rounded-sm bg-accent" />
+          </Inline>
+          <span className="ml-auto tabular-nums">{px}px</span>
+        </Inline>
+      ))}
+    </Stack>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Stack · data-slot: stack
+- gap?: "sm" | "md" | "lg" | "none" | "xs" | "xl" = "md" 相邻子项间距
+- align?: "end" | "center" | "start" | "stretch" | "baseline" = "stretch" 交叉轴对齐
+- justify?: "end" | "center" | "start" | "between" = "start" 主轴分布
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean = false 将行为交给唯一子元素
+
+### Inline · 横向布局
+横向排列控件，默认间距 8px，空间不足时自动换行。
+import { Inline } from "co-ui";
+Anatomy
+<Inline />
+示例
+import { Button, Inline } from "co-ui";
+export default function Example() {
+  return (
+    <Inline justify="end">
+      <Button>取消</Button>
+      <Button variant="primary">保存更改</Button>
+    </Inline>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### Inline · data-slot: inline
+- gap?: "sm" | "md" | "lg" | "none" | "xs" | "xl" = "sm" 相邻子项间距
+- align?: "end" | "center" | "start" | "stretch" | "baseline" = "center" 交叉轴对齐
+- justify?: "end" | "center" | "start" | "between" = "start" 主轴分布
+- wrap?: boolean = true 空间不足时允许换行
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- asChild?: boolean = false 将行为交给唯一子元素
 
 ## 反馈与状态
 

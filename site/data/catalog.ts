@@ -660,10 +660,26 @@ export const catalog = [
     ],
   },
   {
+    name: "Stack",
+    slug: "stack",
+    title: "纵向布局",
+    description: "纵向排列内容，默认间距 12px。用 Inline 组织每行内的操作。",
+    group: "布局",
+    props: [],
+  },
+  {
+    name: "Inline",
+    slug: "inline",
+    title: "横向布局",
+    description: "横向排列控件，默认间距 8px，空间不足时自动换行。",
+    group: "布局",
+    props: [],
+  },
+  {
     name: "Kbd",
     slug: "kbd",
     title: "快捷键",
-    description: "标记键盘按键和组合键。",
+    description: "用 Kbd 标记单键，用 KbdGroup 将多个按键间隔 4px 排列。",
     group: "数据与展示",
     props: [
       ["children", "ReactNode", "—", "按键文字"],
