@@ -1,0 +1,92 @@
+import { useState } from "react";
+import {
+  Composer,
+  ComposerAttachments,
+  ComposerInput,
+  ComposerFooter,
+  Chip,
+  Select,
+  SelectOption,
+  Switch,
+  Button,
+  KbdGroup,
+  Kbd,
+} from "../../src";
+const files = ["notes.md", "plan.txt"];
+export default function AgentComposer() {
+  const [attachments, setFiles] = useState(files);
+  const [draft, setDraft] = useState("对比两份记录，列出下周需要确认的事项。");
+  const [model, setModel] = useState("标准");
+  const [tools, setTools] = useState(true);
+  const [sent, setSent] = useState("");
+  function send(value: string) {
+    if (!value.trim()) return;
+    setSent([model, tools ? "工具已启用" : "仅文本", ...attachments, value].join(" · "));
+    setDraft("");
+    setFiles([]);
+  }
+  return (
+    <div className="grid gap-3">
+      {sent && (
+        <p role="status" className="justify-self-end rounded-xl bg-accent-soft p-3 wrap-anywhere">
+          已发送 · {sent}
+        </p>
+      )}
+      <Composer>
+        <ComposerAttachments>
+          {attachments.map((file) => (
+            <Chip
+              key={file}
+              removeLabel={"移除 " + file}
+              onRemove={() => setFiles(attachments.filter((f) => f !== file))}
+            >
+              {file}
+            </Chip>
+          ))}
+          {attachments.length < files.length && (
+            <Button size="sm" variant="ghost" onClick={() => setFiles(files)}>
+              恢复附件
+            </Button>
+          )}
+        </ComposerAttachments>
+        <ComposerInput
+          aria-label="提问"
+          placeholder="输入后继续对话…"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onSubmit={send}
+        />
+        <ComposerFooter className="flex-wrap">
+          <div className="flex items-center gap-3">
+            <Select
+              wrapperClassName="w-24 max-md:w-24"
+              size="sm"
+              aria-label="模型"
+              value={model}
+              onChange={(e) => setModel(e.target.value)}
+            >
+              {["标准", "快速", "推理"].map((m) => (
+                <SelectOption key={m} value={m}>
+                  {m}
+                </SelectOption>
+              ))}
+            </Select>
+            <label className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm">
+              <Switch size="sm" checked={tools} onCheckedChange={setTools} />
+              工具
+            </label>
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+            <KbdGroup>
+              <Kbd>⌘</Kbd>
+              <Kbd>↵</Kbd>
+            </KbdGroup>
+            <Button variant="primary" size="sm" disabled={!draft.trim()} onClick={() => send(draft)}>
+              发送
+            </Button>
+          </div>
+        </ComposerFooter>
+      </Composer>
+    </div>
+  );
+}

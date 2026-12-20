@@ -1,3 +1,4 @@
+import {patterns} from "../site/data/patterns.ts";
 import ts from "typescript";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { catalog, keyboard, byGroup } from "../site/data/catalog.ts";
@@ -53,6 +54,13 @@ const native = new Set(
     " ",
   ),
 );
+// 这些原生属性直接控制配方里的交互，保留在部件 API 中。
+const interactionProps = {
+  Reasoning: ["open"],
+  ComposerInput: ["value", "defaultValue", "placeholder", "onChange", "onKeyDown", "rows"],
+  Citation: ["onClick"],
+  SourceStack: ["onClick"],
+};
 for (const ex of checker.getExportsOfModule(checker.getSymbolAtLocation(index))) {
   const name = ex.name;
   if (!/^[A-Z]/.test(name)) continue;
@@ -85,9 +93,10 @@ for (const ex of checker.getExportsOfModule(checker.getSymbolAtLocation(index)))
     for (const p of branch.getProperties()) {
       const loc = p.declarations?.[0];
       const dom = loc?.getSourceFile().fileName.includes("@types/react/");
-      if (!native.has(p.name) && (!loc || dom)) continue;
+      const interaction = interactionProps[name]?.includes(p.name);
+      if (!interaction && !native.has(p.name) && (!loc || dom)) continue;
       if (
-        dom &&
+        dom && !interaction &&
         ![
           "scope",
           "rowSpan",
@@ -218,9 +227,17 @@ html[data-theme] 支持 light / dark，省略时跟随系统。data-density 为 
 默认密度下，导航 2px，KbdGroup / Badge 4px，Inline / Footer 8px，Stack / Form 12px，区块 16–24px。
 多个原子控件并排或堆叠时必须使用 KbdGroup、Stack、Inline、Form 或显式 gap-*。仅在刻意无缝拼接时使用零间距。
 Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 / 8 / 12 / 16 / 24px。`;
-let brief = header + "\n详见 co-ui/llms-full.txt 和 dist/index.d.ts。\n";
+const recipes =
+  "\n\n## AI Agent 范式（6 大组合配方） · #/patterns\n" +
+  patterns.map(({ title, name, id, description, components }) =>
+    `- ${title} · ${name} (#/patterns/${id}) ${description} 推荐组合 ${components.join(" + ")}`,
+  ).join("\n");
+let brief = header + recipes + "\n详见 co-ui/llms-full.txt 和 dist/index.d.ts。\n";
 let full =
-  header +
+  header + recipes +
+  patterns.map(({ name, id }) =>
+    "\n\n### " + name + "\n" + read("site/patterns/" + id + ".tsx").replaceAll("../../src", "co-ui"),
+  ).join("") +
   "\n\n## 设计令牌\n" +
   Object.entries(tokens)
     .map(([k, v]) => k + ": " + v)

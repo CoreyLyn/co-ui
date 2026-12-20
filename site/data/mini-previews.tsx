@@ -1,4 +1,27 @@
 import {
+  StatusPill,
+  Reasoning,
+  ReasoningTrigger,
+  ReasoningContent,
+  StatCard,
+  StatCardLabel,
+  StatCardValue,
+  StatCardTrend,
+  TextDiff,
+  TerminalStream,
+  TerminalStreamLine,
+  Composer,
+  ComposerInput,
+  ActionBar,
+  ToolRail,
+  TreeItem,
+  Timeline,
+  TimelineItem,
+  TimelineHeader,
+  TimelineTitle,
+  Citation,
+  SourceStack,
+  Tree,
   Stack,
   Inline,
   Button,
@@ -44,6 +67,86 @@ export const mini: Record<string, () => React.ReactNode> = {
     <Command label="快捷操作">
       <CommandInput placeholder="搜索操作…" />
     </Command>
+  ),
+  StatusPill: () => (
+    <StatusPill tone="accent" pulse meta="2.4s">
+      生成中
+    </StatusPill>
+  ),
+  Timeline: () => (
+    <Timeline>
+      <TimelineItem status="done">
+        <TimelineHeader>
+          <TimelineTitle>读取资料</TimelineTitle>
+        </TimelineHeader>
+      </TimelineItem>
+      <TimelineItem status="active">
+        <TimelineHeader>
+          <TimelineTitle>整理摘要</TimelineTitle>
+        </TimelineHeader>
+      </TimelineItem>
+    </Timeline>
+  ),
+  Reasoning: () => (
+    <Reasoning streaming defaultOpen>
+      <ReasoningTrigger>整理依据</ReasoningTrigger>
+      <ReasoningContent>正在核对来源</ReasoningContent>
+    </Reasoning>
+  ),
+  StatCard: () => (
+    <StatCard>
+      <StatCardLabel>请求次数</StatCardLabel>
+      <StatCardValue>
+        128<StatCardTrend tone="success">+12%</StatCardTrend>
+      </StatCardValue>
+    </StatCard>
+  ),
+  TextDiff: () => <TextDiff before="保留 7 天" after="保留 30 天" />,
+  TerminalStream: () => (
+    <TerminalStream>
+      <TerminalStreamLine>$ build</TerminalStreamLine>
+      <TerminalStreamLine level="success">✓ 12 files</TerminalStreamLine>
+    </TerminalStream>
+  ),
+  Tree: () => (
+    <Tree aria-label="目录" defaultExpandedKeys={["docs"]}>
+      <TreeItem label="文档" value="docs">
+        <TreeItem label="notes.md" value="notes" />
+      </TreeItem>
+    </Tree>
+  ),
+  Citation: () => (
+    <p>
+      参考文档 <Citation label="[1]" title="HTML" href="https://developer.mozilla.org/" />
+    </p>
+  ),
+  SourceStack: () => (
+    <SourceStack label="3 个来源" items={[{ label: "文档" }, { label: "手册" }, { label: "指南" }]} />
+  ),
+  Composer: () => (
+    <Composer className="w-44">
+      <ComposerInput aria-label="消息" placeholder="输入消息…" />
+    </Composer>
+  ),
+  ActionBar: () => (
+    <ActionBar aria-label="操作" variant="floating">
+      <IconButton label="收藏">
+        <Icon icon={Star} />
+      </IconButton>
+      <IconButton label="新增">
+        <Icon icon={Plus} />
+      </IconButton>
+    </ActionBar>
+  ),
+  ToolRail: () => (
+    <ToolRail aria-label="工具">
+      <IconButton label="收藏">
+        <Icon icon={Star} />
+      </IconButton>
+      <IconButton label="新增">
+        <Icon icon={Plus} />
+      </IconButton>
+    </ToolRail>
   ),
   Button: () => (
     <div className="flex gap-2">
