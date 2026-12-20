@@ -4415,3 +4415,717 @@ export default function Example() {
 - aria-label?: string 可访问名称
 - aria-labelledby?: string 提供名称的元素 ID
 - children?: ReactNode 子内容
+
+## 工作台
+
+### StatusPill · 状态胶囊
+用短标签区分过程状态，右侧可补充耗时或计数。
+import { StatusPill } from "co-ui";
+Anatomy
+<StatusPill />
+示例
+import { StatusPill, Icon } from "co-ui";
+import { Check } from "lucide-react";
+export default function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <StatusPill>排队中</StatusPill>
+      <StatusPill tone="accent" pulse meta="2.4s">
+        生成中
+      </StatusPill>
+      <StatusPill tone="info">已同步</StatusPill>
+      <StatusPill tone="success" icon={<Icon icon={Check} />}>
+        完成
+      </StatusPill>
+      <StatusPill tone="warning">待确认</StatusPill>
+      <StatusPill size="sm" tone="danger">
+        失败
+      </StatusPill>
+    </div>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### StatusPill · data-slot: status-pill
+- size?: "sm" | "md" | null = "md" 尺寸
+- tone?: "default" | "danger" | "success" | "info" | "warning" | "accent" | null = "default" 语义色
+- pulse?: boolean
+- meta?: ReactNode
+- icon?: ReactNode
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+### Timeline · 时间线
+按顺序展示步骤。可折叠项以 TimelineHeader 作为第一个子元素。
+import { TimelineItem, Timeline, TimelineHeader, TimelineTitle, TimelineMeta, TimelineBody } from "co-ui";
+Anatomy
+<Timeline>
+  <TimelineItem>
+    <TimelineHeader>
+      <TimelineTitle />
+      <TimelineMeta />
+    </TimelineHeader>
+    <TimelineBody />
+  </TimelineItem>
+  <TimelineItem>
+    <TimelineHeader>
+      <TimelineTitle />
+    </TimelineHeader>
+  </TimelineItem>
+</Timeline>
+示例
+import {
+  Timeline,
+  TimelineItem,
+  Icon,
+  TimelineHeader,
+  TimelineTitle,
+  TimelineMeta,
+  TimelineBody,
+} from "co-ui";
+import { CircleCheck } from "lucide-react";
+export default function Example() {
+  return (
+    <Timeline>
+      <TimelineItem status="done" icon={<Icon icon={CircleCheck} />} collapsible>
+        <TimelineHeader>
+          <TimelineTitle>收集资料</TimelineTitle>
+          <TimelineMeta>0.8s</TimelineMeta>
+        </TimelineHeader>
+        <TimelineBody>读取了 12 份文档</TimelineBody>
+      </TimelineItem>
+      <TimelineItem status="active">
+        <TimelineHeader>
+          <TimelineTitle>正在核对版本差异</TimelineTitle>
+          <TimelineMeta>2.4s</TimelineMeta>
+        </TimelineHeader>
+        <TimelineBody>逐条比对变更记录与引用来源。</TimelineBody>
+      </TimelineItem>
+      <TimelineItem>
+        <TimelineHeader>
+          <TimelineTitle>等待生成摘要</TimelineTitle>
+        </TimelineHeader>
+      </TimelineItem>
+    </Timeline>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### TimelineItem · data-slot: timeline-item
+- status?: "done" | "warning" | "pending" | "active" | "error" = "pending"
+- icon?: ReactNode
+- collapsible?: boolean
+- defaultOpen?: boolean 初始打开状态
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### Timeline · data-slot: timeline
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### TimelineHeader · data-slot: timeline-header
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### TimelineTitle · data-slot: timeline-title
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### TimelineMeta · data-slot: timeline-meta
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### TimelineBody · data-slot: timeline-body
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+### Reasoning · 折叠说明
+按需展示处理过程，触发文字置于内容之前。
+import { Reasoning, ReasoningTrigger, ReasoningContent } from "co-ui";
+Anatomy
+<Reasoning>
+  <ReasoningTrigger />
+  <ReasoningContent />
+</Reasoning>
+示例
+import { Reasoning, ReasoningTrigger, ReasoningContent } from "co-ui";
+
+export default function Example() {
+  return (
+    <Reasoning streaming defaultOpen meta="2.4s">
+      <ReasoningTrigger>整理依据</ReasoningTrigger>
+      <ReasoningContent>已按更新时间合并重复记录，保留每条结论的原始引用。</ReasoningContent>
+    </Reasoning>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Reasoning · data-slot: reasoning
+- streaming?: boolean 展示处理中的脉动指示。
+- meta?: ReactNode 显示在触发文字和箭头之间的补充信息。
+- defaultOpen?: boolean = false 初始打开状态
+- onOpenChange?: ((open: boolean) => void) 打开状态变化回调
+- name?: string 表单字段名
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ReasoningTrigger · data-slot: reasoning-trigger
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ReasoningContent · data-slot: reasoning-content
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Enter Space → 展开或折叠
+
+### StatCard · 指标卡
+用等宽数字展示数值，注明比较区间。
+import { StatCard, StatCardValue, StatCardTrend, StatCardLabel, StatCardDescription } from "co-ui";
+Anatomy
+<StatCard>
+  <StatCardLabel />
+  <StatCardValue>
+    <StatCardTrend />
+  </StatCardValue>
+  <StatCardDescription />
+</StatCard>
+示例
+import { StatCard, StatCardLabel, StatCardValue, StatCardTrend, StatCardDescription } from "co-ui";
+
+export default function Example() {
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      <StatCard>
+        <StatCardLabel>本月用量</StatCardLabel>
+        <StatCardValue size="lg">
+          48,216<StatCardTrend tone="success">+12.8%</StatCardTrend>
+        </StatCardValue>
+        <StatCardDescription>较上月同期 · Token</StatCardDescription>
+      </StatCard>
+      <StatCard>
+        <StatCardLabel>平均耗时</StatCardLabel>
+        <StatCardValue size="lg">
+          1.84 s<StatCardTrend tone="warning">+0.21 s</StatCardTrend>
+        </StatCardValue>
+        <StatCardDescription>最近 7 天 · 324 次运行</StatCardDescription>
+      </StatCard>
+    </div>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### StatCard · data-slot: stat-card
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### StatCardValue · data-slot: stat-card-value
+- size?: "sm" | "md" | "lg" = "md" 尺寸
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### StatCardTrend · data-slot: stat-card-trend
+- tone?: "danger" | "success" | "warning" | "neutral" = "neutral" 语义色
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### StatCardLabel · data-slot: stat-card-label
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### StatCardDescription · data-slot: stat-card-description
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+### TextDiff · 文本差异
+传入原文与改稿，或按顺序提供 equal、add、remove 片段。
+import { TextDiff } from "co-ui";
+Anatomy
+<TextDiff />
+示例
+import { TextDiff } from "co-ui";
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <TextDiff
+        segments={[
+          { kind: "equal", text: "将摘要更新频率调整为 " },
+          { kind: "remove", text: "每天" },
+          { kind: "add", text: "每小时" },
+          { kind: "equal", text: "，并保留历史记录。" },
+        ]}
+      />
+      <TextDiff
+        mode="lines"
+        before={"export const options = {\n  interval: 86400,\n  history: true\n}"}
+        after={"export const options = {\n  interval: 3600,\n  history: true\n}"}
+      />
+    </div>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### TextDiff · data-slot: text-diff
+- mode?: "inline" | "lines" = "inline"
+- segments?: readonly TextDiffSegment[] 按显示顺序提供片段，与 before、after 二选一。
+- before?: string
+- after?: string
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+
+### TerminalStream · 终端输出
+逐行追加日志，使用可辨认的文字说明级别。
+import { TerminalStream, TerminalStreamLine } from "co-ui";
+Anatomy
+<TerminalStream>
+  <TerminalStreamLine />
+</TerminalStream>
+示例
+import { TerminalStream, Icon, TerminalStreamLine } from "co-ui";
+import { Terminal } from "lucide-react";
+export default function Example() {
+  return (
+    <TerminalStream
+      header={
+        <>
+          <span className="inline-flex items-center gap-2">
+            <Icon icon={Terminal} />
+            构建输出
+          </span>
+          <span className="font-mono text-fg-muted">1.28s</span>
+        </>
+      }
+    >
+      <TerminalStreamLine level="default" lineNumber={1}>
+        $ build --check
+      </TerminalStreamLine>
+      <TerminalStreamLine level="info" lineNumber={2}>
+        [info] Reading 12 entries
+      </TerminalStreamLine>
+      <TerminalStreamLine level="warning" lineNumber={3}>
+        [warn] Skipped empty file
+      </TerminalStreamLine>
+      <TerminalStreamLine level="danger" lineNumber={4}>
+        [error] Cache unavailable
+      </TerminalStreamLine>
+      <TerminalStreamLine level="muted" lineNumber={5}>
+        Retrying locally…
+      </TerminalStreamLine>
+      <TerminalStreamLine level="success" lineNumber={6}>
+        [ok] 11 entries verified
+      </TerminalStreamLine>
+    </TerminalStream>
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### TerminalStream · data-slot: terminal-stream
+- header?: ReactNode
+- maxHeight?: "max-h-40" | "max-h-64" | "max-h-80" | "max-h-96" | "max-h-none" = "max-h-64"
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### TerminalStreamLine · data-slot: terminal-stream-line
+- lineNumber?: number
+- level?: "default" | "danger" | "muted" | "success" | "info" | "warning" = "default"
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+### Tree · 树形视图
+为每项提供唯一 value 和可读标签，按层级嵌套子项。
+import { TreeItem, Tree } from "co-ui";
+Anatomy
+<Tree>
+  <TreeItem>
+    <TreeItem />
+  </TreeItem>
+  <TreeItem />
+</Tree>
+示例
+import { Tree, TreeItem, Icon } from "co-ui";
+import { Folder, FileText, Lock } from "lucide-react";
+export default function Example() {
+  return (
+    <Tree aria-label="资料目录" defaultExpandedKeys={["docs"]} defaultSelectedKey="intro">
+      <TreeItem value="docs" label="文档" icon={<Icon icon={Folder} />} meta="2">
+        <TreeItem value="intro" label="概览.md" icon={<Icon icon={FileText} />} />
+        <TreeItem value="notes" label="笔记.md" icon={<Icon icon={FileText} />} />
+      </TreeItem>
+      <TreeItem value="locked" label="只读归档" disabled icon={<Icon icon={Lock} />} />
+      <TreeItem value="assets" label="资源" icon={<Icon icon={Folder} />}>
+        <TreeItem value="img" label="图像" />
+      </TreeItem>
+    </Tree>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### TreeItem · data-slot: tree-item
+- label: ReactNode 可访问名称
+- value: string 整棵树内唯一且稳定的节点标识。
+- icon?: ReactNode
+- meta?: ReactNode
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+
+#### Tree · data-slot: tree
+- expandedKeys?: readonly string[]
+- defaultExpandedKeys?: readonly string[] = []
+- onExpandedChange?: ((keys: string[]) => void)
+- selectedKey?: string | null
+- defaultSelectedKey?: string | null = null
+- onSelect?: ((key: string) => void)
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+↑ ↓ → 移动焦点
+← → → 折叠、展开或切换层级
+Home End → 首项或末项
+Enter Space → 选中
+
+### Citation · 行内引用
+打开引用查看摘要和原始链接。
+import { Citation } from "co-ui";
+Anatomy
+<Citation />
+示例
+import { Citation } from "co-ui";
+
+export default function Example() {
+  return (
+    <p className="text-base leading-7">
+      使用语义元素标记文本的增删{" "}
+      <Citation
+        label="[1]"
+        title="文档编辑元素"
+        excerpt="使用 ins 和 del 保留修改前后的语义，便于阅读和比较。"
+        meta="developer.mozilla.org · HTML"
+        href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ins"
+      />
+      ，并为复合控件提供键盘导航{" "}
+      <Citation
+        label="[2]"
+        title="键盘交互模式"
+        excerpt="用方向键在复合控件内移动焦点。"
+        href="https://www.w3.org/WAI/ARIA/apg/"
+      />
+      。
+    </p>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### Citation · data-slot: citation
+- title: ReactNode
+- label: string 可访问名称
+- href: string
+- excerpt?: ReactNode
+- meta?: ReactNode
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- disabled?: boolean 禁用控件
+Enter Space → 查看来源
+Esc → 关闭
+
+### SourceStack · 来源堆叠
+默认打开来源清单，传入 onClick 可自行处理。
+import { SourceStack } from "co-ui";
+Anatomy
+<SourceStack />
+示例
+import { SourceStack } from "co-ui";
+
+export default function Example() {
+  return (
+    <SourceStack
+      label="查看 4 个来源"
+      items={[
+        { label: "MDN", href: "https://developer.mozilla.org/" },
+        { label: "W3C", href: "https://www.w3.org/" },
+        { label: "HTML", href: "https://html.spec.whatwg.org/" },
+        { label: "React", href: "https://react.dev/" },
+      ]}
+    />
+  );
+}
+
+使用建议 · 避免硬编码颜色与间距，使用语义令牌。
+
+#### SourceStack · data-slot: source-stack
+- items: readonly SourceStackItem[] 按顺序提供来源名称、可选图标和链接。
+- label: string 可访问名称
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- disabled?: boolean 禁用控件
+- max?: number = 3 最多叠放的来源数量，弹层仍展示全部来源。
+
+### Composer · 多行输入
+输入区自动增高。传入 onSubmit 启用快捷提交，Shift + Enter 保留换行。
+import { ComposerInput, Composer, ComposerAttachments, ComposerFooter, ComposerActions } from "co-ui";
+Anatomy
+<Composer>
+  <ComposerAttachments />
+  <ComposerInput />
+  <ComposerFooter>
+    <ComposerActions />
+  </ComposerFooter>
+</Composer>
+示例
+import {
+  Composer,
+  ComposerAttachments,
+  Badge,
+  ComposerInput,
+  ComposerFooter,
+  ComposerActions,
+  IconButton,
+  Icon,
+  Button,
+} from "co-ui";
+import { Paperclip, ChevronDown, ArrowUp } from "lucide-react";
+export default function Example() {
+  return (
+    <Composer>
+      <ComposerAttachments>
+        <Badge variant="muted">summary.md</Badge>
+        <Badge variant="info">notes.txt</Badge>
+      </ComposerAttachments>
+      <ComposerInput aria-label="消息" placeholder="输入消息" defaultValue="整理这两份资料，列出关键变化。" />
+      <ComposerFooter>
+        <ComposerActions>
+          <IconButton label="附加文件">
+            <Icon icon={Paperclip} />
+          </IconButton>
+          <Button variant="ghost" size="sm">
+            摘要模式
+            <Icon icon={ChevronDown} />
+          </Button>
+        </ComposerActions>
+        <IconButton label="发送" variant="primary">
+          <Icon icon={ArrowUp} />
+        </IconButton>
+      </ComposerFooter>
+    </Composer>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### ComposerInput · data-slot: composer-input
+- maxRows?: number = 8 达到行数上限后改为内部滚动。
+- submitOnEnter?: boolean = false 允许单独按 Enter 提交，Shift + Enter 换行。
+- className?: string 追加样式
+- name?: string 表单字段名
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+- disabled?: boolean 禁用控件
+- readOnly?: boolean 只读
+- required?: boolean 必填
+- onSubmit?: ((value: string) => void) 收到输入文本，提交后由调用方决定是否清空。
+
+#### Composer · data-slot: composer
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ComposerAttachments · data-slot: composer-attachments
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ComposerFooter · data-slot: composer-footer
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+
+#### ComposerActions · data-slot: composer-actions
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+Cmd/Ctrl Enter → 提交
+
+### ActionBar · 操作条
+为相关操作提供单一 Tab 入口，支持普通和悬浮外观。
+import { ActionBar } from "co-ui";
+Anatomy
+<ActionBar />
+示例
+import { ActionBar, IconButton, Icon } from "co-ui";
+import { Copy, RefreshCw, Bookmark, Ellipsis } from "lucide-react";
+export default function Example() {
+  return (
+    <ActionBar variant="floating" aria-label="文本操作">
+      <IconButton label="复制">
+        <Icon icon={Copy} />
+      </IconButton>
+      <IconButton label="重试">
+        <Icon icon={RefreshCw} />
+      </IconButton>
+      <IconButton label="收藏">
+        <Icon icon={Bookmark} />
+      </IconButton>
+      <IconButton label="更多">
+        <Icon icon={Ellipsis} />
+      </IconButton>
+    </ActionBar>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### ActionBar · data-slot: action-bar
+- variant?: "plain" | "floating" = "plain" 外观变体
+- size?: "sm" | "md" = "md" 尺寸
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+← → → 移动焦点
+
+### ToolRail · 工具轨
+在侧边竖向排列工具，为每个按钮提供名称。
+import { ToolRail } from "co-ui";
+Anatomy
+<ToolRail />
+示例
+import { ToolRail, IconButton, Icon } from "co-ui";
+import { Files, Search, History } from "lucide-react";
+export default function Example() {
+  return (
+    <ToolRail aria-label="视图">
+      <IconButton label="文件" aria-pressed>
+        <Icon icon={Files} />
+      </IconButton>
+      <IconButton label="搜索">
+        <Icon icon={Search} />
+      </IconButton>
+      <IconButton label="历史">
+        <Icon icon={History} />
+      </IconButton>
+    </ToolRail>
+  );
+}
+
+使用建议 · 提供可访问名称，不要移除键盘焦点环。
+
+#### ToolRail · data-slot: tool-rail
+- orientation?: "vertical" = "vertical" 排列方向
+- className?: string 追加样式
+- aria-busy?: (boolean | "true" | "false") 标记正在更新
+- aria-invalid?: boolean | "true" | "false" | "grammar" | "spelling" 标记输入无效
+- aria-label?: string 可访问名称
+- aria-labelledby?: string 提供名称的元素 ID
+- children?: ReactNode 子内容
+↑ ↓ → 移动焦点
