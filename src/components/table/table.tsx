@@ -199,7 +199,7 @@ export function TableHead({ columnKey, sortable, sortLabel, children, className,
       data-sortable={enabled || undefined}
       data-sort={direction}
       aria-sort={enabled ? (direction ?? "none") : undefined}
-      className={cn("whitespace-nowrap font-medium", className)}
+      className={cn("align-middle whitespace-nowrap font-medium", className)}
       {...props}
     >
       {enabled ? (
@@ -209,7 +209,7 @@ export function TableHead({ columnKey, sortable, sortLabel, children, className,
           aria-label={sortLabel}
           onClick={() => order(columnKey)}
           className={cn(
-            "inline-flex w-full items-center gap-1.5 font-medium hover:text-fg",
+            "flex w-full items-center gap-1.5 font-medium hover:text-fg",
             direction ? "text-fg" : "text-fg-muted",
             focusRing,
           )}
@@ -237,7 +237,7 @@ export function TableSelectAllCell({ label, disabled, className, ...props }: Tab
     if (ref.current) ref.current.indeterminate = mixed;
   });
   return (
-    <th data-slot="table-select-all-cell" className={cn("w-10 text-center", className)} {...props}>
+    <th data-slot="table-select-all-cell" className={cn("w-10 text-center align-middle", className)} {...props}>
       {mode !== "multiple" && <span className="sr-only">{label}</span>}
       {mode === "multiple" && (
         <Checkbox
@@ -261,7 +261,7 @@ export function TableSelectionCell({ rowKey, label, disabled, className, ...prop
   const Control = single ? Radio : Checkbox;
   const checked = keys.has(rowKey);
   return (
-    <td data-slot="table-selection-cell" className={cn("w-10 text-center", className)} {...props}>
+    <td data-slot="table-selection-cell" className={cn("w-10 text-center align-middle", className)} {...props}>
       {mode !== "none" && (
         <Control
           className="mx-auto block"
@@ -320,7 +320,7 @@ export function TableFooter({ className, ...props }: TableFooterProps) {
 }
 
 export function TableCell({ className, ...props }: TableCellProps) {
-  return <td data-slot="table-cell" className={cn("whitespace-nowrap", className)} {...props} />;
+  return <td data-slot="table-cell" className={cn("align-middle whitespace-nowrap", className)} {...props} />;
 }
 
 export function TableCaption({ className, ...props }: TableCaptionProps) {

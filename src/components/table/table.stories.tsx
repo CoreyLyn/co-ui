@@ -220,6 +220,7 @@ export const DataTable: Story = {
       await expect(table.parentElement).toHaveAttribute("data-density", name);
       await expect(getComputedStyle(table.querySelector("td")!).paddingTop).toBe([3.5, 8, 13.5][i] + "px");
       const [a, b] = within(table).getAllByRole("radio");
+      await expect(textOffset(a!, within(table).getByText(names[0]!))).toBeLessThanOrEqual(1);
       await userEvent.click(a!);
       await userEvent.click(b!);
       await expect(b).toBeChecked();
@@ -230,3 +231,47 @@ export const DataTable: Story = {
   },
 };
 export const DataTableDark: Story = { ...DataTable, globals: { theme: "dark" } };
+
+function textOffset(control: HTMLElement, text: HTMLElement) {
+  const range = document.createRange();
+  range.selectNodeContents(text);
+  const label = range.getBoundingClientRect();
+  const box = control.getBoundingClientRect();
+  return Math.abs(box.top + box.height / 2 - label.top - label.height / 2);
+}
+
+const densities = ["compact", "default", "comfortable"] as const;
+export const SelectionAlignment: Story = {
+  render: () => (
+    <div className="grid gap-4">
+      {densities.map((density) => (
+        <Table key={density} density={density} aria-label={density} selectionMode="multiple" allRowKeys={["task"]}>
+          <TableHeader>
+            <TableRow className="align-baseline">
+              <TableSelectAllCell label="全选" />
+              <TableHead columnKey="task" sortable>
+                <span>任务名称</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow rowKey="task" className="align-baseline">
+              <TableSelectionCell label="选择任务" rowKey="task" />
+              <TableCell><span>构建组件库</span></TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const density of densities) {
+      const table = within(canvas.getByRole("table", { name: density }));
+      for (const [name, title] of [["全选", "任务名称"], ["选择任务", "构建组件库"]] as const) {
+        const control = table.getByRole("checkbox", { name });
+        await expect(textOffset(control, table.getByText(title))).toBeLessThanOrEqual(1);
+      }
+    }
+  },
+};
+export const SelectionAlignmentDark: Story = { ...SelectionAlignment, globals: { theme: "dark" } };
