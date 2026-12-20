@@ -1,6 +1,30 @@
 import { useState, createElement, type ComponentType } from "react";
 import { Star } from "lucide-react";
 import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSub,
+  ContextMenuSubTrigger,
+  ContextMenuSubContent,
+  HoverCard,
+  HoverCardTrigger,
+  HoverCardContent,
+  SegmentedControl,
+  SegmentedControlItem,
+  ThinkingIndicator,
+  CodeBlock,
+  Sparkline,
+  SpanWaterfall,
+  FileDropzone,
   StatusPill,
   Reasoning,
   ReasoningTrigger,
@@ -70,7 +94,7 @@ import {
 } from "../../src";
 import Tasks from "../examples/Table";
 import tableSource from "../examples/Table.tsx?raw";
-import { CodeBlock } from "./CodeBlock";
+import { CodeBlock as SourceCode } from "./CodeBlock";
 const size = ["md", "sm", "lg"],
   variant = ["default", "muted", "accent", "info", "success", "warning", "danger"],
   tone = ["accent", "info", "success", "warning", "danger"],
@@ -80,6 +104,17 @@ const metric = { size, tone, value: 64, indeterminate: false };
 const card = { tone: ["default", "muted", "info", "success", "warning", "danger"] };
 type Options = Record<string, string[] | boolean | number>;
 const configs: Record<string, Options> = {
+  DropdownMenu: { modal: false, disabled: false },
+  DropdownMenuSub: { modal: false, disabled: false },
+  ContextMenu: { modal: false, disabled: false },
+  ContextMenuSub: { modal: false, disabled: false },
+  Sparkline: { tone, fill: true, smooth: true },
+  SpanWaterfall: { totalDuration: 90 },
+  FileDropzone: { disabled: false, multiple: true },
+  HoverCard: { openDelay: 80 },
+  SegmentedControl: { size, fullWidth: false, disabled: false },
+  ThinkingIndicator: { variant: ["shimmer", "dots", "pulse", "bars"], size: ["md", "sm"] },
+  CodeBlock: { showLineNumbers: true },
   StatusPill: { tone: [...tone, "default"], size: ["md", "sm"], pulse: true },
   Timeline: {
     status: ["active", "pending", "done", "warning", "error"],
@@ -88,7 +123,7 @@ const configs: Record<string, Options> = {
   },
   Reasoning: { streaming: true, defaultOpen: true },
   StatCard: { size, tone: ["success", "neutral", "warning", "danger"] },
-  TextDiff: { mode: ["inline", "lines"] },
+  TextDiff: { mode: ["inline", "lines"], interactive: true },
   TerminalStream: { level: ["info", "success", "warning", "danger", "muted", "default"] },
   Composer: { disabled: false, readOnly: false, maxRows: 3 },
   ActionBar: { variant: ["plain", "floating"], size: ["md", "sm"] },
@@ -136,6 +171,30 @@ const configs: Record<string, Options> = {
   Snippet: { size, variant: ["default", "bordered", "surface"], hideCopyButton: false },
 };
 const components = {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSub,
+  ContextMenuSubTrigger,
+  ContextMenuSubContent,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  HoverCard,
+  HoverCardTrigger,
+  HoverCardContent,
+  SegmentedControl,
+  SegmentedControlItem,
+  ThinkingIndicator,
+  CodeBlock,
+  Sparkline,
+  SpanWaterfall,
+  FileDropzone,
   StatusPill,
   Reasoning,
   ReasoningTrigger,
@@ -225,6 +284,7 @@ function print(t: Tree | string, pad = ""): string {
     const code =
       {
         icon: "Star",
+        onFiles: "(files: File[]) => console.log(files)",
         onRemove: "() => console.log('移除')",
         ref: "el => { if (el) el.indeterminate = true }",
       }[k] ?? JSON.stringify(v);
@@ -254,6 +314,63 @@ function build(name: Name | "Table", values: Values) {
     };
   if (removable) Object.assign(props, { removeLabel: "移除", onRemove: () => console.log("移除") });
   switch (name) {
+    case "DropdownMenu":
+    case "DropdownMenuSub":
+    case "ContextMenu":
+    case "ContextMenuSub": {
+      const menu = name.startsWith("Context") ? "ContextMenu" : "DropdownMenu";
+      return node(
+        menu,
+        { modal: props.modal },
+        node(
+          `${menu}Trigger`,
+          { asChild: true },
+          node("Button", {}, menu === "ContextMenu" ? "右键 · 更多操作" : "点击 · 更多操作"),
+        ),
+        node(
+          `${menu}Content`,
+          {},
+          node(`${menu}Item`, {}, "收藏"),
+          node(
+            `${menu}Sub`,
+            {},
+            node(`${menu}SubTrigger`, { disabled: props.disabled }, "移动到"),
+            node(`${menu}SubContent`, {}, node(`${menu}Item`, {}, "归档"), node(`${menu}Item`, {}, "收件箱")),
+          ),
+        ),
+      );
+    }
+    case "Sparkline":
+      return node(name, { ...props, label: "趋势", data: [3, 4, 2, 6, 5, 9] });
+    case "SpanWaterfall":
+      return node(name, {
+        ...props,
+        className: "w-60 max-w-full",
+        items: [
+          { label: "读取", start: 0, duration: 30 },
+          { label: "写入", start: 30, duration: 30, tone: "info" },
+        ],
+      });
+    case "FileDropzone":
+      return node(name, { ...props, label: "选择文件", onFiles: (files: File[]) => console.log(files) });
+    case "ThinkingIndicator":
+      return node(name, props, "生成摘要");
+    case "CodeBlock":
+      return node(name, { ...props, code: "const a = 1;\nexport { a };", highlightLines: [2] });
+    case "HoverCard":
+      return node(
+        name,
+        props,
+        node("HoverCardTrigger", { href: "#/components/hover-card" }, "预览"),
+        node("HoverCardContent", {}, "摘要内容"),
+      );
+    case "SegmentedControl":
+      return node(
+        name,
+        { ...props, "aria-label": "范围", defaultValue: "day" },
+        node("SegmentedControlItem", { value: "day" }, "日"),
+        node("SegmentedControlItem", { value: "month" }, "月"),
+      );
     case "StatusPill":
       return node(name, { ...props, meta: "1.2 s" }, "同步");
     case "Timeline":
@@ -283,6 +400,15 @@ function build(name: Name | "Table", values: Values) {
         node("StatCardTrend", { tone: values.tone }, "+12%"),
       );
     case "TextDiff":
+      if (props.interactive)
+        return node(name, {
+          ...props,
+          hunks: [{ id: "days", before: "保留 7 天", after: "保留 30 天" }],
+          acceptLabel: "接受",
+          rejectLabel: "拒绝",
+          acceptedLabel: "已接受",
+          rejectedLabel: "已拒绝",
+        });
       return node(name, { ...props, before: "保留 7 天", after: "保留 30 天" });
     case "TerminalStream":
       return node(
@@ -501,7 +627,7 @@ export function Playground({ name }: { name: string }) {
             ))}
           </div>
         </div>
-        <CodeBlock
+        <SourceCode
           code={
             name === "Table"
               ? `export default function Demo() {

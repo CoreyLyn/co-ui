@@ -1,3 +1,4 @@
+import { Button } from "../button/button";
 import { FormValues, dateValues } from "../../lib/form-values";
 import { useState, useRef, type ComponentProps } from "react";
 import { CalendarDays, X } from "lucide-react";
@@ -19,8 +20,10 @@ type Trigger = Pick<ComponentProps<"button">, "disabled" | "aria-invalid" | "ari
   readOnly?: boolean;
   "aria-label": string;
 };
-export type DatePickerProps = Trigger & CalendarProps;
-export type DateRangePickerProps = Trigger & RangeCalendarProps;
+export type DatePickerProps = Trigger &
+  CalendarProps & { presets?: readonly { label: string; value: string }[] };
+export type DateRangePickerProps = Trigger &
+  RangeCalendarProps & { presets?: readonly { label: string; value: DateRange }[] };
 export function DatePicker(props: DatePickerProps) {
   return <Picker {...props} range={false} />;
 }
@@ -83,7 +86,13 @@ function Picker(props: (DatePickerProps & { range: false }) | (DateRangePickerPr
         data-slot={props.range ? "date-range-picker" : "date-picker"}
         className={cn("relative max-w-full", props.range ? "w-72" : "w-50", className)}
       >
-        <FormValues name={props.name} required={props.required && !readOnly} disabled={disabled} values={dateValues(value)} target="button" />
+        <FormValues
+          name={props.name}
+          required={props.required && !readOnly}
+          disabled={disabled}
+          values={dateValues(value)}
+          target="button"
+        />
         <PopoverTrigger asChild>
           <button
             type="button"
@@ -131,6 +140,32 @@ function Picker(props: (DatePickerProps & { range: false }) | (DateRangePickerPr
           (e.target as HTMLElement).querySelector<HTMLButtonElement>("table button[tabindex='0']")?.focus();
         }}
       >
+        {!!props.presets?.length && (
+          <div data-slot="date-picker-presets" className="flex flex-wrap gap-1 border-b border-line p-2">
+            {props.presets.map(({ label, value }) => {
+              const days = typeof value === "string" ? [value] : [value.start, value.end];
+              const unavailable = days.some(
+                (day) =>
+                  (minValue && day < minValue) ||
+                  (maxValue && day > maxValue) ||
+                  isDateDisabled?.(day) ||
+                  !Number.isFinite(date(day).getTime()) ||
+                  date(day).toISOString().slice(0, 10) !== day,
+              );
+              return (
+                <Button
+                  key={label}
+                  size="sm"
+                  variant="ghost"
+                  disabled={unavailable || (typeof value !== "string" && value.end < value.start)}
+                  onClick={() => commit(value)}
+                >
+                  {label}
+                </Button>
+              );
+            })}
+          </div>
+        )}
         {props.range ? (
           <RangeCalendar
             {...options}

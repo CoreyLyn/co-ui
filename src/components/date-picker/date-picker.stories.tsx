@@ -14,13 +14,20 @@ export const AllStates: StoryObj = {
     <div className="flex flex-wrap items-start gap-6 p-3">
       <div className="w-72 space-y-2">
         <p>日期</p>
-        <DatePicker {...options} aria-label="选择日期" placeholder="请选择日期" clearLabel="清除日期" />
+        <DatePicker
+          presets={[{ label: "今天", value: options.today }]}
+          {...options}
+          aria-label="选择日期"
+          placeholder="请选择日期"
+          clearLabel="清除日期"
+        />
       </div>
       <div className="space-y-3">
         {["日期范围", "禁用", "错误", "只读"].map((name, i) => (
           <div key={name} className="space-y-1">
             <p>{name}</p>
             <DateRangePicker
+              presets={[{ label: "上期", value: { start: "2026-12-02", end: "2026-12-06" } }]}
               {...options}
               aria-label={name}
               defaultValue={i === 2 ? null : range}
@@ -49,6 +56,20 @@ export const Keyboard: StoryObj = {
     await waitFor(() => expect(trigger).toHaveFocus());
     await userEvent.click(canvas.getByRole("button", { name: "清除日期" }));
     await expect(trigger).toHaveTextContent("请选择日期");
+    await userEvent.click(trigger);
+    await userEvent.click(await within(document.body).findByRole("button", { name: "今天" }));
+    await expect(trigger).toHaveTextContent("19");
+    await userEvent.click(canvas.getByRole("button", { name: /^日期范围 / }));
+    const presetPopup = await within(document.body).findByRole("dialog");
+    await userEvent.click(within(presetPopup).getByRole("button", { name: "上期" }));
+    await waitFor(() => expect(canvas.getByRole("button", { name: /^日期范围 / })).toHaveFocus());
+    await expect(canvas.getByRole("button", { name: /^日期范围 / })).toHaveTextContent(
+      new Intl.DateTimeFormat("zh-CN", {
+        dateStyle: "medium",
+        timeZone: "UTC",
+        calendar: "gregory",
+      }).formatRange(new Date("2026-12-02"), new Date("2026-12-06")),
+    );
     await userEvent.click(canvas.getByRole("button", { name: /^日期范围 / }));
     const popup = await within(document.body).findByRole("dialog");
     await userEvent.click(within(popup).getByRole("button", { name: /月10日/ }));

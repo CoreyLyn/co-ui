@@ -1,75 +1,67 @@
 import { useState } from "react";
 import {
-  Timeline,
-  TimelineItem,
-  TimelineHeader,
-  TimelineTitle,
+  SegmentedControl,
+  SegmentedControlItem,
   StatusPill,
   TextDiff,
   Button,
-  Select,
-  SelectOption,
+  type TextDiffHunk,
 } from "../../src";
+const changes = [
+  { id: "同步频率", before: "每天同步一次", after: "每小时同步一次" },
+  { id: "归档规则", before: "保留 7 天历史", after: "保留 30 天历史" },
+];
 export default function PlanReview() {
-  const [lines, setLines] = useState(false);
-  const [status, setStatus] = useState("待评审");
+  const [lines, set] = useState("inline");
+  const [decisions, update] = useState<Record<string, TextDiffHunk["status"]>>({});
   return (
     <div className="grid gap-4">
-      <Timeline>
-        <TimelineItem status="done">
-          <TimelineHeader>
-            <TimelineTitle>核对同步频率</TimelineTitle>
-            <StatusPill size="sm" tone="success">
-              已完成
-            </StatusPill>
-          </TimelineHeader>
-        </TimelineItem>
-        <TimelineItem status={status === "已批准" ? "done" : status === "已打回" ? "warning" : "active"}>
-          <TimelineHeader>
-            <TimelineTitle>调整自动同步计划</TimelineTitle>
-            <StatusPill
-              size="sm"
-              tone={status === "已批准" ? "success" : status === "已打回" ? "warning" : "accent"}
-            >
-              {status}
-            </StatusPill>
-          </TimelineHeader>
-        </TimelineItem>
-      </Timeline>
-      <div className="flex items-center justify-between gap-2 border-t border-line pt-3">
-        <span className="font-mono text-sm">schedule.md</span>
-        <Select
-          wrapperClassName="w-32 max-md:w-32"
-          size="sm"
-          aria-label="对比模式"
-          value={lines ? "lines" : "inline"}
-          onChange={(e) => setLines(e.target.value === "lines")}
-        >
-          <SelectOption value="inline">行内 inline</SelectOption>
-          <SelectOption value="lines">逐行 lines</SelectOption>
-        </Select>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <strong>schedule.md · {Object.keys(decisions).length} / 2</strong>
+        <SegmentedControl size="sm" aria-label="对比模式" value={lines} onValueChange={set}>
+          <SegmentedControlItem value="inline">行内</SegmentedControlItem>
+          <SegmentedControlItem value="lines">逐行</SegmentedControlItem>
+        </SegmentedControl>
       </div>
-      <TextDiff
-        mode={lines ? "lines" : "inline"}
-        before="每天同步一次，保留 7 天历史。"
-        after="每小时同步一次，保留 30 天历史。"
-      />
-      <div className="flex justify-end gap-2">
-        {status === "待评审" ? (
-          <>
-            <Button size="sm" onClick={() => setStatus("已打回")}>
-              打回
-            </Button>
-            <Button size="sm" variant="primary" onClick={() => setStatus("已批准")}>
-              批准
-            </Button>
-          </>
-        ) : (
-          <Button size="sm" onClick={() => setStatus("待评审")}>
-            重新评审
-          </Button>
-        )}
-      </div>
+      {changes.map((change, i) => {
+        const status = decisions[change.id] ?? "pending";
+        return (
+          <div key={change.id} className="grid gap-2 border-t border-line pt-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {i + 1}. {change.id}
+              <StatusPill
+                tone={status === "pending" ? "default" : status === "accepted" ? "success" : "warning"}
+              >
+                {{ pending: "待审核", accepted: "已批准", rejected: "已打回" }[status]}
+              </StatusPill>
+              {status !== "pending" && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    const next = { ...decisions };
+                    delete next[change.id];
+                    update(next);
+                  }}
+                >
+                  撤销
+                </Button>
+              )}
+            </div>
+            <TextDiff
+              interactive
+              mode={lines === "lines" ? "lines" : "inline"}
+              hunks={[{ ...change, status }]}
+              acceptLabel="接受"
+              rejectLabel="拒绝"
+              acceptedLabel="已接受"
+              rejectedLabel="已拒绝"
+              onAccept={(id) => update({ ...decisions, [id]: "accepted" })}
+              onReject={(id) => update({ ...decisions, [id]: "rejected" })}
+            />
+          </div>
+        );
+      })}
     </div>
   );
 }

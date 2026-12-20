@@ -1,4 +1,31 @@
 import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSub,
+  ContextMenuSubTrigger,
+  ContextMenuSubContent,
+  TextDiff,
+  HoverCard,
+  HoverCardTrigger,
+  HoverCardContent,
+  SegmentedControl,
+  SegmentedControlItem,
+  ThinkingIndicator,
+  CodeBlock,
+  Sparkline,
+  SpanWaterfall,
+  FileDropzone,
+  AttachmentList,
+  AttachmentItem,
   Button,
   Icon,
   Input,
@@ -47,6 +74,188 @@ import Tasks from "../examples/Table";
 import Range from "../examples/DateRangePicker";
 import Prefix from "../examples/InputGroup";
 export const scenarios: Record<string, Record<string, () => React.ReactNode>> = {
+  DropdownMenuSub: {
+    禁用子菜单: () => (
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger asChild>
+          <Button>点击 · 导出</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger disabled>导出为</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>Markdown</DropdownMenuItem>
+              <DropdownMenuItem>CSV</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ),
+    限制格式: () => (
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger asChild>
+          <Button>点击 · 导出</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>导出为</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>Markdown</DropdownMenuItem>
+              <DropdownMenuItem disabled>CSV</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ),
+  },
+  DropdownMenu: {
+    导出: () => (
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger asChild>
+          <Button>点击 · 导出</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>导出为</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>Markdown</DropdownMenuItem>
+              <DropdownMenuItem>CSV</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ),
+  },
+  ContextMenuSub: {
+    禁用子菜单: () => (
+      <ContextMenu modal={false}>
+        <ContextMenuTrigger asChild>
+          <Button>右键 · 导出</Button>
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger disabled>导出为</ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              <ContextMenuItem>Markdown</ContextMenuItem>
+              <ContextMenuItem>CSV</ContextMenuItem>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
+        </ContextMenuContent>
+      </ContextMenu>
+    ),
+    限制格式: () => (
+      <ContextMenu modal={false}>
+        <ContextMenuTrigger asChild>
+          <Button>右键 · 导出</Button>
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>导出为</ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              <ContextMenuItem>Markdown</ContextMenuItem>
+              <ContextMenuItem disabled>CSV</ContextMenuItem>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
+        </ContextMenuContent>
+      </ContextMenu>
+    ),
+  },
+  ContextMenu: {
+    导出: () => (
+      <ContextMenu modal={false}>
+        <ContextMenuTrigger asChild>
+          <Button>右键 · 导出</Button>
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>导出为</ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              <ContextMenuItem>Markdown</ContextMenuItem>
+              <ContextMenuItem>CSV</ContextMenuItem>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
+        </ContextMenuContent>
+      </ContextMenu>
+    ),
+  },
+  Sparkline: {
+    告警峰值: () => <Sparkline tone="danger" label="延迟峰值" data={[1, 3, 2, 9, 1]} />,
+    稳定基线: () => <Sparkline tone="neutral" label="保持稳定" data={[3, 3, 3]} />,
+  },
+  SpanWaterfall: {
+    串行: () => (
+      <SpanWaterfall
+        className="w-full"
+        totalDuration={8}
+        items={[
+          { label: "准备", start: 0, duration: 3 },
+          { label: "生成", start: 3, duration: 5 },
+        ]}
+      />
+    ),
+    并行: () => (
+      <SpanWaterfall
+        className="w-full"
+        totalDuration={8}
+        items={[
+          { label: "搜索", start: 0, duration: 6 },
+          { label: "索引", start: 1, duration: 7, tone: "info" },
+        ]}
+      />
+    ),
+  },
+  FileDropzone: {
+    只读附件: () => (
+      <AttachmentList>
+        <AttachmentItem name="report.pdf" meta="24 KB" status="已完成" />
+      </AttachmentList>
+    ),
+    禁用: () => <FileDropzone label="不可添加" disabled onFiles={() => {}} />,
+  },
+  ThinkingIndicator: {
+    紧凑: () => (
+      <ThinkingIndicator size="sm" variant="dots">
+        等待
+      </ThinkingIndicator>
+    ),
+    运行中: () => <ThinkingIndicator variant="bars">正在检索</ThinkingIndicator>,
+  },
+  CodeBlock: {
+    复制: () => <CodeBlock code="npm test" copyLabel="复制" copiedLabel="已复制" />,
+    只读: () => <CodeBlock code="export default true" showLineNumbers />,
+  },
+  HoverCard: {
+    即时预览: () => (
+      <HoverCard openDelay={0}>
+        <HoverCardTrigger href="#/components">组件</HoverCardTrigger>
+        <HoverCardContent>组件目录</HoverCardContent>
+      </HoverCard>
+    ),
+    延迟预览: () => (
+      <HoverCard openDelay={500}>
+        <HoverCardTrigger href="#/patterns">范式</HoverCardTrigger>
+        <HoverCardContent>交互配方</HoverCardContent>
+      </HoverCard>
+    ),
+  },
+  SegmentedControl: {
+    紧凑: () => (
+      <SegmentedControl size="sm" aria-label="周期" defaultValue="d">
+        <SegmentedControlItem value="d">日</SegmentedControlItem>
+        <SegmentedControlItem value="w">周</SegmentedControlItem>
+      </SegmentedControl>
+    ),
+    禁用: () => (
+      <SegmentedControl disabled aria-label="周期" defaultValue="d">
+        <SegmentedControlItem value="d">日</SegmentedControlItem>
+        <SegmentedControlItem value="w">周</SegmentedControlItem>
+      </SegmentedControl>
+    ),
+  },
+  TextDiff: {
+    行内: () => <TextDiff before="昨日" after="今日" />,
+    逐行: () => <TextDiff mode="lines" before="limit=1" after="limit=2" />,
+  },
   Button: {
     "尺寸 · 根据操作区域选择高度": () => (
       <>
@@ -186,7 +395,10 @@ export const scenarios: Record<string, Record<string, () => React.ReactNode>> = 
           <DrawerBody>
             <RadioGroup aria-label="页面" defaultValue="设计规范" className="items-stretch gap-1">
               {["设计规范", "发布计划", "会议记录", "项目归档"].map((page) => (
-                <label key={page} className="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 hover:bg-hover has-state-checked:bg-selected">
+                <label
+                  key={page}
+                  className="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 hover:bg-hover has-state-checked:bg-selected"
+                >
                   <RadioGroupItem value={page} />
                   {page}
                 </label>
@@ -333,6 +545,9 @@ export const scenarios: Record<string, Record<string, () => React.ReactNode>> = 
   },
   ToggleButton: { "独立开关 · 固定条目": () => <ToggleButton defaultPressed>置顶</ToggleButton> },
   Snippet: {
+    "命令 · 复制纯文本": () => (
+      <Snippet symbol="$" code="npm run build" variant="surface" copyLabel="复制命令" copiedLabel="已复制" />
+    ),
     "只读 · 隐藏复制操作": () => (
       <Snippet code="npm test" hideCopyButton copyLabel="复制" copiedLabel="已复制" />
     ),
@@ -347,7 +562,18 @@ export const scenarios: Record<string, Record<string, () => React.ReactNode>> = 
       </Form>
     ),
   },
-  Meter: { "警戒 · 接近容量上限": () => <Meter aria-label="磁盘" className="w-48" value={96} /> },
+  Meter: {
+    分类存储: () => (
+      <Meter
+        aria-label="分类"
+        segments={[
+          { id: "a", label: "文件 32%", value: 32, tone: "accent" },
+          { id: "b", label: "图片 21%", value: 21, tone: "success" },
+        ]}
+      />
+    ),
+    "警戒 · 接近容量上限": () => <Meter aria-label="磁盘" className="w-48" value={96} />,
+  },
   ProgressCircle: { "等待 · 暂无进度估计": () => <ProgressCircle aria-label="等待" /> },
   BadgeAnchor: {
     "状态点 · 未读消息": () => (
@@ -361,7 +587,9 @@ export const scenarios: Record<string, Record<string, () => React.ReactNode>> = 
       <ScrollShadow className="w-72 max-w-full" orientation="horizontal">
         <div className="flex w-max gap-2 pb-2">
           {["目录", "收藏", "任务", "日历", "最近访问", "共享页面", "归档", "回收站"].map((item) => (
-            <span key={item} className="rounded-md bg-selected px-3 py-1.5">{item}</span>
+            <span key={item} className="rounded-md bg-selected px-3 py-1.5">
+              {item}
+            </span>
           ))}
         </div>
       </ScrollShadow>

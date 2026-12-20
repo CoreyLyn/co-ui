@@ -1,4 +1,17 @@
+import DropdownMenuDemo from "../examples/DropdownMenuSub";
+import ContextMenuDemo from "../examples/ContextMenuSub";
 import {
+  HoverCard,
+  HoverCardTrigger,
+  HoverCardContent,
+  SegmentedControl,
+  SegmentedControlItem,
+  ThinkingIndicator,
+  CodeBlock,
+  Sparkline,
+  SpanWaterfall,
+  FileDropzone,
+  Snippet,
   StatusPill,
   Reasoning,
   ReasoningTrigger,
@@ -101,6 +114,35 @@ export const mini: Record<string, () => React.ReactNode> = {
       </StatCardValue>
     </StatCard>
   ),
+  DropdownMenuSub: () => <DropdownMenuDemo />,
+  ContextMenuSub: () => <ContextMenuDemo />,
+  Sparkline: () => <Sparkline fill smooth label="趋势" data={[2, 4, 3, 6, 4, 8]} />,
+  SpanWaterfall: () => (
+    <SpanWaterfall
+      className="w-48"
+      totalDuration={10}
+      items={[
+        { label: "读取", start: 0, duration: 7 },
+        { label: "写入", start: 4, duration: 6, tone: "success" },
+      ]}
+    />
+  ),
+  FileDropzone: () => <FileDropzone label="拖入文件" onFiles={() => {}} />,
+  ThinkingIndicator: () => <ThinkingIndicator>正在思考</ThinkingIndicator>,
+  CodeBlock: () => <CodeBlock code="const limit = 32" showLineNumbers />,
+  HoverCard: () => (
+    <HoverCard>
+      <HoverCardTrigger href="#overview">悬停预览</HoverCardTrigger>
+      <HoverCardContent>摘要</HoverCardContent>
+    </HoverCard>
+  ),
+  SegmentedControl: () => (
+    <SegmentedControl aria-label="范围" defaultValue="1">
+      <SegmentedControlItem value="1">日</SegmentedControlItem>
+      <SegmentedControlItem value="2">周</SegmentedControlItem>
+    </SegmentedControl>
+  ),
+  Snippet: () => <Snippet code="npm test" copyLabel="复制" copiedLabel="已复制" />,
   TextDiff: () => <TextDiff before="保留 7 天" after="保留 30 天" />,
   TerminalStream: () => (
     <TerminalStream>

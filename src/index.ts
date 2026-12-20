@@ -343,3 +343,6 @@ export * from "./components/hover-card/hover-card";
 export * from "./components/segmented-control/segmented-control";
 export * from "./components/code-block/code-block";
 export * from "./components/thinking-indicator/thinking-indicator";
+export * from "./components/sparkline/sparkline";
+export * from "./components/span-waterfall/span-waterfall";
+export * from "./components/file-dropzone/file-dropzone";

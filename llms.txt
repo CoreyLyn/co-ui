@@ -13,13 +13,19 @@ html[data-theme] 支持 light / dark，省略时跟随系统。data-density 为 
 多个原子控件并排或堆叠时必须使用 KbdGroup、Stack、Inline、Form 或显式 gap-*。仅在刻意无缝拼接时使用零间距。
 Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 / 8 / 12 / 16 / 24px。
 
-## AI Agent 范式（6 大组合配方） · #/patterns
-- 流式回答与溯源 · Live Answer (#/patterns/LiveAnswer) 回放生成过程，悬停查看引用，或为回答提供反馈。 推荐组合 Reasoning + Citation + SourceStack + ActionBar + Tooltip + Switch + IconButton + Icon
-- 智能输入工作栏 · Agent Composer (#/patterns/AgentComposer) 整理附件、选择模型和工具，用 ⌘ / Ctrl + Enter 发送消息。 推荐组合 Composer + Chip + Select + Switch + Kbd + Button
-- 高风险权限审批 · Permission Gate & Decision Prompt (#/patterns/PermissionGate) 预览写入命令，选择备份策略并限定授权范围。 推荐组合 Banner + TerminalStream + RadioGroup + Button
-- 计划评审与修改对比 · Plan Review & Diff (#/patterns/PlanReview) 逐步检查计划，切换行内与逐行差异后批准或打回。 推荐组合 Timeline + StatusPill + TextDiff + Select + Button
-- 运行轨迹与上下文配额 · Run Trace & Context Meter (#/patterns/RunTrace) 展开步骤查看日志，切换用量观察上下文警戒区间。 推荐组合 Timeline + TerminalStream + StatCard + Meter + Button
-- 工作区文件树与工具轨 · Workspace Explorer (#/patterns/WorkspaceExplorer) 切换项目与最近记录，用方向键定位文件，按回车预览。 推荐组合 ToolRail + Tree + Code + TextDiff + TerminalStream + IconButton + Icon
+## AI Agent 范式（12 大组合配方） · #/patterns
+- 流式回答与溯源 · Live Answer (#/patterns/LiveAnswer) 回放生成过程，悬停查看引用，或为回答提供反馈。 推荐组合 Button + Reasoning + Chip + ThinkingIndicator + SourceStack + ActionBar + HoverCard + Switch + IconButton + Icon
+- 智能输入工作栏 · Agent Composer (#/patterns/AgentComposer) 整理附件、选择模型和工具，用 ⌘ / Ctrl + Enter 发送消息。 推荐组合 Composer + FileDropzone + ThinkingIndicator + Select + Switch + Kbd + Button
+- 高风险权限审批 · Permission Gate (#/patterns/PermissionGate) 预览写入命令，选择备份策略并限定授权范围。 推荐组合 Banner + TerminalStream + RadioGroup + Button
+- 结构化决策提示 · Decision Prompt (#/patterns/DecisionPrompt) 选择交付格式，或写下自定义要求。 推荐组合 RadioGroup + Input + Button
+- 计划评审与逐段对比 · Plan Review & Diff (#/patterns/PlanReview) 逐步检查计划，切换行内与逐行差异后批准或打回。 推荐组合 SegmentedControl + StatusPill + TextDiff + Button
+- 运行轨迹与上下文构成 · Run Trace & Context Meter (#/patterns/RunTrace) 展开步骤查看日志，切换用量观察上下文警戒区间。 推荐组合 SpanWaterfall + Timeline + TerminalStream + StatCard + Meter + Button
+- 工作区文件树与代码预览 · Workspace Explorer (#/patterns/WorkspaceExplorer) 切换项目与最近记录，用方向键定位文件，按回车预览。 推荐组合 ToolRail + Tree + CodeBlock + TextDiff + TerminalStream + IconButton + Icon
+- 模型选择器 · Model Picker (#/patterns/ModelPicker) 按任务类型筛选，比对响应速度和上下文窗口。 推荐组合 Popover + SegmentedControl + Badge + Button
+- 工具调用与产物卡 · Tool Call & Artifact Card (#/patterns/ToolArtifact) 检查调用参数与输出，预览或下载本地生成的报告。 推荐组合 Disclosure + StatusPill + CodeBlock + Button
+- 批量审批队列 · Approval Queue (#/patterns/ApprovalQueue) 展开每条命令和差异，逐项处理或一次通过剩余任务。 推荐组合 Disclosure + CodeBlock + TextDiff + Button
+- 多 Agent 委派树与并行状态 · Delegation Tree & Parallel Agents (#/patterns/DelegationTree) 选择子任务查看职责，暂停或继续并行工作。 推荐组合 Tree + StatusPill + Progress + ThinkingIndicator + Button
+- 运行成本、配额上限与联网检索 · Run Cost, Set Limit & Web Search (#/patterns/RunCost) 设置预算上限，切换查询词查看对应的来源。 推荐组合 StatCard + Sparkline + Slider + SourceStack + Button
 详见 co-ui/llms-full.txt 和 dist/index.d.ts。
 
 ## 按钮与链接
@@ -72,8 +78,10 @@ Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 
 - Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerBody · 抽屉
 - Popover, PopoverTrigger, PopoverClose, PopoverContent · 弹出面板
 - TooltipProvider, Tooltip, TooltipTrigger, TooltipContent · 工具提示
-- DropdownMenu, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuShortcut · 下拉菜单
-- ContextMenu, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuSeparator, ContextMenuShortcut · 右键菜单
+- DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent · 下拉子菜单
+- DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuShortcut · 下拉菜单
+- ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent · 右键子菜单
+- ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuLabel, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuSeparator, ContextMenuShortcut · 右键菜单
 - Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandItem, CommandItemTitle, CommandItemDescription, CommandShortcut · 命令面板
 - Toaster, toast · 消息提示
 
@@ -115,6 +123,9 @@ Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 
 - StatCard, StatCardValue, StatCardTrend, StatCardLabel, StatCardDescription · 指标卡
 - HoverCard, HoverCardTrigger, HoverCardContent · 悬停预览
 - SegmentedControl, SegmentedControlItem · 分段选择
+- Sparkline · 迷你趋势图
+- SpanWaterfall, SpanWaterfallRow · 耗时瀑布图
+- FileDropzone, AttachmentList, AttachmentItem · 文件投放与附件
 - CodeBlock · 代码块
 - ThinkingIndicator · 思考指示
 - TextDiff · 文本差异

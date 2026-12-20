@@ -6,13 +6,21 @@ import {
   Icon,
   Tree,
   TreeItem,
-  Code,
+  CodeBlock,
   TextDiff,
   TerminalStream,
   TerminalStreamLine,
 } from "../../src";
 const previews: Record<string, React.ReactNode> = {
-  "config.ts": <Code>export const limit = 32</Code>,
+  "config.ts": (
+    <CodeBlock
+      code={"export const config = {\n  limit: 32,\n  cache: true\n}"}
+      showLineNumbers
+      highlightLines={[2]}
+      copyLabel="复制"
+      copiedLabel="已复制"
+    />
+  ),
   "notes.md": <TextDiff mode="lines" before="试运行" after="正式启用" />,
   "build.log": (
     <TerminalStream>
