@@ -22,7 +22,7 @@ export const AllStates: StoryObj = {
       {(["canvas", "default"] as const).map((level) => (
         <Surface key={level} level={level} className="grid min-w-0 gap-5 p-4" bordered>
           <strong>{level}</strong>
-          <ScrollShadow className="h-40" hideScrollBar onVisibilityChange={changed}>
+          <ScrollShadow className="h-40" hideScrollBar={level === "default"} onVisibilityChange={changed}>
             <div>
               {items.map((name) => (
                 <p className="py-2 border-b border-line" key={name}>
@@ -31,7 +31,7 @@ export const AllStates: StoryObj = {
               ))}
             </div>
           </ScrollShadow>
-          <ScrollShadow orientation="horizontal" hideScrollBar>
+          <ScrollShadow orientation="horizontal" hideScrollBar={level === "default"}>
             <div className="flex w-max gap-2">
               {items.map((name) => (
                 <span key={name} className="rounded-md bg-selected px-4 py-2">
@@ -48,6 +48,16 @@ export const AllStates: StoryObj = {
     const panel = canvas.getByText("canvas").parentElement!;
     const v = panel.children[1]!,
       h = panel.children[2]!;
+    const hidden = canvas.getByText("default").parentElement!.children[1]!;
+    await expect(getComputedStyle(hidden).scrollbarWidth).toBe("none");
+    for (const viewport of [v, h]) {
+      const track = getComputedStyle(viewport, "::-webkit-scrollbar-track");
+      const thumb = getComputedStyle(viewport, "::-webkit-scrollbar-thumb");
+      await expect(track.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+      await expect(track.borderWidth).toBe("0px");
+      await expect(track.boxShadow).toBe("none");
+      await expect(thumb.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    }
     await waitFor(() => expect(v).toHaveAttribute("data-bottom-scroll", "true"));
     await expect(v).not.toHaveAttribute("data-top-scroll");
     await expect(h).toHaveAttribute("data-right-scroll", "true");

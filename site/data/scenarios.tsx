@@ -358,8 +358,12 @@ export const scenarios: Record<string, Record<string, () => React.ReactNode>> = 
   },
   ScrollShadow: {
     "横向 · 保留溢出提示": () => (
-      <ScrollShadow className="w-48 whitespace-nowrap" orientation="horizontal">
-        目录 收藏 任务 日历 归档 回收站
+      <ScrollShadow className="w-72 max-w-full" orientation="horizontal">
+        <div className="flex w-max gap-2 pb-2">
+          {["目录", "收藏", "任务", "日历", "最近访问", "共享页面", "归档", "回收站"].map((item) => (
+            <span key={item} className="rounded-md bg-selected px-3 py-1.5">{item}</span>
+          ))}
+        </div>
       </ScrollShadow>
     ),
   },

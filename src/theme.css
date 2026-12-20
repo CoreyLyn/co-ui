@@ -403,6 +403,24 @@
       -webkit-mask-composite: source-in;
       mask-composite: intersect;
     }
+    /* 与 ScrollArea 一致，透明留白保留拖动区域。 */
+    &::-webkit-scrollbar {
+      @apply size-2 bg-transparent;
+    }
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-corner {
+      @apply border-0 bg-transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      @apply rounded-full border-2 border-solid border-transparent bg-fg-faint bg-clip-padding;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      @apply bg-fg-muted;
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-fg-faint) transparent;
+    }
     &[data-hide-scrollbar] {
       scrollbar-width: none;
       &::-webkit-scrollbar { display: none; }

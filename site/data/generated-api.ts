@@ -83,7 +83,7 @@ export const demos:Record<string,Record<string,string>>={
     "状态点 · 未读消息": "(\n      <BadgeAnchor dot badgeLabel=\"未读\">\n        <Button>通知</Button>\n      </BadgeAnchor>\n    )"
   },
   "ScrollShadow": {
-    "横向 · 保留溢出提示": "(\n      <ScrollShadow className=\"w-48 whitespace-nowrap\" orientation=\"horizontal\">\n        目录 收藏 任务 日历 归档 回收站\n      </ScrollShadow>\n    )"
+    "横向 · 保留溢出提示": "(\n      <ScrollShadow className=\"w-72 max-w-full\" orientation=\"horizontal\">\n        <div className=\"flex w-max gap-2 pb-2\">\n          {[\"目录\", \"收藏\", \"任务\", \"日历\", \"最近访问\", \"共享页面\", \"归档\", \"回收站\"].map((item) => (\n            <span key={item} className=\"rounded-md bg-selected px-3 py-1.5\">{item}</span>\n          ))}\n        </div>\n      </ScrollShadow>\n    )"
   },
   "CloseButton": {
     "小尺寸 · 关闭标签": "<CloseButton size=\"sm\" variant=\"default\" label=\"关闭标签\" />"
