@@ -57,7 +57,8 @@ export {
   type BreadcrumbSeparatorProps,
 } from "./components/page-header/page-header";
 export { SectionTitle, type SectionTitleProps } from "./components/section-title/section-title";
-export { Kbd, type KbdProps } from "./components/kbd/kbd";
+export { Stack, Inline, type StackProps, type InlineProps } from "./components/stack/stack";
+export { Kbd, KbdGroup, type KbdProps, type KbdGroupProps } from "./components/kbd/kbd";
 export { Badge, badgeVariants, type BadgeProps } from "./components/badge/badge";
 export {
   Dialog,

@@ -16,3 +16,10 @@ export function Kbd({ className, ...props }: KbdProps) {
     />
   );
 }
+
+export type KbdGroupProps = ComponentProps<"span">;
+
+/** 可换行的多键组合。 */
+export function KbdGroup({ className, ...props }: KbdGroupProps) {
+  return <span data-slot="kbd-group" className={cn("inline-flex flex-wrap items-center gap-1", className)} {...props} />;
+}

@@ -212,7 +212,12 @@ React 19 + lucide-react + Tailwind v4，无需全局 Provider。
 @source "../node_modules/co-ui/dist";
 按入口调整路径。仅覆盖强调色与必要字体。使用设计值工具类，ESLint 禁止任意值。
 html[data-theme] 支持 light / dark，省略时跟随系统。data-density 为 compact / comfortable，默认 4px。
-传入可访问名称与文案，不用颜色单独表达状态。复合控件按示例嵌套，受控值应配合变更回调。`;
+传入可访问名称与文案，不用颜色单独表达状态。复合控件按示例嵌套，受控值应配合变更回调。
+
+## 间距阶梯与布局原语契约
+默认密度下，导航 2px，KbdGroup / Badge 4px，Inline / Footer 8px，Stack / Form 12px，区块 16–24px。
+多个原子控件并排或堆叠时必须使用 KbdGroup、Stack、Inline、Form 或显式 gap-*。仅在刻意无缝拼接时使用零间距。
+Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 / 8 / 12 / 16 / 24px。`;
 let brief = header + "\n详见 co-ui/llms-full.txt 和 dist/index.d.ts。\n";
 let full =
   header +

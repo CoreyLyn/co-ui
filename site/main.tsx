@@ -20,6 +20,7 @@ import {
   Icon,
   IconButton,
   Kbd,
+  KbdGroup,
   TooltipProvider,
   Tooltip,
   TooltipTrigger,
@@ -178,7 +179,7 @@ function App() {
             >
               <Icon icon={Search} />
               <span className="sr-only md:not-sr-only md:flex-1 md:text-left">搜索文档…</span>
-              <Kbd className="hidden md:inline-flex">⌘ K</Kbd>
+              <KbdGroup className="hidden md:inline-flex"><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
             </Button>
             <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>

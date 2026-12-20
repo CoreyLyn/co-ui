@@ -1,4 +1,6 @@
 import {
+  Stack,
+  Inline,
   Button,
   Input,
   Textarea,
@@ -24,6 +26,20 @@ import {
 import { Plus, Star } from "lucide-react";
 // 复杂示例只保留能在卡片中读清的部分，避免命令列表挂载时滚动页面。
 export const mini: Record<string, () => React.ReactNode> = {
+  Stack: () => (
+    <Stack>
+      <div className="h-3 w-32 rounded-sm bg-accent" />
+      <div className="h-3 w-24 rounded-sm bg-accent" />
+      <div className="h-3 w-28 rounded-sm bg-accent" />
+    </Stack>
+  ),
+  Inline: () => (
+    <Inline>
+      <Badge>设计</Badge>
+      <Badge>开发</Badge>
+      <Badge>测试</Badge>
+    </Inline>
+  ),
   Command: () => (
     <Command label="快捷操作">
       <CommandInput placeholder="搜索操作…" />

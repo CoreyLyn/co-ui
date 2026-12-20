@@ -34,6 +34,7 @@
     "release": "node scripts/release.mjs",
     "docs:dev": "vite --config vite.site.config.ts",
     "docs:build": "npm run docs:meta:check && vite build --config vite.site.config.ts",
+    "docs:check-spacing": "node scripts/check-docs-spacing.mjs",
     "docs:preview": "vite preview --config vite.site.config.ts",
     "docs:meta": "node scripts/generate-docs-metadata.mjs",
     "docs:meta:check": "node scripts/generate-docs-metadata.mjs --check"

@@ -10,6 +10,7 @@ import {
   CloseButton,
   Icon,
   Kbd,
+  KbdGroup,
 } from "../../src";
 import { api, tokens } from "../data/generated-api";
 export function keywords(name: string) {
@@ -131,7 +132,7 @@ export function CommandSearch({
       {!count && <p className="p-4">没有匹配的文档</p>}
       <div className="flex items-center justify-between border-t border-line bg-surface px-3 py-2 text-xs text-fg-muted">
         <span>
-          <Kbd>↑</Kbd> <Kbd>↓</Kbd> 导航 · <Kbd>↵</Kbd> 打开 · <Kbd>Esc</Kbd> 关闭
+          <KbdGroup><Kbd>↑</Kbd><Kbd>↓</Kbd></KbdGroup> 导航 · <Kbd>↵</Kbd> 打开 · <Kbd>Esc</Kbd> 关闭
         </span>
         {count} 项
       </div>
