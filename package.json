@@ -37,7 +37,8 @@
     "docs:check-spacing": "node scripts/check-docs-spacing.mjs",
     "docs:preview": "vite preview --config vite.site.config.ts",
     "docs:meta": "node scripts/generate-docs-metadata.mjs",
-    "docs:meta:check": "node scripts/generate-docs-metadata.mjs --check"
+    "docs:meta:check": "node scripts/generate-docs-metadata.mjs --check",
+    "docs:check": "npm run docs:meta:check"
   },
   "peerDependencies": {
     "lucide-react": ">=1.0.0",

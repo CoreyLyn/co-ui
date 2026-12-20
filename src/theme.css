@@ -192,7 +192,10 @@
       animation: co-ui-enter var(--default-transition-duration) ease-out;
     }
 
-    [data-slot="skeleton"] {
+    [data-slot="skeleton"],
+    [data-slot="status-pill"] > [data-pulse],
+    [data-slot="timeline-item"] > span > [data-pulse],
+    [data-slot="reasoning"] > summary > [data-pulse] {
       animation: co-ui-pulse 1.6s ease-in-out infinite;
     }
   }
@@ -435,5 +438,11 @@
     &[data-placement^="bottom"] > [data-slot="badge-anchor-badge"] { bottom: 12%; }
     &[data-placement$="right"] > [data-slot="badge-anchor-badge"] { inset-inline-end: 12%; }
     &[data-placement$="left"] > [data-slot="badge-anchor-badge"] { inset-inline-start: 12%; }
+  }
+}
+
+@layer components {
+  [data-slot="tree-item"]:focus-visible > span {
+    @apply outline-2 -outline-offset-2 outline-accent;
   }
 }

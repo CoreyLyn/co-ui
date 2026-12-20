@@ -159,7 +159,19 @@ export const anatomy:Record<string,string>={
   "Progress": "<Progress />",
   "ProgressCircle": "<ProgressCircle />",
   "Meter": "<Meter />",
-  "Skeleton": "<Skeleton />"
+  "Skeleton": "<Skeleton />",
+  "StatusPill": "<StatusPill />",
+  "Timeline": "<Timeline>\n  <TimelineItem>\n    <TimelineHeader>\n      <TimelineTitle />\n      <TimelineMeta />\n    </TimelineHeader>\n    <TimelineBody />\n  </TimelineItem>\n  <TimelineItem>\n    <TimelineHeader>\n      <TimelineTitle />\n    </TimelineHeader>\n  </TimelineItem>\n</Timeline>",
+  "Reasoning": "<Reasoning>\n  <ReasoningTrigger />\n  <ReasoningContent />\n</Reasoning>",
+  "StatCard": "<StatCard>\n  <StatCardLabel />\n  <StatCardValue>\n    <StatCardTrend />\n  </StatCardValue>\n  <StatCardDescription />\n</StatCard>",
+  "TextDiff": "<TextDiff />",
+  "TerminalStream": "<TerminalStream>\n  <TerminalStreamLine />\n</TerminalStream>",
+  "Tree": "<Tree>\n  <TreeItem>\n    <TreeItem />\n  </TreeItem>\n  <TreeItem />\n</Tree>",
+  "Citation": "<Citation />",
+  "SourceStack": "<SourceStack />",
+  "Composer": "<Composer>\n  <ComposerAttachments />\n  <ComposerInput />\n  <ComposerFooter>\n    <ComposerActions />\n  </ComposerFooter>\n</Composer>",
+  "ActionBar": "<ActionBar />",
+  "ToolRail": "<ToolRail />"
 }
 export type Part={name:string;slots:string[];props:{name:string;type:string;initial:string;required:boolean;doc:string}[]}
 export const api:Record<string,Part[]>={
@@ -14861,6 +14873,1858 @@ export const api:Record<string,Part[]>={
       ],
       "slots": [
         "skeleton"
+      ]
+    }
+  ],
+  "StatusPill": [
+    {
+      "name": "StatusPill",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | null",
+          "required": false,
+          "initial": "\"md\"",
+          "doc": "尺寸"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"danger\" | \"success\" | \"info\" | \"warning\" | \"accent\" | null",
+          "required": false,
+          "initial": "\"default\"",
+          "doc": "语义色"
+        },
+        {
+          "name": "pulse",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "status-pill"
+      ]
+    }
+  ],
+  "Timeline": [
+    {
+      "name": "TimelineItem",
+      "props": [
+        {
+          "name": "status",
+          "type": "\"done\" | \"warning\" | \"pending\" | \"active\" | \"error\"",
+          "required": false,
+          "initial": "\"pending\"",
+          "doc": ""
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "初始打开状态"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "timeline-item"
+      ]
+    },
+    {
+      "name": "Timeline",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "timeline"
+      ]
+    },
+    {
+      "name": "TimelineHeader",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "timeline-header"
+      ]
+    },
+    {
+      "name": "TimelineTitle",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "timeline-title"
+      ]
+    },
+    {
+      "name": "TimelineMeta",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "timeline-meta"
+      ]
+    },
+    {
+      "name": "TimelineBody",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "timeline-body"
+      ]
+    }
+  ],
+  "Reasoning": [
+    {
+      "name": "Reasoning",
+      "props": [
+        {
+          "name": "streaming",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "展示处理中的脉动指示。"
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "显示在触发文字和箭头之间的补充信息。"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "initial": "false",
+          "doc": "初始打开状态"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": "打开状态变化回调"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "表单字段名"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "reasoning"
+      ]
+    },
+    {
+      "name": "ReasoningTrigger",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "reasoning-trigger"
+      ]
+    },
+    {
+      "name": "ReasoningContent",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "reasoning-content"
+      ]
+    }
+  ],
+  "StatCard": [
+    {
+      "name": "StatCard",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "stat-card"
+      ]
+    },
+    {
+      "name": "StatCardValue",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "initial": "\"md\"",
+          "doc": "尺寸"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "stat-card-value"
+      ]
+    },
+    {
+      "name": "StatCardTrend",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"danger\" | \"success\" | \"warning\" | \"neutral\"",
+          "required": false,
+          "initial": "\"neutral\"",
+          "doc": "语义色"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "stat-card-trend"
+      ]
+    },
+    {
+      "name": "StatCardLabel",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "stat-card-label"
+      ]
+    },
+    {
+      "name": "StatCardDescription",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "stat-card-description"
+      ]
+    }
+  ],
+  "TextDiff": [
+    {
+      "name": "TextDiff",
+      "props": [
+        {
+          "name": "mode",
+          "type": "\"inline\" | \"lines\"",
+          "required": false,
+          "initial": "\"inline\"",
+          "doc": ""
+        },
+        {
+          "name": "segments",
+          "type": "readonly TextDiffSegment[]",
+          "required": false,
+          "initial": "—",
+          "doc": "按显示顺序提供片段，与 before、after 二选一。"
+        },
+        {
+          "name": "before",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "after",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        }
+      ],
+      "slots": [
+        "text-diff"
+      ]
+    }
+  ],
+  "TerminalStream": [
+    {
+      "name": "TerminalStream",
+      "props": [
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "maxHeight",
+          "type": "\"max-h-40\" | \"max-h-64\" | \"max-h-80\" | \"max-h-96\" | \"max-h-none\"",
+          "required": false,
+          "initial": "\"max-h-64\"",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "terminal-stream"
+      ]
+    },
+    {
+      "name": "TerminalStreamLine",
+      "props": [
+        {
+          "name": "lineNumber",
+          "type": "number",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "level",
+          "type": "\"default\" | \"danger\" | \"muted\" | \"success\" | \"info\" | \"warning\"",
+          "required": false,
+          "initial": "\"default\"",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "terminal-stream-line"
+      ]
+    }
+  ],
+  "Tree": [
+    {
+      "name": "TreeItem",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "initial": "—",
+          "doc": "整棵树内唯一且稳定的节点标识。"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "禁用控件"
+        }
+      ],
+      "slots": [
+        "tree-item"
+      ]
+    },
+    {
+      "name": "Tree",
+      "props": [
+        {
+          "name": "expandedKeys",
+          "type": "readonly string[]",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "defaultExpandedKeys",
+          "type": "readonly string[]",
+          "required": false,
+          "initial": "[]",
+          "doc": ""
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((keys: string[]) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "selectedKey",
+          "type": "string | null",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "defaultSelectedKey",
+          "type": "string | null",
+          "required": false,
+          "initial": "null",
+          "doc": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "((key: string) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "tree"
+      ]
+    }
+  ],
+  "Citation": [
+    {
+      "name": "Citation",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "excerpt",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "表单字段名"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "禁用控件"
+        }
+      ],
+      "slots": [
+        "citation"
+      ]
+    }
+  ],
+  "SourceStack": [
+    {
+      "name": "SourceStack",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly SourceStackItem[]",
+          "required": true,
+          "initial": "—",
+          "doc": "按顺序提供来源名称、可选图标和链接。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "表单字段名"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "禁用控件"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "initial": "3",
+          "doc": "最多叠放的来源数量，弹层仍展示全部来源。"
+        }
+      ],
+      "slots": [
+        "source-stack"
+      ]
+    }
+  ],
+  "Composer": [
+    {
+      "name": "ComposerInput",
+      "props": [
+        {
+          "name": "maxRows",
+          "type": "number",
+          "required": false,
+          "initial": "8",
+          "doc": "达到行数上限后改为内部滚动。"
+        },
+        {
+          "name": "submitOnEnter",
+          "type": "boolean",
+          "required": false,
+          "initial": "false",
+          "doc": "允许单独按 Enter 提交，Shift + Enter 换行。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "表单字段名"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "禁用控件"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "只读"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "initial": "—",
+          "doc": "必填"
+        },
+        {
+          "name": "onSubmit",
+          "type": "((value: string) => void)",
+          "required": false,
+          "initial": "—",
+          "doc": "收到输入文本，提交后由调用方决定是否清空。"
+        }
+      ],
+      "slots": [
+        "composer-input"
+      ]
+    },
+    {
+      "name": "Composer",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "composer"
+      ]
+    },
+    {
+      "name": "ComposerAttachments",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "composer-attachments"
+      ]
+    },
+    {
+      "name": "ComposerFooter",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "composer-footer"
+      ]
+    },
+    {
+      "name": "ComposerActions",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "composer-actions"
+      ]
+    }
+  ],
+  "ActionBar": [
+    {
+      "name": "ActionBar",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"plain\" | \"floating\"",
+          "required": false,
+          "initial": "\"plain\"",
+          "doc": "外观变体"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false,
+          "initial": "\"md\"",
+          "doc": "尺寸"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "action-bar"
+      ]
+    }
+  ],
+  "ToolRail": [
+    {
+      "name": "ToolRail",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"vertical\"",
+          "required": false,
+          "initial": "\"vertical\"",
+          "doc": "排列方向"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "追加样式"
+        },
+        {
+          "name": "aria-busy",
+          "type": "(boolean | \"true\" | \"false\")",
+          "required": false,
+          "initial": "—",
+          "doc": "标记正在更新"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"",
+          "required": false,
+          "initial": "—",
+          "doc": "标记输入无效"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "可访问名称"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "initial": "—",
+          "doc": "提供名称的元素 ID"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "initial": "—",
+          "doc": "子内容"
+        }
+      ],
+      "slots": [
+        "tool-rail"
       ]
     }
   ]

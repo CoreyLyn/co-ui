@@ -99,3 +99,17 @@ Stack 和 Inline 的 gap 取 none / xs / sm / md / lg / xl，分别对应 0 / 4 
 - ProgressCircle · 环形进度
 - Meter · 用量计
 - Skeleton · 骨架屏
+
+## 工作台
+- StatusPill · 状态胶囊
+- TimelineItem, Timeline, TimelineHeader, TimelineTitle, TimelineMeta, TimelineBody · 时间线
+- Reasoning, ReasoningTrigger, ReasoningContent · 折叠说明
+- StatCard, StatCardValue, StatCardTrend, StatCardLabel, StatCardDescription · 指标卡
+- TextDiff · 文本差异
+- TerminalStream, TerminalStreamLine · 终端输出
+- TreeItem, Tree · 树形视图
+- Citation · 行内引用
+- SourceStack · 来源堆叠
+- ComposerInput, Composer, ComposerAttachments, ComposerFooter, ComposerActions · 多行输入
+- ActionBar · 操作条
+- ToolRail · 工具轨
