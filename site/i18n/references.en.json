@@ -1,0 +1,13 @@
+{
+  "推荐组合": "Components",
+  "设计令牌": "Design tokens",
+  "示例": "Example",
+  "使用建议": "Usage",
+  "调用方必须按 sortDescriptor 排序，不能只改变排序图标。行键应稳定且唯一。": "Sort the data according to sortDescriptor and update the sort icon. Use stable, unique row keys.",
+  "标题提供可访问名称，关闭后恢复触发器焦点。": "Use the title as the accessible name and return focus to the trigger on close.",
+  "导航使用 asChild 配合链接，避免嵌套按钮。": "Use asChild with a link for navigation. Avoid nested buttons.",
+  "字段名与验证错误键保持一致，避免遗漏 name。": "Set name on each field and match the field names to the validation error keys.",
+  "在根部挂载一次 Toaster，持续错误改用 Banner。": "Mount Toaster once at the root. Use Banner for persistent errors.",
+  "提供可访问名称，不要移除键盘焦点环。": "Supply accessible names and keep keyboard focus rings visible.",
+  "避免硬编码颜色与间距，使用语义令牌。": "Use semantic tokens for colors and spacing."
+}

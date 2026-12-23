@@ -1,6 +1,8 @@
+import { languages, locale, switchLanguage, t, translate, type Locale } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Languages,
   PanelsTopLeft,
   Blocks,
   Menu,
@@ -37,6 +39,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuCheckboxItem,
   Toaster,
   cn,
 } from "../src";
@@ -55,13 +58,13 @@ import { patterns } from "./data/patterns";
 import "./style.css";
 
 const intro = [
-  { title: "概览", name: "Home", icon: BookOpen, slug: "" },
-  { title: "安装与接入", name: "Getting started", icon: Download, slug: "getting-started" },
-  { title: "Token 与主题定制", name: "Tokens", icon: SwatchBook, slug: "tokens" },
-  { title: "AI 协作", name: "llms.txt", icon: Bot, slug: "ai" },
-  { title: "全部组件", name: "Components", icon: LayoutGrid, slug: "components" },
-  { title: "AI Agent 范式", name: "Patterns", icon: PanelsTopLeft, slug: "patterns" },
-].map((item) => ({ ...item, group: "入门", href: "#/" + item.slug }));
+  { title: t("概览"), name: "Home", icon: BookOpen, slug: "" },
+  { title: t("安装与接入"), name: "Getting started", icon: Download, slug: "getting-started" },
+  { title: t("Token 与主题定制"), name: "Tokens", icon: SwatchBook, slug: "tokens" },
+  { title: t("AI 协作"), name: "llms.txt", icon: Bot, slug: "ai" },
+  { title: t("全部组件"), name: "Components", icon: LayoutGrid, slug: "components" },
+  { title: t("AI Agent 范式"), name: "Patterns", icon: PanelsTopLeft, slug: "patterns" },
+].map((item) => ({ ...item, group: t("入门"), href: "#/" + item.slug }));
 const pages = [
   ...intro,
   ...catalog.map((item) => ({ ...item, href: "#/components/" + item.slug, icon: null })),
@@ -70,10 +73,11 @@ const searchPages = [
   ...pages,
   ...patterns.map((p) => ({
     ...p,
-    group: "AI Agent 范式",
-    description: [p.group, p.description, p.keywords, ...p.components, ...p.components.map(keywords)].join(
-      " ",
-    ),
+    group: t("AI Agent 范式"),
+    description: [p.group, p.description, p.keywords]
+      .map(translate)
+      .concat(p.components, p.components.map(keywords))
+      .join(" "),
     icon: PanelsTopLeft,
     href: "#/patterns/" + p.id,
   })),
@@ -81,10 +85,10 @@ const searchPages = [
 const groups = byGroup(pages);
 function Navigation({ hash, close }: { hash: string; close?: () => void }) {
   return (
-    <nav aria-label="文档导航" className="grid gap-5 px-2 py-3 text-md">
+    <nav aria-label={t("文档导航")} className="grid gap-5 px-2 py-3 text-md">
       {Object.entries(groups).map(([group, items]) => (
         <div key={group} className="grid gap-0.5">
-          <div className="mb-0.5 px-3 text-sm font-semibold text-fg-muted">{group}</div>
+          <div className="mb-0.5 px-3 text-sm font-semibold text-fg-muted">{translate(group)}</div>
           {items?.map((p) => (
             <a
               key={p.href}
@@ -166,18 +170,18 @@ function App() {
     }
     const page = pages.find((p) => p.href === activeHash);
     document.title =
-      page && page.slug ? (component?.name ?? page.title) + " · coui" : "coui · 桌面工作台 React 组件库";
+      page && page.slug ? (component?.name ?? page.title) + " · coui" : t("coui · 桌面工作台 React 组件库");
     if (component) document.querySelector("aside a[aria-current]")?.scrollIntoView({ block: "nearest" });
     else document.querySelector("aside [data-slot=scroll-area-viewport]")?.scrollTo(0, 0);
   }, [hash, activeHash]);
   const component = catalog.find((p) => hash === "#/components/" + p.slug);
-  const themeLabel = dark ? "切换浅色" : "切换深色";
+  const themeLabel = dark ? t("切换浅色") : t("切换深色");
   return (
     <Theme value={prefs}>
       <TooltipProvider>
         <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-line bg-canvas px-3 md:px-6">
           <div className="flex items-center gap-2">
-            <IconButton label="打开导航" className="md:hidden" onClick={() => showMenu(true)}>
+            <IconButton label={t("打开导航")} className="md:hidden" onClick={() => showMenu(true)}>
               <Icon icon={Menu} />
             </IconButton>
             <a href="#/" className="flex items-center gap-2 text-xl font-bold">
@@ -186,7 +190,7 @@ function App() {
               </span>
               coui
             </a>
-            <Badge variant="muted">v{version}</Badge>
+            <Badge variant="muted" className="hidden md:inline-flex">v{version}</Badge>
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -195,7 +199,7 @@ function App() {
               onClick={() => showSearch(true)}
             >
               <Icon icon={Search} />
-              <span className="sr-only md:not-sr-only md:flex-1 md:text-left">搜索文档…</span>
+              <span className="sr-only md:not-sr-only md:flex-1 md:text-left">{t("搜索文档…")}</span>
               <KbdGroup className="hidden md:inline-flex">
                 <Kbd>⌘</Kbd>
                 <Kbd>K</Kbd>
@@ -203,7 +207,26 @@ function App() {
             </Button>
             <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>
-                <IconButton label="切换强调色">
+                <IconButton label={t("切换语言")}>
+                  <Icon icon={Languages} />
+                </IconButton>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {(Object.keys(languages) as Locale[]).map((id) => (
+                  <DropdownMenuCheckboxItem
+                    key={id}
+                    lang={id}
+                    checked={id === locale}
+                    onSelect={() => switchLanguage(id)}
+                  >
+                    {languages[id]}
+                  </DropdownMenuCheckboxItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <DropdownMenu modal={false}>
+              <DropdownMenuTrigger asChild>
+                <IconButton label={t("切换强调色")}>
                   <span className="size-4 rounded-full bg-accent" />
                 </IconButton>
               </DropdownMenuTrigger>
@@ -233,7 +256,7 @@ function App() {
             </Tooltip>
             <a
               href="https://github.com/CoreyLyn/co-ui"
-              aria-label="GitHub 仓库"
+              aria-label={t("GitHub 仓库")}
               title="GitHub"
               className="flex size-7 items-center justify-center rounded-md text-fg-muted hover:bg-hover"
             >
@@ -247,10 +270,10 @@ function App() {
           </ScrollArea>
         </aside>
         <Drawer open={menu} onOpenChange={showMenu}>
-          <DrawerContent onCloseAutoFocus={onCloseAutoFocus} side="left" closeLabel="关闭导航">
+          <DrawerContent onCloseAutoFocus={onCloseAutoFocus} side="left" closeLabel={t("关闭导航")}>
             <DrawerHeader>
               <DrawerTitle>coui</DrawerTitle>
-              <DrawerDescription>文档导航</DrawerDescription>
+              <DrawerDescription>{t("文档导航")}</DrawerDescription>
             </DrawerHeader>
             <DrawerBody>
               <Navigation
@@ -296,7 +319,7 @@ function App() {
             onCloseAutoFocus={onCloseAutoFocus}
           />
         )}
-        <Toaster label="通知" />
+        <Toaster label={t("通知")} />
       </TooltipProvider>
     </Theme>
   );

@@ -1,11 +1,12 @@
+import { t } from "./i18n";
 import { createContext, useContext, useLayoutEffect, useState } from "react";
 export const accents: Record<string, string[]> = {
-  plum: ["梅红 Plum", "#93476b", "#d68bb0"],
-  blue: ["海洋蓝 Blue", "#285f99", "#89bff5"],
-  green: ["森林绿 Green", "#266542", "#82c99c"],
-  amber: ["琥珀金 Amber", "#855609", "#edbd67"],
-  indigo: ["石板靛 Indigo", "#474999", "#a3a6f2"],
-  coral: ["珊瑚红 Coral", "#a83d38", "#f09289"],
+  plum: [t("梅红 Plum"), "#93476b", "#d68bb0"],
+  blue: [t("海洋蓝 Blue"), "#285f99", "#89bff5"],
+  green: [t("森林绿 Green"), "#266542", "#82c99c"],
+  amber: [t("琥珀金 Amber"), "#855609", "#edbd67"],
+  indigo: [t("石板靛 Indigo"), "#474999", "#a3a6f2"],
+  coral: [t("珊瑚红 Coral"), "#a83d38", "#f09289"],
 };
 export const defaults = {
   theme: "system",

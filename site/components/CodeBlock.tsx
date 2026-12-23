@@ -1,3 +1,4 @@
+import { t, english } from "../i18n";
 import { useState } from "react";
 import { Button } from "../../src";
 import { CopyButton } from "./CopyButton";
@@ -72,7 +73,7 @@ export function CodeBlock({
       </pre>
       {long && (
         <Button variant="ghost" className="w-full" onClick={() => set(!open)}>
-          {open ? "收起代码" : `展开全部代码（共 ${lines.length} 行）`}
+          {open ? t("收起代码") : english ? `Show all ${lines.length} lines` : `展开全部代码（共 ${lines.length} 行）`}
         </Button>
       )}
     </div>

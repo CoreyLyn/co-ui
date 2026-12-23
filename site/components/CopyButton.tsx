@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useState, useEffect, useRef } from "react";
 import { Check, Copy } from "lucide-react";
 import { Icon, IconButton, Button } from "../../src";
@@ -8,9 +9,9 @@ export function useCopy(value: string, duration = 1800) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(value);
-      set("已复制");
+      set(t("已复制"));
     } catch {
-      set("请手动复制");
+      set(t("请手动复制"));
     }
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => set(""), duration);
@@ -19,7 +20,7 @@ export function useCopy(value: string, duration = 1800) {
 }
 export function CopyButton({
   value,
-  label = "复制代码",
+  label = t("复制代码"),
   text = false,
 }: {
   value: string;
@@ -28,11 +29,11 @@ export function CopyButton({
 }) {
   const { message, copy } = useCopy(value);
   const icon = (
-    <Icon icon={message === "已复制" ? Check : Copy} className={message ? "text-success" : "text-fg-muted"} />
+    <Icon icon={message === t("已复制") ? Check : Copy} className={message ? "text-success" : "text-fg-muted"} />
   );
   return (
     <span className="inline-flex items-center gap-1">
-      <span aria-live="polite" className={message === "请手动复制" ? "text-xs" : "sr-only"}>
+      <span aria-live="polite" className={message === t("请手动复制") ? "text-xs" : "sr-only"}>
         {message}
       </span>
       {text ? (

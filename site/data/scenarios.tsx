@@ -70,9 +70,9 @@ import {
   TabsContent,
 } from "../../src";
 import { Plus } from "lucide-react";
-import Tasks from "../examples/Table";
-import Range from "../examples/DateRangePicker";
-import Prefix from "../examples/InputGroup";
+import { Tasks, samples } from "../i18n/samples";
+const Range = samples["../examples/DateRangePicker.tsx"]!.default;
+const Prefix = samples["../examples/InputGroup.tsx"]!.default;
 export const scenarios: Record<string, Record<string, () => React.ReactNode>> = {
   DropdownMenuSub: {
     禁用子菜单: () => (

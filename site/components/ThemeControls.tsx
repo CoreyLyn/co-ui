@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useState } from "react";
 import { ToggleButton, ToggleButtonGroup, Button, Input, Icon, IconButton, cn } from "../../src";
 import { Check } from "lucide-react";
@@ -30,10 +31,10 @@ export function ThemeControls({ full = false }: { full?: boolean }) {
   return (
     <div
       className={
-        full ? "grid justify-items-start gap-4 text-md" : "flex flex-wrap items-center justify-between gap-3"
+        full ? "grid grid-cols-1 justify-items-start gap-4 text-md" : "flex flex-wrap items-center justify-between gap-3"
       }
     >
-      {full && <strong>强调色</strong>}
+      {full && <strong>{t("强调色")}</strong>}
       <div className="flex gap-2">
         {Object.entries(accents).map(([id, [name, light, night]]) => (
           <IconButton
@@ -52,25 +53,26 @@ export function ThemeControls({ full = false }: { full?: boolean }) {
         ))}
       </div>
       {full && (
-        <div className="flex max-w-full gap-2">
+        <div className="flex w-full max-w-60 gap-2">
           <Input
             type="color"
-            className="w-10 p-1"
-            aria-label="取色器"
+            className="w-10 shrink-0 p-1 max-md:w-10"
+            aria-label={t("取色器")}
             value={state.accentHex}
             onChange={(e) => edit(e.target.value)}
           />
           <Input
-            aria-label="自定义 Hex"
+            className="flex-1"
+            aria-label={t("自定义 Hex")}
             value={hex}
             aria-invalid={!valid(hex)}
             onChange={(e) => edit(e.target.value)}
           />
         </div>
       )}
-      {group("theme", "外观", { light: "浅色", dark: "深色", system: "跟随系统" })}
-      {full && group("radius", "圆角", { sharp: "锐利", default: "标准", rounded: "圆润" })}
-      {group("density", "界面密度", { compact: "紧凑", default: "标准", comfortable: "舒适" })}
+      {group("theme", t("外观"), { light: t("浅色"), dark: t("深色"), system: t("跟随系统") })}
+      {full && group("radius", t("圆角"), { sharp: t("锐利"), default: t("标准"), rounded: t("圆润") })}
+      {group("density", t("界面密度"), { compact: t("紧凑"), default: t("标准"), comfortable: t("舒适") })}
       {full && (
         <Button
           variant="ghost"
@@ -79,7 +81,7 @@ export function ThemeControls({ full = false }: { full?: boolean }) {
             set(defaults.accentHex);
           }}
         >
-          重置为默认
+          {t("重置为默认")}
         </Button>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useState, createElement, type ComponentType } from "react";
 import { Star } from "lucide-react";
 import {
@@ -92,8 +93,7 @@ import {
   Code,
   Snippet,
 } from "../../src";
-import Tasks from "../examples/Table";
-import tableSource from "../examples/Table.tsx?raw";
+import { Tasks, tableSource } from "../i18n/samples";
 import { CodeBlock as SourceCode } from "./CodeBlock";
 const size = ["md", "sm", "lg"],
   variant = ["default", "muted", "accent", "info", "success", "warning", "danger"],
@@ -276,30 +276,30 @@ function draw(t: Tree | string, i = 0): React.ReactNode {
     ...t.children.map(draw),
   );
 }
-function print(t: Tree | string, pad = ""): string {
-  if (typeof t === "string") return pad + t;
-  const attributes = Object.entries(t.props).map(([k, v]) => {
+function print(tree: Tree | string, pad = ""): string {
+  if (typeof tree === "string") return pad + tree;
+  const attributes = Object.entries(tree.props).map(([k, v]) => {
     if (v === true) return k;
     if (typeof v === "string" && !v.includes("\n")) return k + "=" + JSON.stringify(v);
     const code =
       {
         icon: "Star",
         onFiles: "(files: File[]) => console.log(files)",
-        onRemove: "() => console.log('移除')",
+        onRemove: `() => console.log(${JSON.stringify(t("移除"))})`,
         ref: "el => { if (el) el.indeterminate = true }",
       }[k] ?? JSON.stringify(v);
     return k + "={" + code + "}";
   });
-  const start = pad + "<" + [t.tag, ...attributes].join(" ");
-  if (!t.children.length) return start + " />";
+  const start = pad + "<" + [tree.tag, ...attributes].join(" ");
+  if (!tree.children.length) return start + " />";
   return (
     start +
     ">" +
-    (typeof t.children[0] === "string"
-      ? t.children[0]
-      : "\n" + t.children.map((c) => print(c, pad + "  ")).join("\n") + "\n" + pad) +
+    (typeof tree.children[0] === "string"
+      ? tree.children[0]
+      : "\n" + tree.children.map((c) => print(c, pad + "  ")).join("\n") + "\n" + pad) +
     "</" +
-    t.tag +
+    tree.tag +
     ">"
   );
 }
@@ -312,7 +312,7 @@ function build(name: Name | "Table", values: Values) {
     props.ref = (el: HTMLInputElement | null) => {
       if (el) el.indeterminate = true;
     };
-  if (removable) Object.assign(props, { removeLabel: "移除", onRemove: () => console.log("移除") });
+  if (removable) Object.assign(props, { removeLabel: t("移除"), onRemove: () => console.log(t("移除")) });
   switch (name) {
     case "DropdownMenu":
     case "DropdownMenuSub":
@@ -325,54 +325,54 @@ function build(name: Name | "Table", values: Values) {
         node(
           `${menu}Trigger`,
           { asChild: true },
-          node("Button", {}, menu === "ContextMenu" ? "右键 · 更多操作" : "点击 · 更多操作"),
+          node("Button", {}, menu === "ContextMenu" ? t("右键 · 更多操作") : t("点击 · 更多操作")),
         ),
         node(
           `${menu}Content`,
           {},
-          node(`${menu}Item`, {}, "收藏"),
+          node(`${menu}Item`, {}, t("收藏")),
           node(
             `${menu}Sub`,
             {},
-            node(`${menu}SubTrigger`, { disabled: props.disabled }, "移动到"),
-            node(`${menu}SubContent`, {}, node(`${menu}Item`, {}, "归档"), node(`${menu}Item`, {}, "收件箱")),
+            node(`${menu}SubTrigger`, { disabled: props.disabled }, t("移动到")),
+            node(`${menu}SubContent`, {}, node(`${menu}Item`, {}, t("归档")), node(`${menu}Item`, {}, t("收件箱"))),
           ),
         ),
       );
     }
     case "Sparkline":
-      return node(name, { ...props, label: "趋势", data: [3, 4, 2, 6, 5, 9] });
+      return node(name, { ...props, label: t("趋势"), data: [3, 4, 2, 6, 5, 9] });
     case "SpanWaterfall":
       return node(name, {
         ...props,
         className: "w-60 max-w-full",
         items: [
-          { label: "读取", start: 0, duration: 30 },
-          { label: "写入", start: 30, duration: 30, tone: "info" },
+          { label: t("读取"), start: 0, duration: 30 },
+          { label: t("写入"), start: 30, duration: 30, tone: "info" },
         ],
       });
     case "FileDropzone":
-      return node(name, { ...props, label: "选择文件", onFiles: (files: File[]) => console.log(files) });
+      return node(name, { ...props, label: t("选择文件"), onFiles: (files: File[]) => console.log(files) });
     case "ThinkingIndicator":
-      return node(name, props, "生成摘要");
+      return node(name, props, t("生成摘要"));
     case "CodeBlock":
       return node(name, { ...props, code: "const a = 1;\nexport { a };", highlightLines: [2] });
     case "HoverCard":
       return node(
         name,
         props,
-        node("HoverCardTrigger", { href: "#/components/hover-card" }, "预览"),
-        node("HoverCardContent", {}, "摘要内容"),
+        node("HoverCardTrigger", { href: "#/components/hover-card" }, t("预览")),
+        node("HoverCardContent", {}, t("摘要内容")),
       );
     case "SegmentedControl":
       return node(
         name,
-        { ...props, "aria-label": "范围", defaultValue: "day" },
-        node("SegmentedControlItem", { value: "day" }, "日"),
-        node("SegmentedControlItem", { value: "month" }, "月"),
+        { ...props, "aria-label": t("范围"), defaultValue: "day" },
+        node("SegmentedControlItem", { value: "day" }, t("日")),
+        node("SegmentedControlItem", { value: "month" }, t("月")),
       );
     case "StatusPill":
-      return node(name, { ...props, meta: "1.2 s" }, "同步");
+      return node(name, { ...props, meta: "1.2 s" }, t("同步"));
     case "Timeline":
       return node(
         name,
@@ -380,22 +380,22 @@ function build(name: Name | "Table", values: Values) {
         node(
           "TimelineItem",
           props,
-          node("TimelineHeader", {}, node("TimelineTitle", {}, "读取文档")),
-          node("TimelineBody", {}, "12 份记录"),
+          node("TimelineHeader", {}, node("TimelineTitle", {}, t("读取文档"))),
+          node("TimelineBody", {}, t("12 份记录")),
         ),
       );
     case "Reasoning":
       return node(
         name,
         { ...props, meta: "1.2 s" },
-        node("ReasoningTrigger", {}, "分析记录"),
-        node("ReasoningContent", {}, "正在核对时间顺序。"),
+        node("ReasoningTrigger", {}, t("分析记录")),
+        node("ReasoningContent", {}, t("正在核对时间顺序。")),
       );
     case "StatCard":
       return node(
         name,
         {},
-        node("StatCardLabel", {}, "每分钟请求"),
+        node("StatCardLabel", {}, t("每分钟请求")),
         node("StatCardValue", { size: values.size }, "128"),
         node("StatCardTrend", { tone: values.tone }, "+12%"),
       );
@@ -403,17 +403,17 @@ function build(name: Name | "Table", values: Values) {
       if (props.interactive)
         return node(name, {
           ...props,
-          hunks: [{ id: "days", before: "保留 7 天", after: "保留 30 天" }],
-          acceptLabel: "接受",
-          rejectLabel: "拒绝",
-          acceptedLabel: "已接受",
-          rejectedLabel: "已拒绝",
+          hunks: [{ id: "days", before: t("保留 7 天"), after: t("保留 30 天") }],
+          acceptLabel: t("接受"),
+          rejectLabel: t("拒绝"),
+          acceptedLabel: t("已接受"),
+          rejectedLabel: t("已拒绝"),
         });
-      return node(name, { ...props, before: "保留 7 天", after: "保留 30 天" });
+      return node(name, { ...props, before: t("保留 7 天"), after: t("保留 30 天") });
     case "TerminalStream":
       return node(
         name,
-        { header: "同步日志" },
+        { header: t("同步日志") },
         node("TerminalStreamLine", props, "[" + values.level + "] cache.log"),
       );
     case "Composer":
@@ -422,26 +422,26 @@ function build(name: Name | "Table", values: Values) {
         {},
         node("ComposerInput", {
           ...props,
-          "aria-label": "消息",
-          defaultValue: "第一行\n第二行\n第三行\n第四行",
+          "aria-label": t("消息"),
+          defaultValue: t("第一行\n第二行\n第三行\n第四行"),
         }),
       );
     case "ActionBar":
     case "ToolRail":
       return node(
         name,
-        { "aria-label": "文档操作", ...(name === "ActionBar" ? props : {}) },
-        node("Button", { size: "sm", variant: "ghost" }, "查看"),
-        node("Button", { size: "sm", variant: "ghost", ...(name === "ToolRail" ? props : {}) }, "编辑"),
+        { "aria-label": t("文档操作"), ...(name === "ActionBar" ? props : {}) },
+        node("Button", { size: "sm", variant: "ghost" }, t("查看")),
+        node("Button", { size: "sm", variant: "ghost", ...(name === "ToolRail" ? props : {}) }, t("编辑")),
       );
     case "Tree":
       return node(
         name,
-        { "aria-label": "目录", defaultExpandedKeys: ["docs"] },
+        { "aria-label": t("目录"), defaultExpandedKeys: ["docs"] },
         node(
           "TreeItem",
-          { value: "docs", label: "文档" },
-          node("TreeItem", { ...props, value: "draft", label: "草稿" }),
+          { value: "docs", label: t("文档") },
+          node("TreeItem", { ...props, value: "draft", label: t("草稿") }),
         ),
       );
     case "Citation":
@@ -450,95 +450,95 @@ function build(name: Name | "Table", values: Values) {
         label: "[1]",
         title: "HTML",
         href: "https://developer.mozilla.org/",
-        excerpt: "查看元素参考。",
+        excerpt: t("查看元素参考。"),
       });
     case "SourceStack":
       return node(name, {
         ...props,
-        label: "3 个来源",
-        items: [{ label: "文档" }, { label: "手册" }, { label: "指南" }],
+        label: t("3 个来源"),
+        items: [{ label: t("文档") }, { label: t("手册") }, { label: t("指南") }],
       });
     case "Table":
       return node("Tasks", props);
     case "Button":
-      return node(name, props, "保存修改");
+      return node(name, props, t("保存修改"));
     case "IconButton":
-      return node(name, { ...props, label: "收藏" }, node("Icon", { icon: Star }));
+      return node(name, { ...props, label: t("收藏") }, node("Icon", { icon: Star }));
     case "ToggleButton":
       return node(
         "ToggleButtonGroup",
-        { ...props, "aria-label": "排列" },
-        node(name, { value: "list" }, "列表"),
-        node(name, { value: "grid" }, "网格"),
+        { ...props, "aria-label": t("排列") },
+        node(name, { value: "list" }, t("列表")),
+        node(name, { value: "grid" }, t("网格")),
       );
     case "Input":
     case "Textarea":
-      return node(name, { ...props, "aria-label": "名称", defaultValue: "设计清单" });
+      return node(name, { ...props, "aria-label": t("名称"), defaultValue: t("设计清单") });
     case "Select":
       return node(
         name,
-        { ...props, "aria-label": "周期" },
-        node("SelectOption", { value: "day" }, "每天"),
-        node("SelectOption", { value: "week" }, "每周"),
+        { ...props, "aria-label": t("周期") },
+        node("SelectOption", { value: "day" }, t("每天")),
+        node("SelectOption", { value: "week" }, t("每周")),
       );
     case "Switch":
     case "Checkbox":
-      return node(name, { ...props, "aria-label": "自动同步" });
+      return node(name, { ...props, "aria-label": t("自动同步") });
     case "Badge":
     case "Chip":
-      return node(name, props, "进行中");
+      return node(name, props, t("进行中"));
     case "Tabs":
       return node(
         name,
         { ...props, defaultValue: "a" },
         node(
           "TabsList",
-          { "aria-label": "视图" },
-          node("TabsTrigger", { value: "a" }, "动态"),
-          node("TabsTrigger", { value: "b" }, "评论"),
+          { "aria-label": t("视图") },
+          node("TabsTrigger", { value: "a" }, t("动态")),
+          node("TabsTrigger", { value: "b" }, t("评论")),
         ),
-        node("TabsContent", { value: "a" }, "已更新标题"),
-        node("TabsContent", { value: "b" }, "暂无评论"),
+        node("TabsContent", { value: "a" }, t("已更新标题")),
+        node("TabsContent", { value: "b" }, t("暂无评论")),
       );
     case "Progress":
     case "Meter":
     case "ProgressCircle":
-      return node(name, { ...props, "aria-label": "同步" });
+      return node(name, { ...props, "aria-label": t("同步") });
     case "Drawer":
       return node(
         name,
         {},
-        node("DrawerTrigger", { asChild: true }, node("Button", {}, "打开面板")),
+        node("DrawerTrigger", { asChild: true }, node("Button", {}, t("打开面板"))),
         node(
           "DrawerContent",
           {
             ...props,
-            closeLabel: "关闭",
+            closeLabel: t("关闭"),
             ...(props.side === "bottom" && { className: "mx-auto max-w-160" }),
           },
           node(
             "DrawerHeader",
             {},
-            node("DrawerTitle", {}, "工作区设置"),
-            node("DrawerDescription", {}, "更新所有成员可见的名称和简介。"),
+            node("DrawerTitle", {}, t("工作区设置")),
+            node("DrawerDescription", {}, t("更新所有成员可见的名称和简介。")),
           ),
           node(
             "DrawerBody",
             { className: "grid content-start gap-2" },
-            node("FieldLabel", { htmlFor: "workspace-name" }, "工作区名称"),
-            node("Input", { id: "workspace-name", defaultValue: "设计团队", className: "w-full" }),
-            node("FieldLabel", { htmlFor: "workspace-description", className: "mt-2" }, "简介"),
+            node("FieldLabel", { htmlFor: "workspace-name" }, t("工作区名称")),
+            node("Input", { id: "workspace-name", defaultValue: t("设计团队"), className: "w-full" }),
+            node("FieldLabel", { htmlFor: "workspace-description", className: "mt-2" }, t("简介")),
             node("Textarea", {
               id: "workspace-description",
-              defaultValue: "共享设计资源与项目进度",
+              defaultValue: t("共享设计资源与项目进度"),
               className: "w-full",
             }),
           ),
           node(
             "DrawerFooter",
             {},
-            node("DrawerClose", { asChild: true }, node("Button", {}, "取消")),
-            node("DrawerClose", { asChild: true }, node("Button", { variant: "primary" }, "保存")),
+            node("DrawerClose", { asChild: true }, node("Button", {}, t("取消"))),
+            node("DrawerClose", { asChild: true }, node("Button", { variant: "primary" }, t("保存"))),
           ),
         ),
       );
@@ -546,22 +546,22 @@ function build(name: Name | "Table", values: Values) {
       return node(
         name,
         {},
-        node(`${name}Trigger`, { asChild: true }, node("Button", {}, "打开面板")),
+        node(`${name}Trigger`, { asChild: true }, node("Button", {}, t("打开面板"))),
         node(
           `${name}Content`,
-          { ...props, closeLabel: "关闭" },
-          node(`${name}Title`, {}, "工作区"),
-          node(`${name}Description`, {}, "查看工作区配置。"),
+          { ...props, closeLabel: t("关闭") },
+          node(`${name}Title`, {}, t("工作区")),
+          node(`${name}Description`, {}, t("查看工作区配置。")),
         ),
       );
     case "Banner":
-      return node(name, { ...props, title: "同步状态", description: "上次更新于 10:24" });
+      return node(name, { ...props, title: t("同步状态"), description: t("上次更新于 10:24") });
     case "CloseButton":
-      return node(name, { ...props, label: "关闭" });
+      return node(name, { ...props, label: t("关闭") });
     case "Snippet":
-      return node(name, { ...props, code: "npm run build", copyLabel: "复制", copiedLabel: "已复制" });
+      return node(name, { ...props, code: "npm run build", copyLabel: t("复制"), copiedLabel: t("已复制") });
     default:
-      return node(name, { ...props, className: "p-4" }, "工作区");
+      return node(name, { ...props, className: "p-4" }, t("工作区"));
   }
 }
 export function Playground({ name }: { name: string }) {
@@ -634,7 +634,7 @@ export function Playground({ name }: { name: string }) {
   return ${print(tree)};
 }
 
-${tableSource.replace("../../src", "coui").replace("export default function Example", "function Tasks")}`
+${tableSource.replace("export default function Example", "function Tasks")}`
               : (name === "IconButton" ? 'import { Star } from "lucide-react";\n' : "") + print(tree)
           }
         />

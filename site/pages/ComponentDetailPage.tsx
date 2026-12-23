@@ -1,3 +1,4 @@
+import { t, translate, english } from "../i18n";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { patterns } from "../data/patterns";
 import { Recipe } from "./PatternsPage";
@@ -21,17 +22,12 @@ import {
   DisclosureTrigger,
   DisclosureContent,
 } from "../../src";
-import { api, anatomy, demos, type Part } from "../data/generated-api";
+import { api, anatomy, type Part } from "../data/generated-api";
 import { catalog, keyboard, type Entry } from "../data/catalog";
-import { examples } from "./ComponentsIndexPage";
-import { scenarios } from "../data/scenarios";
+import { samples } from "../i18n/samples";
+import { demos, scenarios } from "../i18n/scenarios";
 import { Playground } from "../components/PropsPlayground";
 import { CodeBlock } from "../components/CodeBlock";
-const sources = import.meta.glob<string>("../examples/*.tsx", {
-  query: "?raw",
-  eager: true,
-  import: "default",
-});
 function demoCode(jsx: string) {
   const alias = { Tasks: "Table", Range: "DateRangePicker", Prefix: "InputGroup" }[
     jsx.match(/^<(\w+)/)?.[1] ?? ""
@@ -41,7 +37,7 @@ function demoCode(jsx: string) {
   return ${jsx.replace(/^<\w+/, "<Example")};
 }
 
-${sources["../examples/" + alias + ".tsx"]!.replaceAll("../../src", "coui").replace("export default function", "function")}`;
+${samples["../examples/" + alias + ".tsx"]!.source.replace("export default function", "function")}`;
   const tags = [...new Set(Array.from(jsx.matchAll(/<([A-Z]\w*)/g), (m) => m[1]))];
   return (
     (jsx.includes("icon={Plus}") ? 'import { Plus } from "lucide-react";\n' : "") +
@@ -74,11 +70,11 @@ function Matrix({ headers, rows }: { headers: string[]; rows: ReactNode[][] }) {
 function Props({ part }: { part: Part }) {
   const rows = part.props.map((p) => [
     <span className="font-mono">
-      {p.name} {p.required && <Badge variant="danger">必填</Badge>}
+      {p.name} {p.required && <Badge variant="danger">{t("必填")}</Badge>}
     </span>,
     <code className="text-info">{p.type}</code>,
-    p.initial,
-    p.doc || "—",
+    translate(p.initial),
+    translate(p.doc) || "—",
   ]);
   return (
     <section className="my-5">
@@ -88,7 +84,7 @@ function Props({ part }: { part: Part }) {
       {rows.length ? (
         <>
           <div className="hidden md:block">
-            <Matrix headers={["属性", "类型", "默认值", "说明"]} rows={rows} />
+            <Matrix headers={[t("属性"), t("类型"), t("默认值"), t("说明")]} rows={rows} />
           </div>
           <dl className="grid gap-2 wrap-anywhere md:hidden">
             {rows.map(([name, type, initial, doc], i) => (
@@ -96,14 +92,14 @@ function Props({ part }: { part: Part }) {
                 <dt>{name}</dt>
                 <dd>{type}</dd>
                 <dd className="text-sm text-fg-muted">
-                  默认 {initial} · {doc}
+                  {t("默认")} {initial} · {doc}
                 </dd>
               </div>
             ))}
           </dl>
         </>
       ) : (
-        <p>无需额外参数。</p>
+        <p>{t("无需额外参数。")}</p>
       )}
     </section>
   );
@@ -118,7 +114,7 @@ function Scene({ title, code, children }: { title: string; code: string; childre
         {children}
       </div>
       <Disclosure>
-        <DisclosureTrigger>查看代码</DisclosureTrigger>
+        <DisclosureTrigger>{t("查看代码")}</DisclosureTrigger>
         <DisclosureContent>
           <CodeBlock code={code} />
         </DisclosureContent>
@@ -129,38 +125,38 @@ function Scene({ title, code, children }: { title: string; code: string; childre
 export function Detail({ item }: { item: Entry }) {
   const { name } = item,
     path = "../examples/" + name + ".tsx",
-    Preview = examples[path]!,
+    Preview = samples[path]!.default,
     parts = api[name]!,
     keys = keyboard(name);
   const index = catalog.indexOf(item);
-  const slots = parts.flatMap((p) => p.slots.map((s) => [s, p.name, "使用 className 或定位对应部件"]));
+  const slots = parts.flatMap((p) => p.slots.map((s) => [s, p.name, t("使用 className 或定位对应部件")]));
   const imports = parts.map((p) => p.name).concat(name === "Toast" ? ["toast"] : []);
   return (
     <>
-      <Link href="#/components">全部组件</Link> / {item.group}
+      <Link href="#/components">{t("全部组件")}</Link> / {translate(item.group)}
       <div className="my-3 flex items-center gap-3">
         <PageTitle>{name}</PageTitle>
-        <Badge variant="muted">{item.title}</Badge>
+        {!english && <Badge variant="muted">{item.title}</Badge>}
       </div>
-      <p className="mb-4 text-fg-muted">{item.description}</p>
+      <p className="mb-4 text-fg-muted">{translate(item.description)}</p>
       <div className="grid gap-3">
-        <CodeBlock filename="导入" code={`import { ${imports.join(", ")} } from "coui";`} />
-        {name === "Toast" && <Banner tone="info" title={'在应用根部挂载一次 <Toaster label="通知" />'} />}
+        <CodeBlock filename={t("导入")} code={`import { ${imports.join(", ")} } from "coui";`} />
+        {name === "Toast" && <Banner tone="info" title={t('在应用根部挂载一次 <Toaster label="通知" />')} />}
       </div>
       <Playground name={name} />
-      <h2>使用场景</h2>
+      <h2>{t("使用场景")}</h2>
       <Scene
         title={
-          (name === "Button" ? "操作层级" : name === "Table" ? "发布任务工作台" : "基础用法") +
+          (name === "Button" ? t("操作层级") : name === "Table" ? t("发布任务工作台") : t("基础用法")) +
           " · " +
-          item.description
+          translate(item.description)
         }
-        code={sources[path]!.replaceAll("../../src", "coui")}
+        code={samples[path]!.source}
       >
         <Preview />
       </Scene>
       {Object.entries(scenarios[name] ?? {}).map(([title, Render]) => (
-        <Scene key={title} title={title} code={demoCode(demos[name]![title]!)}>
+        <Scene key={title} title={translate(title)} code={demoCode(demos[name]![title]!)}>
           <Render />
         </Scene>
       ))}
@@ -172,34 +168,34 @@ export function Detail({ item }: { item: Entry }) {
               <Recipe item={item} />
             </div>
           ))}
-      <h2>Anatomy · 结构</h2>
+      <h2>{t("Anatomy · 结构")}</h2>
       <CodeBlock code={anatomy[name]!} />
       <h2>data-slot</h2>
       {slots.length ? (
-        <Matrix headers={["插槽", "部件", "定制方式"]} rows={slots} />
+        <Matrix headers={[t("插槽"), t("部件"), t("定制方式")]} rows={slots} />
       ) : (
-        <p>此组件未直接声明插槽。</p>
+        <p>{t("此组件未直接声明插槽。")}</p>
       )}
       <h2>API · Props</h2>
       {parts.map((part) => (
         <Props key={part.name} part={part} />
       ))}
-      <h2>Keyboard · 无障碍</h2>
+      <h2>{t("Keyboard · 无障碍")}</h2>
       {keys.length > 0 && (
         <Matrix
-          headers={["按键", "行为"]}
+          headers={[t("按键"), t("行为")]}
           rows={keys.map(([k, v]) => [
             <KbdGroup>
-              {k!.split(" ").map((key) => (
+              {translate(k!).split(" ").map((key) => (
                 <Kbd key={key}>{key}</Kbd>
               ))}
             </KbdGroup>,
-            v,
+            translate(v!),
           ])}
         />
       )}
       <p className="my-4 text-md text-fg-muted">
-        为交互控件提供可访问名称，保留焦点指示。动效尊重 prefers-reduced-motion。
+        {t("为交互控件提供可访问名称，保留焦点指示。动效尊重 prefers-reduced-motion。")}
       </p>
       <div className="flex justify-between border-t border-line py-5">
         {[-1, 1].map((n) => {

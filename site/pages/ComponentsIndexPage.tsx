@@ -1,6 +1,7 @@
+import { t, translate, english } from "../i18n";
 import { ScrollableTabsList } from "../components/ScrollableTabsList";
 import { mini } from "../data/mini-previews";
-import { useState, type ComponentType } from "react";
+import { useState } from "react";
 import {
   PageTitle,
   Badge,
@@ -15,20 +16,16 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import { catalog, byGroup, type Entry } from "../data/catalog";
 import { keywords } from "../components/CommandSearch";
-export const examples = import.meta.glob<ComponentType>("../examples/*.tsx", {
-  eager: true,
-  import: "default",
-});
+import { samples } from "../i18n/samples";
 export function Grid({ items }: { items: Entry[] }) {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
       {items.map((item) => {
-        const Preview = mini[item.name] ?? examples["../examples/" + item.name + ".tsx"]!;
+        const Preview = mini[item.name] ?? samples["../examples/" + item.name + ".tsx"]!.default;
         return (
-          <a
+          <div
             key={item.slug}
-            href={"#/components/" + item.slug}
-            className="group block min-w-0 overflow-hidden rounded-xl border border-line bg-canvas transition-colors hover:border-accent hover:shadow-surface"
+            className="group relative min-w-0 overflow-hidden rounded-xl border border-line bg-canvas transition-colors hover:border-accent hover:shadow-surface"
           >
             <div
               inert
@@ -44,15 +41,15 @@ export function Grid({ items }: { items: Entry[] }) {
                 <Preview />
               </div>
             </div>
-            <div className="p-4">
+            <a href={"#/components/" + item.slug} className="block p-4 after:absolute after:inset-0">
               <div className="flex items-center gap-2 font-semibold">
                 {item.name}
-                <Badge variant="muted">{item.title}</Badge>
+                {!english && <Badge variant="muted">{item.title}</Badge>}
                 <Icon icon={ArrowUpRight} className="ml-auto text-fg-muted group-hover:text-accent" />
               </div>
-              <p className="mt-2 line-clamp-2 text-sm text-fg-muted">{item.description}</p>
-            </div>
-          </a>
+              <p className="mt-2 line-clamp-2 text-sm text-fg-muted">{translate(item.description)}</p>
+            </a>
+          </div>
         );
       })}
     </div>
@@ -64,6 +61,7 @@ export function Index() {
     [group, change] = useState("全部");
   const items = (groups[group as keyof typeof groups] ?? catalog).filter((p) =>
     [p.name, p.title, p.description, p.group, keywords(p.name)]
+      .map(translate)
       .join(" ")
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
@@ -71,23 +69,24 @@ export function Index() {
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
-        <PageTitle>全部组件</PageTitle>
+        <PageTitle>{t("全部组件")}</PageTitle>
         <Badge variant="muted">{items.length}</Badge>
-        <div className="md:ml-auto md:w-64">
+        <div className="w-full md:ml-auto md:w-64">
           <SearchField
-            aria-label="筛选组件"
-            clearLabel="清空筛选"
+            className="w-full"
+            aria-label={t("筛选组件")}
+            clearLabel={t("清空筛选")}
             value={query}
             onValueChange={set}
-            placeholder="按名称、用途或属性筛选…"
+            placeholder={t("按名称、用途或属性筛选…")}
           />
         </div>
       </div>
       <Tabs variant="underline" className="mt-4" value={group} onValueChange={change}>
-        <ScrollableTabsList aria-label="分类">
+        <ScrollableTabsList aria-label={t("分类")}>
           {Object.entries(groups).map(([g, list]) => (
             <TabsTrigger key={g} value={g}>
-              {g} · {list.length}
+              {translate(g)} · {list.length}
             </TabsTrigger>
           ))}
         </ScrollableTabsList>
@@ -97,7 +96,7 @@ export function Index() {
               <Grid items={items} />
             ) : (
               <EmptyState
-                title="没有匹配的组件"
+                title={t("没有匹配的组件")}
                 actions={
                   <Button
                     onClick={() => {
@@ -105,7 +104,7 @@ export function Index() {
                       change("全部");
                     }}
                   >
-                    重置筛选
+                    {t("重置筛选")}
                   </Button>
                 }
               />

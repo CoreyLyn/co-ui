@@ -245,12 +245,23 @@ Select 的 readOnly 由组件拦截指针和键盘更改，保持可聚焦和表
 
 基于 sonner。整个应用放一个 `<Toaster label={m.notifications} />`，然后在任何地方调用 `toast(message)`。提示默认 5 秒后消失，鼠标停在提示上时暂停计时。提示放在带名称的 aria-live 区域里，读屏会读出来。
 
+## 文档语言
+
+文档站默认显示简体中文。点击顶栏的语言图标可切换到 English，浏览器会记住手动选择。分享链接时，可在页面路径前指定语言，例如 `?lang=en#/components/button`。链接中的语言优先于本地偏好。
+
+- 页面文案通过 `t("中文原文")` 引用。目录、属性说明和示例的译文按内容放在 `site/i18n/*.en.json` 中。
+- 示例和范式保留独立可运行的 TSX。构建时从同一份源码生成英文预览和可复制代码。更新示例、组件注释或目录时，一并更新英文译文。
+- 站点提供英文索引 `llms.en.txt` 和完整参考 `llms-full.en.txt`。组件包继续提供原有的 `llms.txt` 和 `llms-full.txt`。
+
 ## 开发
 
 ```sh
-npm run docs:meta   # 导出 API、示例或主题变更后同步文档与两份 AI 参考\nnpm run docs:meta:check # 校验生成文件与源码一致\nnpm run docs:dev    # 启动交互文档站
+npm run docs:meta   # 导出 API、示例或主题变更后同步文档与两份 AI 参考
+npm run docs:meta:check # 校验生成文件与源码一致
+npm run docs:dev    # 启动交互文档站
 npm run docs:build  # 生成可部署到任意子路径的 site/dist
 npm run docs:preview # 预览已构建的文档站
+npm run docs:check-i18n # 构建后验证语言切换、英文页面、搜索和示例
 npm run storybook   # 组件开发和预览，工具栏里可以切换深浅色和强调色
 npm test            # Storybook 组件测试：交互、键盘、焦点、无障碍检查
 npm run check       # 类型检查和 lint（包括禁止任意值、禁止组件里写死文字）

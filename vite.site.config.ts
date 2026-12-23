@@ -1,18 +1,29 @@
-import { copyFileSync, readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { docsExamples } from "./scripts/docs-examples.ts";
+import { references } from "./scripts/docs-references.ts";
+import { api, anatomy, tokens } from "./site/data/generated-api.ts";
+import pkg from "./package.json" with { type: "json" };
 import type { Plugin } from "vite";
+
 function copyLlmsFiles(): Plugin {
-  const files = ["llms.txt", "llms-full.txt"];
+  const { brief, full } = references({ api, anatomy, tokens, version: pkg.version }, true);
+  const files = new Map([
+    ["llms.txt", readFileSync("llms.txt", "utf8")],
+    ["llms-full.txt", readFileSync("llms-full.txt", "utf8")],
+    ["llms.en.txt", brief],
+    ["llms-full.en.txt", full],
+  ]);
   return {
     name: "docs-references",
     closeBundle() {
-      for (const file of files) copyFileSync(file, "site/dist/" + file);
+      for (const [file, data] of files) writeFileSync("site/dist/" + file, data);
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const file = req.url?.slice(1);
-        if (!file || !files.includes(file)) return next();
+        if (!file || !files.has(file)) return next();
         res.setHeader("Content-Type", "text/plain; charset=utf-8");
-        res.end(readFileSync(file));
+        res.end(files.get(file));
       });
     },
   };
@@ -23,7 +34,7 @@ import tailwind from "@tailwindcss/vite";
 export default defineConfig({
   root: "site",
   base: "./",
-  plugins: [tailwind(), copyLlmsFiles()],
+  plugins: [tailwind(), docsExamples(), copyLlmsFiles()],
   build: {
     rolldownOptions: {
       output: {
