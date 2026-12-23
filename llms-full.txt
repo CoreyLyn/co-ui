@@ -831,7 +831,7 @@ export default function ToolArtifact() {
       </div>
       <Disclosure>
         <DisclosureTrigger>输入与输出</DisclosureTrigger>
-        <DisclosureContent>
+        <DisclosureContent className="flex flex-col gap-3">
           <CodeBlock filename="input.json" code={JSON.stringify({ path: "docs/" })} />
           <CodeBlock filename="output.json" code={running ? "…" : JSON.stringify({ files: 18, broken: 0 })} />
         </DisclosureContent>
