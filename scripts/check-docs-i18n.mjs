@@ -9,7 +9,24 @@ const url = server.resolvedUrls.local[0];
 let browser;
 try {
   browser = await chromium.launch();
-  const page = await browser.newPage({ reducedMotion: "reduce" });
+  for (const [locale, expected] of [["en-US", "en"], ["ja-JP", "en"], ["zh", "zh-CN"], ["zh-TW", "zh-CN"]]) {
+    const fresh = await browser.newPage({ locale, reducedMotion: "reduce" });
+    await fresh.goto(url);
+    await fresh.locator("main h1").first().waitFor();
+    assert.equal(await fresh.locator("html").getAttribute("lang"), expected, locale);
+    const label = expected === "en" ? "Change language" : "切换语言";
+    await fresh.getByRole("button", { name: label, exact: true }).waitFor();
+    if (locale === "ja-JP") {
+      await fresh.getByRole("button", { name: label, exact: true }).click();
+      await fresh.getByRole("menuitemcheckbox", { name: "简体中文" }).click();
+      await fresh.waitForURL(url + "?lang=zh");
+      await fresh.goto(url);
+      await fresh.getByRole("button", { name: "切换语言" }).waitFor();
+    }
+    await fresh.close();
+  }
+
+  const page = await browser.newPage({ locale: "zh-CN", reducedMotion: "reduce" });
   const errors = [];
   page.on("pageerror", (error) => errors.push(page.url() + " " + error.message));
   page.setDefaultTimeout(8000);

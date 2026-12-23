@@ -5,10 +5,12 @@ function initialLanguage(): Locale {
   const requested = new URLSearchParams(location.search).get("lang");
   if (requested === "en" || requested === "zh") return requested;
   try {
-    return localStorage.getItem("coui.lang") === "en" ? "en" : "zh";
+    const saved = localStorage.getItem("coui.lang");
+    if (saved === "en" || saved === "zh") return saved;
   } catch {
-    return "zh";
+    // 存储不可用时仍按浏览器的首选语言显示。
   }
+  return /^zh(?:-|$)/i.test(navigator.language) ? "zh" : "en";
 }
 
 export const locale = initialLanguage();

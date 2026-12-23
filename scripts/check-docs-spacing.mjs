@@ -40,7 +40,7 @@ const server = await preview({ configFile: "vite.site.config.ts", preview: { hos
 let browser;
 try {
   browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const page = await browser.newPage({ locale: "zh-CN", viewport: { width: 1440, height: 1000 } });
   const errors = [];
   page.on("pageerror", error => errors.push(page.url() + " " + error.message));
   const url = server.resolvedUrls.local[0];
