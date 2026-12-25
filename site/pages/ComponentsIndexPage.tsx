@@ -19,7 +19,7 @@ import { keywords } from "../components/CommandSearch";
 import { samples } from "../i18n/samples";
 export function Grid({ items }: { items: Entry[] }) {
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div data-preview-grid className="grid gap-4">
       {items.map((item) => {
         const Preview = mini[item.name] ?? samples["../examples/" + item.name + ".tsx"]!.default;
         return (
